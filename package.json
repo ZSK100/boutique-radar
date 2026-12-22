@@ -1,0 +1,16 @@
+{
+  "name": "boutique-radar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Graduate and entry-level roles, straight from employers' own job boards, refreshed every day.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "update": "node backend/update.js",
+    "build": "node scripts/build.js",
+    "test": "node --test tests/*.test.js",
+    "start": "node scripts/serve.js",
+    "check": "npm test && npm run build"
+  },
+  "devDependencies": { "mammoth": "1.13.1", "pdfjs-dist": "4.10.38" }
+}

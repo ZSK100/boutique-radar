@@ -1,0 +1,4 @@
+import http from 'node:http'; import fs from 'node:fs/promises'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist'), port = Number(process.env.PORT || 4173);
+const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml' };
+http.createServer(async (q, r) => { const p = path.join(dir, path.normalize(decodeURIComponent(new URL(q.url, 'http://x').pathname)).replace(/\/$/, '/index.html')); try { if (!p.startsWith(dir)) throw 0; const b = await fs.readFile(p); r.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }).end(b); } catch { r.writeHead(404).end('Not found'); } }).listen(port, '127.0.0.1', () => console.log(`Boutique Radar is running at http://localhost:${port}`));
