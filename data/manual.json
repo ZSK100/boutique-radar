@@ -1,115 +1,5 @@
 [
  {
-  "id": "6247e66c16df",
-  "company": "Zable",
-  "title": "Graduate Analyst",
-  "places": [
-   "London"
-  ],
-  "type": "Graduate role",
-  "sector": "Finance & investment",
-  "mode": "Hybrid",
-  "salary": {
-   "min": 50000,
-   "max": 50000,
-   "period": "year"
-  },
-  "posted": null,
-  "closing": null,
-  "url": "https://jobs.ashbyhq.com/Zable/a0ed2d2c-1c24-4d53-8ab4-af7e7ac06e20",
-  "applyUrl": "https://jobs.ashbyhq.com/Zable/a0ed2d2c-1c24-4d53-8ab4-af7e7ac06e20",
-  "source": "Ashby",
-  "size": "Growing",
-  "summary": "Use data to help decide who a fast-growing credit card and loans fintech lends to, how much and at what price. £50,000 plus share options, with real ownership from the first week.",
-  "skills": [
-   "Data analysis",
-   "Statistics",
-   "Risk analysis",
-   "Financial modelling",
-   "Presenting",
-   "Problem solving"
-  ],
-  "minDegree": null,
-  "subjects": [],
-  "sponsorship": null,
-  "contact": null,
-  "noContact": false,
-  "domain": "zable.co.uk",
-  "logo": "logos/zable.co.uk.png",
-  "checked": "2026-12-21",
-  "descSource": "summary",
-  "text": "Zable, formerly Lendable, is a London fintech offering credit cards and personal loans.\n\nWhat you would do\n• Turn data into lending and pricing decisions\n• Work on the assumptions behind the value model, including expected default rates\n• Run tests on strategy, pricing and fraud, then act on the results\n• Present findings to senior leaders and see changes through with product and tech\n\nWhat they ask for\n• A degree in any subject\n• Comfort working with numbers every day\n• Curiosity and a start-up attitude\n\nGood to know\n• Three days a week in the office\n• Process: short online test, take-home task, two video interviews, then an in-person case study",
-  "board": "ashby:Zable"
- },
- {
-  "id": "978c9921ec4a",
-  "company": "Zable",
-  "title": "Customer Operations & Complaints Graduate (SRC)",
-  "places": [
-   "London"
-  ],
-  "type": "Graduate role",
-  "sector": "Operations & support",
-  "mode": "Hybrid",
-  "salary": null,
-  "posted": null,
-  "closing": null,
-  "url": "https://jobs.ashbyhq.com/Zable/f8b044e2-8ceb-4ba6-af1d-6c28faccc54d",
-  "applyUrl": "https://jobs.ashbyhq.com/Zable/f8b044e2-8ceb-4ba6-af1d-6c28faccc54d",
-  "source": "Ashby",
-  "size": "Growing",
-  "summary": "A graduate way into fintech operations, working in the complaints team of a consumer lender.",
-  "skills": [
-   "Customer service",
-   "Complaint handling",
-   "Compliance"
-  ],
-  "minDegree": null,
-  "subjects": [],
-  "sponsorship": null,
-  "contact": null,
-  "noContact": false,
-  "domain": "zable.co.uk",
-  "logo": "logos/zable.co.uk.png",
-  "checked": "2026-12-21",
-  "descSource": "summary",
-  "text": "This role is on Zable's live jobs board in the Complaints team, full time in London with hybrid working.\n\nOpen the original advert for the full duties, requirements and pay.",
-  "board": "ashby:Zable"
- },
- {
-  "id": "8f3a3c766750",
-  "company": "Zable",
-  "title": "FinTech Operations Graduate (Customer Support)",
-  "places": [
-   "Chatham"
-  ],
-  "type": "Graduate role",
-  "sector": "Operations & support",
-  "mode": null,
-  "salary": null,
-  "posted": null,
-  "closing": null,
-  "url": "https://jobs.ashbyhq.com/Zable/055dd10d-684e-41a2-9ace-197259d03b98",
-  "applyUrl": "https://jobs.ashbyhq.com/Zable/055dd10d-684e-41a2-9ace-197259d03b98",
-  "source": "Ashby",
-  "size": "Growing",
-  "summary": "A full-time graduate role in customer support operations at the Chatham office of a growing fintech.",
-  "skills": [
-   "Customer service"
-  ],
-  "minDegree": null,
-  "subjects": [],
-  "sponsorship": null,
-  "contact": null,
-  "noContact": false,
-  "domain": "zable.co.uk",
-  "logo": "logos/zable.co.uk.png",
-  "checked": "2026-12-21",
-  "descSource": "summary",
-  "text": "This role is on Zable's live jobs board in the UK Customer Ops team, full time in Chatham, Kent.\n\nOpen the original advert for the full duties, requirements and pay.",
-  "board": "ashby:Zable"
- },
- {
   "id": "6b94619dd320",
   "company": "Method Consulting",
   "title": "Graduate Building Physics Engineer",
@@ -153,7 +43,7 @@
   "noContact": false,
   "domain": "methodllp.com",
   "logo": "logos/methodllp.com.png",
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "descSource": "summary",
   "text": "Method is an independent sustainability and engineering consultancy for buildings. The graduate programme lasts around two to three years.\n\nWhat you would do\n• Build 3D computer models to test energy use, comfort and daylight\n• Check projects against energy and comfort standards\n• Advise design teams on passive design and renewables\n• Visit construction sites and existing buildings\n\nWhat they ask for\n• A degree in engineering, physical sciences or sustainable building design\n• Understanding of thermodynamics and energy systems\n• Experience with IES Virtual Environment software\n• Coding, Revit or AutoCAD helps but is not essential\n\nGood to know\n• Send a CV and a covering letter as separate PDFs, quoting reference MC008\n• Interviews are planned for February or March 2027\n• No visa sponsorship offered"
  },
@@ -199,310 +89,9 @@
   "noContact": false,
   "domain": "methodllp.com",
   "logo": "logos/methodllp.com.png",
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "descSource": "summary",
   "text": "Method is an independent sustainability and engineering consultancy for buildings.\n\nWhat you would do\n• Advise clients on reducing a building's environmental impact\n• Support BREEAM and similar rating assessments\n• Work across many clients and project types\n• Possibly measure the carbon in construction materials\n\nWhat they ask for\n• A degree in environmental science, geography, sustainability, engineering or similar\n• Clear written and spoken communication\n• Good planning across competing deadlines\n• Some awareness of BREEAM is a plus\n\nGood to know\n• Send a CV and a covering letter as separate PDFs, quoting reference MC0010\n• No visa sponsorship offered"
- },
- {
-  "id": "b240fd9d5a0f",
-  "company": "DJH",
-  "title": "Audit Trainee",
-  "places": [
-   "Liverpool"
-  ],
-  "type": "Graduate role",
-  "sector": "Accounting & tax",
-  "mode": "Hybrid",
-  "salary": null,
-  "posted": null,
-  "closing": "2027-01-04",
-  "url": "https://djh.pinpointhq.com/postings/d6f70fcb-0cfa-41fb-8889-8a9553823e77",
-  "applyUrl": "https://djh.pinpointhq.com/postings/d6f70fcb-0cfa-41fb-8889-8a9553823e77",
-  "source": "Pinpoint",
-  "size": "Growing",
-  "summary": "Train as an auditor at a B Corp accountancy group, with your professional qualification fully funded.",
-  "skills": [
-   "Audit",
-   "Accounting",
-   "Client work",
-   "Teamwork",
-   "Attention to detail"
-  ],
-  "minDegree": "2:1",
-  "subjects": [],
-  "sponsorship": null,
-  "contact": null,
-  "noContact": false,
-  "domain": "djh.co.uk",
-  "logo": "logos/djh.co.uk.png",
-  "checked": "2026-12-21",
-  "descSource": "summary",
-  "text": "DJH is an accountancy and business advisory group with offices across the UK and Ireland.\n\nWhat you would do\n• Support audits from start to finish for a wide range of clients\n• Build day-to-day client relationships\n• Study towards your qualification alongside the job\n\nWhat they ask for\n• At least a 2:1 in a relevant degree\n• Enjoy meeting and working with people\n• Proactive, and happy at a fast pace\n\nGood to know\n• Process: online assessment, phone call, recruitment evening, then interview\n• The advert lists the post as on-site and also mentions flexible hybrid working",
-  "board": "pinpoint:djh"
- },
- {
-  "id": "29c1469c4b2d",
-  "company": "Oxford Economics",
-  "title": "2027 UK Graduate Programme",
-  "places": [
-   "London",
-   "Belfast"
-  ],
-  "type": "Graduate role",
-  "sector": "Consulting & strategy",
-  "mode": "Hybrid",
-  "salary": null,
-  "posted": null,
-  "closing": null,
-  "url": "https://careers.oxfordeconomics.com/postings/abfbea50-2119-443b-8b0d-3d5696270143",
-  "applyUrl": "https://careers.oxfordeconomics.com/postings/abfbea50-2119-443b-8b0d-3d5696270143",
-  "source": "Pinpoint",
-  "size": "Larger",
-  "summary": "Two years of six-month rotations as an assistant economist, across forecasting, modelling and consulting projects.",
-  "skills": [
-   "Economics",
-   "Econometrics",
-   "Data analysis",
-   "Research",
-   "Writing",
-   "Excel",
-   "Problem solving",
-   "Communication"
-  ],
-  "minDegree": null,
-  "subjects": [
-   "Economics"
-  ],
-  "sponsorship": "no",
-  "contact": null,
-  "noContact": false,
-  "domain": "oxfordeconomics.com",
-  "logo": "logos/oxfordeconomics.com.png",
-  "checked": "2026-12-21",
-  "descSource": "summary",
-  "text": "Oxford Economics is an independent economic advisory firm.\n\nWhat you would do\n• Work in four teams over two years, from macro forecasting to tourism\n• Build forecasting tools and run \"what if\" scenarios\n• Write about current economic issues\n• Support consulting projects for clients\n\nWhat they ask for\n• A degree in economics or something close to it\n• A strong academic record\n• Clear writing and strong numeracy\n• Work experience is desirable but not required\n\nGood to know\n• Applications have been reviewed on a rolling basis since 28 September 2026, so apply soon\n• Rank your top three teams and preferred city in the covering letter\n• Three days a week in the office\n• No visa sponsorship offered",
-  "board": "pinpoint:careers.oxfordeconomics.com"
- },
- {
-  "id": "2480e2c62602",
-  "company": "Grayce",
-  "title": "Graduate Data Consultant",
-  "places": [
-   "London",
-   "Manchester",
-   "Bristol",
-   "Basildon",
-   "Sheffield"
-  ],
-  "type": "Graduate role",
-  "sector": "Technology & data",
-  "mode": "On-site",
-  "salary": {
-   "min": 26300,
-   "max": 28900,
-   "period": "year"
-  },
-  "posted": null,
-  "closing": null,
-  "url": "https://apply.workable.com/grayce/j/0A70744259/",
-  "applyUrl": "https://apply.workable.com/grayce/j/0A70744259/",
-  "source": "Workable",
-  "size": "Growing",
-  "summary": "Join a development programme that places you with major UK organisations in data analysis, engineering or data science.",
-  "skills": [
-   "Data analysis",
-   "Excel",
-   "SQL",
-   "Python",
-   "Power BI",
-   "Tableau",
-   "Cloud",
-   "Communication",
-   "Attention to detail"
-  ],
-  "minDegree": "2:1",
-  "subjects": [
-   "STEM"
-  ],
-  "sponsorship": "no",
-  "contact": null,
-  "noContact": false,
-  "domain": "grayce.co.uk",
-  "logo": "logos/grayce.co.uk.png",
-  "checked": "2026-12-21",
-  "descSource": "summary",
-  "text": "Grayce trains graduates and places them with large UK organisations.\n\nWhat you would do\n• Analyse complex data and build dashboards\n• Support data pipelines and data quality\n• Explain what the numbers mean to the people using them\n\nWhat they ask for\n• At least a 2:1 in a STEM subject\n• Able to work on client sites five days a week\n• Excel, SQL, Python, Power BI or cloud tools are an advantage\n\nGood to know\n• At least six industry accreditations during the programme\n• Grayce says it uses AI-assisted screening\n• You need the right to work in the UK for at least 36 months without sponsorship",
-  "board": "workable:grayce"
- },
- {
-  "id": "8ec52c896736",
-  "company": "Grayce",
-  "title": "Graduate Finance Analyst",
-  "places": [
-   "Manchester",
-   "Liverpool"
-  ],
-  "type": "Graduate role",
-  "sector": "Finance & investment",
-  "mode": "On-site",
-  "salary": {
-   "min": 26300,
-   "max": 26300,
-   "period": "year"
-  },
-  "posted": null,
-  "closing": null,
-  "url": "https://apply.workable.com/grayce/j/24C48B287A/",
-  "applyUrl": "https://apply.workable.com/grayce/j/24C48B287A/",
-  "source": "Workable",
-  "size": "Growing",
-  "summary": "Hands-on finance experience inside a large UK organisation: reporting, budgeting and spotting what the numbers are saying.",
-  "skills": [
-   "Excel",
-   "Financial reporting",
-   "Budgeting",
-   "Data analysis",
-   "Accounting",
-   "Power BI",
-   "Attention to detail",
-   "Communication"
-  ],
-  "minDegree": "2:1",
-  "subjects": [
-   "Finance",
-   "Accounting",
-   "Economics",
-   "Mathematics",
-   "Business"
-  ],
-  "sponsorship": "no",
-  "contact": null,
-  "noContact": false,
-  "domain": "grayce.co.uk",
-  "logo": "logos/grayce.co.uk.png",
-  "checked": "2026-12-21",
-  "descSource": "summary",
-  "text": "Grayce trains graduates and places them with large UK organisations.\n\nWhat you would do\n• Help prepare and check financial reports\n• Investigate trends and discrepancies\n• Support budgets, forecasts and reconciliations\n\nWhat they ask for\n• At least a 2:1, ideally in finance, accounting, economics, maths or business\n• Confident Excel\n• Power BI helps but is not essential\n\nGood to know\n• The advert text gives Manchester, five days a week on site\n• You need the right to work in the UK for at least 36 months without sponsorship",
-  "board": "workable:grayce"
- },
- {
-  "id": "de425ee009ae",
-  "company": "Grayce",
-  "title": "Graduate Technology Consultant",
-  "places": [
-   "London",
-   "Manchester",
-   "Hursley",
-   "Leicester",
-   "Basildon",
-   "Liverpool"
-  ],
-  "type": "Graduate role",
-  "sector": "Technology & data",
-  "mode": "On-site",
-  "salary": null,
-  "posted": null,
-  "closing": null,
-  "url": "https://apply.workable.com/grayce/j/2C70CCABD0/",
-  "applyUrl": "https://apply.workable.com/grayce/j/2C70CCABD0/",
-  "source": "Workable",
-  "size": "Growing",
-  "summary": "A graduate technology role on a development programme that places you with UK organisations.",
-  "skills": [
-   "Software development",
-   "Client work"
-  ],
-  "minDegree": null,
-  "subjects": [],
-  "sponsorship": null,
-  "contact": null,
-  "noContact": false,
-  "domain": "grayce.co.uk",
-  "logo": "logos/grayce.co.uk.png",
-  "checked": "2026-12-21",
-  "descSource": "summary",
-  "text": "This role is on Grayce's live jobs board in Early Careers, Technology, full time and on site across several UK cities.\n\nOpen the original advert for the full duties, requirements and pay.",
-  "board": "workable:grayce"
- },
- {
-  "id": "d1323295032a",
-  "company": "Grayce",
-  "title": "Graduate Business Consultant",
-  "places": [
-   "Manchester",
-   "Basildon",
-   "York",
-   "Sheffield",
-   "London"
-  ],
-  "type": "Graduate role",
-  "sector": "Consulting & strategy",
-  "mode": "On-site",
-  "salary": null,
-  "posted": null,
-  "closing": null,
-  "url": "https://apply.workable.com/grayce/j/311B9DA147/",
-  "applyUrl": "https://apply.workable.com/grayce/j/311B9DA147/",
-  "source": "Workable",
-  "size": "Growing",
-  "summary": "A graduate consulting role on a development programme that places you with UK organisations.",
-  "skills": [
-   "Consulting",
-   "Project management",
-   "Client work"
-  ],
-  "minDegree": null,
-  "subjects": [],
-  "sponsorship": null,
-  "contact": null,
-  "noContact": false,
-  "domain": "grayce.co.uk",
-  "logo": "logos/grayce.co.uk.png",
-  "checked": "2026-12-21",
-  "descSource": "summary",
-  "text": "This role is on Grayce's live jobs board in Early Careers, Business, full time and on site across several UK cities.\n\nOpen the original advert for the full duties, requirements and pay.",
-  "board": "workable:grayce"
- },
- {
-  "id": "821b49fb493b",
-  "company": "TEAM LEWIS",
-  "title": "PR Internship",
-  "places": [
-   "London"
-  ],
-  "type": "Internship",
-  "sector": "Marketing & PR",
-  "mode": "Hybrid",
-  "salary": null,
-  "posted": null,
-  "closing": null,
-  "url": "https://teamlewis.teamtailor.com/jobs/8801826-pr-internship",
-  "applyUrl": "https://teamlewis.teamtailor.com/jobs/8801826-pr-internship",
-  "source": "Teamtailor",
-  "size": "Larger",
-  "summary": "Three months in the thick of agency life: media relations, press materials and social content for real clients.",
-  "skills": [
-   "PR",
-   "Social media",
-   "Writing",
-   "Media monitoring",
-   "Research",
-   "Events",
-   "Presenting",
-   "Client work"
-  ],
-  "minDegree": null,
-  "subjects": [],
-  "sponsorship": null,
-  "contact": null,
-  "noContact": false,
-  "domain": "teamlewis.com",
-  "logo": "logos/teamlewis.com.png",
-  "checked": "2026-12-21",
-  "descSource": "summary",
-  "text": "TEAM LEWIS is an independent global communications agency with its headquarters in London.\n\nWhat you would do\n• Follow the news and spot openings for clients\n• Research journalists and help arrange interviews\n• Draft press materials and briefing notes\n• Plan social posts and report on coverage\n\nWhat they ask for\n• Open to graduates, school leavers and career changers\n• Strong writing in English\n• Confident presenting and calm under deadlines\n• A real interest in news and current affairs\n\nGood to know\n• A three-month contract",
-  "board": "teamtailor:teamlewis",
-  "who": "graduates"
  },
  {
   "id": "2004ad2072c2",
@@ -542,9 +131,47 @@
   "noContact": false,
   "domain": null,
   "logo": null,
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "descSource": "summary",
   "text": "Blast Theory is an internationally known artists' group based in Portslade, Brighton.\n\nWhat you would do\n• Help with production, travel and equipment\n• Run the studio day to day\n• Research, test and make things with the artists\n• Edit video, update the website and keep the archive in order\n\nWhat they ask for\n• Practical, careful and well organised\n• You may be a recent graduate or early in your career\n• No degree needed; study, volunteering and personal projects count\n\nGood to know\n• Closes at 9am on 5 January\n• £16,500 actual pay for three days a week (£27,500 full-time equivalent)\n• Fixed term to 31 October 2027, possibly becoming permanent\n• The studio is closed until 5 January, so it can't reply before then"
+ },
+ {
+  "id": "4f21ea26bbaa",
+  "company": "Hachette UK",
+  "title": "Publicity Assistant",
+  "places": [
+   "London"
+  ],
+  "type": "Entry-level job",
+  "sector": "Media & publishing",
+  "mode": "Hybrid",
+  "salary": {
+   "min": 28250,
+   "max": 28250,
+   "period": "year"
+  },
+  "posted": null,
+  "closing": "2027-01-03",
+  "url": "https://opportunities.creativeaccess.org.uk/job/publicity-assistant-49416",
+  "applyUrl": "https://opportunities.creativeaccess.org.uk/job/publicity-assistant-49416",
+  "source": "Creative Access",
+  "size": "Larger",
+  "summary": "An entry-level start in book publicity at one of the UK's big publishing groups.",
+  "skills": [
+   "PR",
+   "Writing",
+   "Organisation"
+  ],
+  "minDegree": null,
+  "subjects": [],
+  "sponsorship": null,
+  "contact": null,
+  "noContact": true,
+  "domain": "hachette.co.uk",
+  "logo": "logos/hachette.co.uk.png",
+  "checked": "2026-12-22",
+  "descSource": "summary",
+  "text": "Listed as an entry-level role on Creative Access, hybrid in London.\n\nOpen the original advert for the full duties and requirements."
  },
  {
   "id": "f395e7c1405b",
@@ -585,7 +212,7 @@
   "noContact": true,
   "domain": null,
   "logo": null,
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "descSource": "summary",
   "text": "The Society of Authors advises and campaigns for writers, illustrators and literary translators.\n\nWhat you would do\n• Answer calls and emails from members\n• Process applications and keep the database accurate\n• Organise committee meetings and events\n• Help keep the office and reception running\n\nWhat they ask for\n• Strong communication and high accuracy\n• Good time management\n• Database or Office 365 experience is a plus\n• A good standard of maths and English\n\nGood to know\n• A tailored cover letter is required, in one document with your CV\n• You need a free Creative Access account to apply"
  },
@@ -628,122 +255,10 @@
   "noContact": true,
   "domain": "fane-group.com",
   "logo": "logos/fane-group.com.png",
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "descSource": "summary",
   "text": "Fane produces live talks and touring shows.\n\nWhat you would do\n• Support the marketing team with admin, budgets and invoices\n• Pull together campaign, sales and social media data\n• Manage print for touring shows\n• Help set up paid social campaigns and audience surveys\n\nWhat they ask for\n• Microsoft Excel, Word and Outlook\n• Meta Ads Manager, Asana or email tools are a plus\n\nGood to know\n• £28,000 a year, paid as a training bursary for six months from February 2027\n• Three days a week in the office\n• A tailored cover letter is required",
   "note": "Open only to people from groups under-represented in the creative industries. Check the advert for who qualifies."
- },
- {
-  "id": "599624c10d4a",
-  "company": "Bloomsbury Publishing",
-  "title": "Production Assistant, Children's Production (9 months)",
-  "places": [
-   "London"
-  ],
-  "type": "Entry-level job",
-  "sector": "Media & publishing",
-  "mode": "Hybrid",
-  "salary": {
-   "min": 28500,
-   "max": 28500,
-   "period": "year"
-  },
-  "posted": null,
-  "closing": "2027-01-03",
-  "url": "https://opportunities.creativeaccess.org.uk/job/production-assistant-childrens-production-9-month-ftc-49383",
-  "applyUrl": "https://opportunities.creativeaccess.org.uk/job/production-assistant-childrens-production-9-month-ftc-49383",
-  "source": "Creative Access",
-  "size": "Larger",
-  "summary": "A nine-month entry-level contract in the team that turns children's books into finished copies.",
-  "skills": [
-   "Production",
-   "Organisation"
-  ],
-  "minDegree": null,
-  "subjects": [],
-  "sponsorship": null,
-  "contact": null,
-  "noContact": true,
-  "domain": null,
-  "logo": null,
-  "checked": "2026-12-21",
-  "descSource": "summary",
-  "text": "Listed as an entry-level role on Creative Access: a nine-month fixed-term contract, hybrid in London.\n\nOpen the original advert for the full duties and requirements."
- },
- {
-  "id": "4f21ea26bbaa",
-  "company": "Hachette UK",
-  "title": "Publicity Assistant",
-  "places": [
-   "London"
-  ],
-  "type": "Entry-level job",
-  "sector": "Media & publishing",
-  "mode": "Hybrid",
-  "salary": {
-   "min": 28250,
-   "max": 28250,
-   "period": "year"
-  },
-  "posted": null,
-  "closing": "2027-01-03",
-  "url": "https://opportunities.creativeaccess.org.uk/job/publicity-assistant-49416",
-  "applyUrl": "https://opportunities.creativeaccess.org.uk/job/publicity-assistant-49416",
-  "source": "Creative Access",
-  "size": "Larger",
-  "summary": "An entry-level start in book publicity at one of the UK's big publishing groups.",
-  "skills": [
-   "PR",
-   "Writing",
-   "Organisation"
-  ],
-  "minDegree": null,
-  "subjects": [],
-  "sponsorship": null,
-  "contact": null,
-  "noContact": true,
-  "domain": "hachette.co.uk",
-  "logo": "logos/hachette.co.uk.png",
-  "checked": "2026-12-21",
-  "descSource": "summary",
-  "text": "Listed as an entry-level role on Creative Access, hybrid in London.\n\nOpen the original advert for the full duties and requirements."
- },
- {
-  "id": "435109662906",
-  "company": "DK",
-  "title": "Sales Operations Assistant, International",
-  "places": [
-   "London"
-  ],
-  "type": "Entry-level job",
-  "sector": "Sales & business development",
-  "mode": null,
-  "salary": {
-   "min": 28500,
-   "max": 28500,
-   "period": "year"
-  },
-  "posted": null,
-  "closing": "2027-01-04",
-  "url": "https://opportunities.creativeaccess.org.uk/job/dk-international-sales-operations-assistant-49487",
-  "applyUrl": "https://opportunities.creativeaccess.org.uk/job/dk-international-sales-operations-assistant-49487",
-  "source": "Creative Access",
-  "size": "Larger",
-  "summary": "An entry-level role supporting the international sales team at an illustrated reference publisher.",
-  "skills": [
-   "Sales",
-   "Administration"
-  ],
-  "minDegree": null,
-  "subjects": [],
-  "sponsorship": null,
-  "contact": null,
-  "noContact": true,
-  "domain": "dk.com",
-  "logo": "logos/dk.com.png",
-  "checked": "2026-12-21",
-  "descSource": "summary",
-  "text": "Listed as an entry-level role on Creative Access, based in Greater London.\n\nOpen the original advert for the full duties and requirements."
  },
  {
   "id": "f9445477f525",
@@ -782,7 +297,7 @@
   "noContact": false,
   "domain": "caecology.co.uk",
   "logo": "logos/caecology.co.uk.png",
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "descSource": "summary",
   "text": "CA Ecology is a small, independent ecological consultancy in Hampshire with a specialism in bats.\n\nWhat you would do\n• Carry out protected species surveys with experienced ecologists\n• Manage survey data and carry out desk studies\n• Help with habitat surveys and reports\n\nWhat they ask for\n• A degree in ecology or a related subject\n• A full driving licence and a car insured for business use\n• Happy to work unsociable hours in survey season\n• Previous survey experience is useful but not essential\n\nGood to know\n• Five to seven months from April 2027, with potential to extend or become permanent\n• They consider applications as they arrive, so apply early"
  },
@@ -824,7 +339,7 @@
   "noContact": false,
   "domain": "cheshirewildlifetrust.org.uk",
   "logo": "logos/cheshirewildlifetrust.org.uk.png",
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "descSource": "summary",
   "text": "Cheshire Wildlife Trust is an independent charity covering Cheshire and nearby boroughs.\n\nWhat you would do\n• Support field surveys and habitat assessments\n• Analyse data and write technical reports\n• Work on habitat creation and Biodiversity Net Gain projects\n\nWhat they ask for\n• Some habitat experience from study, work or volunteering\n• An interest in identifying plants, as you will take a field certificate\n• Strong IT skills and confidence with GIS mapping\n\nGood to know\n• Pay starts at around £25,186\n• A DBS check may be needed\n• No visa sponsorship offered"
  },
@@ -870,89 +385,46 @@
   "noContact": false,
   "domain": "ecologicalservicesltd.com",
   "logo": "logos/ecologicalservicesltd.com.png",
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "descSource": "summary",
   "text": "ESL is an independent ecological consultancy in Lincoln.\n\nWhat you would do\n• Learn to identify plants and classify habitats to a high level\n• Help design and manage new habitats\n• Join protected species surveys and ecological appraisals\n\nWhat they ask for\n• A relevant degree or vocational course, or equal hands-on experience\n• A genuine interest in UK plants\n• Good writing and organisation\n• A full UK driving licence\n\nGood to know\n• Start expected February or March 2027\n• 28 days' leave plus bank holidays"
  },
  {
-  "id": "bccbfb363f1c",
+  "id": "599624c10d4a",
+  "company": "Bloomsbury Publishing",
+  "title": "Production Assistant, Children's Production (9 months)",
   "places": [
    "London"
   ],
-  "mode": "On-site",
-  "salary": null,
+  "type": "Entry-level job",
+  "sector": "Media & publishing",
+  "mode": "Hybrid",
+  "salary": {
+   "min": 28500,
+   "max": 28500,
+   "period": "year"
+  },
   "posted": null,
-  "closing": null,
-  "applyUrl": "https://apply.workable.com/q5-partners/j/B3EBDBBC51/",
-  "source": "Workable",
+  "closing": "2027-01-03",
+  "url": "https://opportunities.creativeaccess.org.uk/job/production-assistant-childrens-production-9-month-ftc-49383",
+  "applyUrl": "https://opportunities.creativeaccess.org.uk/job/production-assistant-childrens-production-9-month-ftc-49383",
+  "source": "Creative Access",
+  "size": "Larger",
+  "summary": "A nine-month entry-level contract in the team that turns children's books into finished copies.",
+  "skills": [
+   "Production",
+   "Organisation"
+  ],
   "minDegree": null,
   "subjects": [],
   "sponsorship": null,
   "contact": null,
-  "noContact": false,
-  "domain": "q5partners.com",
-  "logo": "logos/q5partners.com.png",
+  "noContact": true,
+  "domain": null,
+  "logo": null,
   "checked": "2026-12-22",
   "descSource": "summary",
-  "skills": [
-   "Excel",
-   "Data analysis",
-   "Power BI",
-   "Research",
-   "Client work",
-   "Stakeholder management",
-   "Consulting",
-   "Strategy",
-   "Presenting",
-   "Teamwork",
-   "Problem solving"
-  ],
-  "company": "Q5",
-  "title": "Research Analyst, Autumn 2027",
-  "type": "Internship",
-  "who": "final",
-  "sector": "Consulting & strategy",
-  "size": "Growing",
-  "board": "workable:q5-partners",
-  "url": "https://apply.workable.com/q5-partners/j/B3EBDBBC51/",
-  "summary": "A 12-week contract placement with a London management consultancy, working on live client projects from September 2027.",
-  "text": "Q5 is a management consultancy that works on organisation design, strategy and change for public and private clients.\n\nWhat you would do\n• Research and analyse data for consulting teams on live projects\n• Clean and interpret data in Excel, Power BI or similar\n• Help build models and dashboards\n• Prepare presentations, reports and workshop materials\n• Join stakeholder interviews and workshops\n\nWhat they ask for\n• You are a graduate or in your final year of study\n• Strong numerical and analytical skills\n• Comfortable with Excel, including pivot tables, formulas and charts\n• Clear communication and good teamwork\n\nGood to know\n• Twelve weeks in the London office from 6 September 2027\n• Interviews run until every place is filled, then it closes\n• If you will still be studying in 2027/28, this one is not for you"
- },
- {
-  "id": "a47c19a1a832",
-  "places": [
-   "London"
-  ],
-  "mode": null,
-  "salary": null,
-  "posted": null,
-  "closing": "2027-01-31",
-  "applyUrl": "https://targetjobs.co.uk/jobs/graduate-analyst-265169",
-  "source": "targetjobs",
-  "minDegree": "2:1",
-  "subjects": [],
-  "sponsorship": "no",
-  "contact": null,
-  "noContact": false,
-  "domain": "palladiumdigital.com",
-  "logo": "logos/palladiumdigital.com.png",
-  "checked": "2026-12-22",
-  "descSource": "summary",
-  "skills": [
-   "Research",
-   "Stakeholder management",
-   "Consulting",
-   "Strategy",
-   "Problem solving"
-  ],
-  "company": "Palladium Digital",
-  "title": "Graduate Analyst",
-  "type": "Graduate role",
-  "sector": "Consulting & strategy",
-  "size": "Boutique",
-  "url": "https://targetjobs.co.uk/jobs/graduate-analyst-265169",
-  "summary": "Rotate through due diligence, strategy and technology projects at a boutique digital consultancy that works with private equity and large brands.",
-  "text": "Palladium is a boutique consultancy covering commercial strategy, digital and technology advice, and due diligence for deals.\n\nWhat you would do\n• Market research and competitor analysis\n• Help develop commercial and digital strategies\n• Support due diligence and transaction work\n• Present findings to senior stakeholders\n\nWhat they ask for\n• At least a 2:1 in a relevant subject\n• Problem solving, strong analytical skills and clear communication\n• The right to work in the UK\n\nGood to know\n• Applications close 31 January 2027\n• Screening calls in February, an assessment event in March and final interviews in April"
+  "text": "Listed as an entry-level role on Creative Access: a nine-month fixed-term contract, hybrid in London.\n\nOpen the original advert for the full duties and requirements."
  },
  {
   "id": "6756092f39d2",
@@ -1001,39 +473,77 @@
   "text": "Fide Partners is a boutique strategy consultancy for telecoms, media and technology, with offices in Madrid, London, Bogotá, Boston and Mexico City.\n\nWhat you would do\n• Research, benchmarking and quantitative analysis for client projects\n• Help size markets and assess go-to-market strategies\n• Support commercial due diligence on target companies\n• Help prepare pitches, client presentations and final reports\n\nWhat they ask for\n• Studying for a degree in business, economics, engineering, finance or a related subject\n• Word, Excel and PowerPoint\n• Excellent English; another European language helps\n• A valid UK work permit\n\nGood to know\n• Full time for six months\n• The advert does not say which year of study you must be in\n• They only read CVs sent as a PDF"
  },
  {
-  "id": "25af909647a3",
+  "id": "a47c19a1a832",
   "places": [
    "London"
   ],
   "mode": null,
   "salary": null,
   "posted": null,
-  "closing": null,
-  "applyUrl": "https://careers.dare.global/jobs/8862519-trading-summer-internship-2027",
-  "source": "Teamtailor",
+  "closing": "2027-01-31",
+  "applyUrl": "https://targetjobs.co.uk/jobs/graduate-analyst-265169",
+  "source": "targetjobs",
+  "minDegree": "2:1",
+  "subjects": [],
+  "sponsorship": "no",
+  "contact": null,
+  "noContact": false,
+  "domain": "palladiumdigital.com",
+  "logo": "logos/palladiumdigital.com.png",
+  "checked": "2026-12-22",
+  "descSource": "summary",
+  "skills": [
+   "Research",
+   "Stakeholder management",
+   "Consulting",
+   "Strategy",
+   "Problem solving"
+  ],
+  "company": "Palladium Digital",
+  "title": "Graduate Analyst",
+  "type": "Graduate role",
+  "sector": "Consulting & strategy",
+  "size": "Boutique",
+  "url": "https://targetjobs.co.uk/jobs/graduate-analyst-265169",
+  "summary": "Rotate through due diligence, strategy and technology projects at a boutique digital consultancy that works with private equity and large brands.",
+  "text": "Palladium is a boutique consultancy covering commercial strategy, digital and technology advice, and due diligence for deals.\n\nWhat you would do\n• Market research and competitor analysis\n• Help develop commercial and digital strategies\n• Support due diligence and transaction work\n• Present findings to senior stakeholders\n\nWhat they ask for\n• At least a 2:1 in a relevant subject\n• Problem solving, strong analytical skills and clear communication\n• The right to work in the UK\n\nGood to know\n• Applications close 31 January 2027\n• Screening calls in February, an assessment event in March and final interviews in April"
+ },
+ {
+  "id": "435109662906",
+  "company": "DK",
+  "title": "Sales Operations Assistant, International",
+  "places": [
+   "London"
+  ],
+  "type": "Entry-level job",
+  "sector": "Sales & business development",
+  "mode": null,
+  "salary": {
+   "min": 28500,
+   "max": 28500,
+   "period": "year"
+  },
+  "posted": null,
+  "closing": "2027-01-04",
+  "url": "https://opportunities.creativeaccess.org.uk/job/dk-international-sales-operations-assistant-49487",
+  "applyUrl": "https://opportunities.creativeaccess.org.uk/job/dk-international-sales-operations-assistant-49487",
+  "source": "Creative Access",
+  "size": "Larger",
+  "summary": "An entry-level role supporting the international sales team at an illustrated reference publisher.",
+  "skills": [
+   "Sales",
+   "Administration"
+  ],
   "minDegree": null,
   "subjects": [],
   "sponsorship": null,
   "contact": null,
-  "noContact": false,
-  "domain": null,
-  "logo": null,
+  "noContact": true,
+  "domain": "dk.com",
+  "logo": "logos/dk.com.png",
   "checked": "2026-12-22",
   "descSource": "summary",
-  "skills": [
-   "Excel",
-   "Problem solving"
-  ],
-  "company": "Dare",
-  "title": "Trading Summer Internship 2027",
-  "type": "Internship",
-  "who": "final",
-  "sector": "Finance & investment",
-  "size": "Growing",
-  "board": "teamtailor:careers.dare.global",
-  "url": "https://careers.dare.global/jobs/8862519-trading-summer-internship-2027",
-  "summary": "Six weeks learning to trade energy markets in the City, built as a route into the firm’s graduate trading programme.",
-  "text": "Dare is an energy trading company in the City of London.\n\nWhat you would do\n• Classroom training followed by practical work across the product desks\n• Six weeks in July and August 2027\n\nWhat they ask for\n• You are in your final or penultimate year at university\n• Excellent maths and an analytical mind\n• Good Excel\n• A real interest in markets, perhaps with your own live or practice trading account\n• Clear, confident communication\n\nGood to know\n• It is designed to lead into the Graduate Trading Analyst Programme"
+  "text": "Listed as an entry-level role on Creative Access, based in Greater London.\n\nOpen the original advert for the full duties and requirements."
  },
  {
   "id": "c6c49a3b3c1b",
@@ -1127,84 +637,6 @@
   "text": "Ceox is a technology consultancy near Guildford working for business and public sector clients.\n\nWhat you would do\n• Learn Microsoft Power Platform, Dynamics 365 and Copilot Studio\n• Design and deliver software and AI tools for clients\n• Work towards Microsoft certifications with a mentor\n\nWhat they ask for\n• A first or 2:1, achieved or expected, in science, technology, engineering, maths, business or economics\n• Clear communication with clients and colleagues\n• A programming module or similar experience is a plus\n\nGood to know\n• £30,000, rising to £33,000 after probation, plus profit share\n• Starts January 2027\n• Permanent, working from home with team days in Shalford, near Guildford"
  },
  {
-  "id": "2037761be63b",
-  "places": [
-   "London"
-  ],
-  "mode": null,
-  "salary": {
-   "min": 33790,
-   "max": 33790,
-   "period": "year"
-  },
-  "posted": "2026-12-21",
-  "closing": "2027-01-09",
-  "applyUrl": "https://www.w4mpjobs.org/JobDetails.aspx?jobid=101013",
-  "source": "w4mpjobs",
-  "minDegree": null,
-  "subjects": [],
-  "sponsorship": null,
-  "contact": {
-   "email": "ralph.bennettrichards@parliament.uk"
-  },
-  "noContact": false,
-  "domain": null,
-  "logo": null,
-  "checked": "2026-12-22",
-  "descSource": "summary",
-  "skills": [
-   "Research",
-   "Policy",
-   "Administration",
-   "Problem solving"
-  ],
-  "company": "Office of Martin Rhodes MP",
-  "title": "Parliamentary Assistant",
-  "type": "Entry-level job",
-  "sector": "Policy & charity",
-  "size": "Boutique",
-  "url": "https://www.w4mpjobs.org/JobDetails.aspx?jobid=101013",
-  "summary": "Five months in a small Westminster team doing research, briefings and speeches. Parliamentary experience is not essential.",
-  "text": "Martin Rhodes is the MP for Glasgow North. This is a fixed-term job in his Westminster office.\n\nWhat you would do\n• Research and policy briefings\n• Draft letters, speeches and parliamentary questions\n• Diary management and general administration\n\nWhat they ask for\n• Excellent communication, research and analytical skills\n• Clear, accurate briefings to a deadline\n• An interest in politics and public policy\n• Knowledge of Scottish politics is useful but not essential\n\nGood to know\n• £33,790\n• Runs 22 February to 23 July 2027\n• Interviews on 18 January in Westminster\n• Apply by email with a CV and a covering letter of up to 500 words"
- },
- {
-  "id": "abbaa0016e02",
-  "places": [
-   "London"
-  ],
-  "mode": null,
-  "salary": null,
-  "posted": "2026-12-21",
-  "closing": "2027-01-06",
-  "applyUrl": "https://www.w4mpjobs.org/JobDetails.aspx?jobid=101016",
-  "source": "w4mpjobs",
-  "minDegree": null,
-  "subjects": [],
-  "sponsorship": null,
-  "contact": {
-   "email": "lyonbrownk@parliament.uk"
-  },
-  "noContact": false,
-  "domain": null,
-  "logo": null,
-  "checked": "2026-12-22",
-  "descSource": "summary",
-  "skills": [
-   "Research",
-   "Policy",
-   "Problem solving",
-   "Attention to detail"
-  ],
-  "company": "Office of Gregory Stafford MP",
-  "title": "Parliamentary Researcher",
-  "type": "Entry-level job",
-  "sector": "Policy & charity",
-  "size": "Boutique",
-  "url": "https://www.w4mpjobs.org/JobDetails.aspx?jobid=101016",
-  "summary": "A three-month contract, which may be extended, on health policy research, speeches and briefings for a shadow health minister.",
-  "text": "Gregory Stafford is the MP for Farnham and Bordon and a shadow health minister.\n\nWhat you would do\n• Draft speeches, articles, briefings and letters\n• Research policy and follow developments in health and social care\n• Prepare briefing notes and parliamentary questions\n\nWhat they ask for\n• Excellent writing, research and analytical skills\n• Good organisation and attention to detail\n• Sympathy with the values of the Conservative Party\n• Experience in politics or communications is desirable, not essential\n\nGood to know\n• Pay follows the parliamentary (IPSA) scale and depends on experience\n• Three months at first, with a chance of extension\n• Apply by email by 5pm on 6 January"
- },
- {
   "id": "e399172fd48f",
   "places": [
    "Belfast"
@@ -1240,46 +672,6 @@
   "url": "https://environmentjob.co.uk/jobs/112630-peatland-restoration-traineeship-x6",
   "summary": "A paid ten-month start in conservation, with accredited training and hands-on peatland work across Northern Ireland.",
   "text": "Ulster Wildlife is a conservation charity in Northern Ireland. It is taking on six trainees.\n\nWhat you would do\n• Hands-on peatland restoration\n• Ecological monitoring, GIS and environmental data collection\n• Work with communities, volunteers and partners\n\nWhat they ask for\n• A passion for nature and an interest in starting a conservation career\n• Willingness to learn and work in a team\n• Able to work outdoors in all seasons on uneven ground\n\nGood to know\n• £13.21 an hour, 35 hours a week\n• Runs 12 April 2027 to 11 February 2028\n• Closes at noon on 18 January 2027"
- },
- {
-  "id": "481079ce4671",
-  "places": [
-   "Leatherhead"
-  ],
-  "mode": "Hybrid",
-  "salary": {
-   "min": 28579,
-   "max": 31586,
-   "period": "year"
-  },
-  "posted": null,
-  "closing": "2027-01-10",
-  "applyUrl": "https://environmentjob.co.uk/jobs/112717-assistant-project-officer",
-  "source": "environmentjob",
-  "minDegree": null,
-  "subjects": [],
-  "sponsorship": null,
-  "contact": null,
-  "noContact": false,
-  "domain": "southeastriverstrust.org",
-  "logo": "logos/southeastriverstrust.org.png",
-  "checked": "2026-12-22",
-  "descSource": "summary",
-  "skills": [
-   "CAD",
-   "Ecology surveys",
-   "Social media",
-   "Project management",
-   "Presenting"
-  ],
-  "company": "South East Rivers Trust",
-  "title": "Assistant Project Officer",
-  "type": "Entry-level job",
-  "sector": "Environment & energy",
-  "size": "Boutique",
-  "url": "https://environmentjob.co.uk/jobs/112717-assistant-project-officer",
-  "summary": "Help plan and deliver river restoration projects across the South East, learning on the job from experienced colleagues.",
-  "text": "The South East Rivers Trust restores rivers and wetlands across the region.\n\nWhat you would do\n• Help design and deliver river restoration and habitat projects\n• Practical work on site with contractors and volunteers\n• Project planning, funding applications and monitoring\n• Share results through social media and presentations\n\nWhat they ask for\n• A relevant degree, or practical experience in river restoration or conservation\n• An understanding of river processes and ecology\n• Good communication and IT skills\n• CAD is a plus\n\nGood to know\n• Permanent and full time, with extensive travel in the region\n• In the Leatherhead office up to four times a month\n• It may close before 10 January"
  },
  {
   "id": "20e3e6433e3d",
@@ -1326,6 +718,123 @@
   "text": "Harbottle & Lewis is a London law firm known for media, entertainment, technology and private client work.\n\nWhat it is\n• A training contract to qualify as a solicitor, starting in 2029\n\nWhat they look for\n• A real passion for law and a clear reason for choosing this firm\n• Teamwork, communication and attention to detail\n• Any work experience counts, legal or not\n\nGood to know\n• Applications close 31 January 2027\n• The firm’s page does not give pay, so the figure shown comes from Legal Cheek"
  },
  {
+  "id": "481079ce4671",
+  "places": [
+   "Leatherhead"
+  ],
+  "mode": "Hybrid",
+  "salary": {
+   "min": 28579,
+   "max": 31586,
+   "period": "year"
+  },
+  "posted": null,
+  "closing": "2027-01-10",
+  "applyUrl": "https://environmentjob.co.uk/jobs/112717-assistant-project-officer",
+  "source": "environmentjob",
+  "minDegree": null,
+  "subjects": [],
+  "sponsorship": null,
+  "contact": null,
+  "noContact": false,
+  "domain": "southeastriverstrust.org",
+  "logo": "logos/southeastriverstrust.org.png",
+  "checked": "2026-12-22",
+  "descSource": "summary",
+  "skills": [
+   "CAD",
+   "Ecology surveys",
+   "Social media",
+   "Project management",
+   "Presenting"
+  ],
+  "company": "South East Rivers Trust",
+  "title": "Assistant Project Officer",
+  "type": "Entry-level job",
+  "sector": "Environment & energy",
+  "size": "Boutique",
+  "url": "https://environmentjob.co.uk/jobs/112717-assistant-project-officer",
+  "summary": "Help plan and deliver river restoration projects across the South East, learning on the job from experienced colleagues.",
+  "text": "The South East Rivers Trust restores rivers and wetlands across the region.\n\nWhat you would do\n• Help design and deliver river restoration and habitat projects\n• Practical work on site with contractors and volunteers\n• Project planning, funding applications and monitoring\n• Share results through social media and presentations\n\nWhat they ask for\n• A relevant degree, or practical experience in river restoration or conservation\n• An understanding of river processes and ecology\n• Good communication and IT skills\n• CAD is a plus\n\nGood to know\n• Permanent and full time, with extensive travel in the region\n• In the Leatherhead office up to four times a month\n• It may close before 10 January"
+ },
+ {
+  "id": "2037761be63b",
+  "places": [
+   "London"
+  ],
+  "mode": null,
+  "salary": {
+   "min": 33790,
+   "max": 33790,
+   "period": "year"
+  },
+  "posted": "2026-12-21",
+  "closing": "2027-01-09",
+  "applyUrl": "https://www.w4mpjobs.org/JobDetails.aspx?jobid=101013",
+  "source": "w4mpjobs",
+  "minDegree": null,
+  "subjects": [],
+  "sponsorship": null,
+  "contact": {
+   "email": "ralph.bennettrichards@parliament.uk"
+  },
+  "noContact": false,
+  "domain": null,
+  "logo": null,
+  "checked": "2026-12-22",
+  "descSource": "summary",
+  "skills": [
+   "Research",
+   "Policy",
+   "Administration",
+   "Problem solving"
+  ],
+  "company": "Office of Martin Rhodes MP",
+  "title": "Parliamentary Assistant",
+  "type": "Entry-level job",
+  "sector": "Policy & charity",
+  "size": "Boutique",
+  "url": "https://www.w4mpjobs.org/JobDetails.aspx?jobid=101013",
+  "summary": "Five months in a small Westminster team doing research, briefings and speeches. Parliamentary experience is not essential.",
+  "text": "Martin Rhodes is the MP for Glasgow North. This is a fixed-term job in his Westminster office.\n\nWhat you would do\n• Research and policy briefings\n• Draft letters, speeches and parliamentary questions\n• Diary management and general administration\n\nWhat they ask for\n• Excellent communication, research and analytical skills\n• Clear, accurate briefings to a deadline\n• An interest in politics and public policy\n• Knowledge of Scottish politics is useful but not essential\n\nGood to know\n• £33,790\n• Runs 22 February to 23 July 2027\n• Interviews on 18 January in Westminster\n• Apply by email with a CV and a covering letter of up to 500 words"
+ },
+ {
+  "id": "79a3cd724a02",
+  "places": [
+   "London"
+  ],
+  "mode": "On-site",
+  "salary": null,
+  "posted": null,
+  "closing": "2027-04-23",
+  "applyUrl": "https://forsters.grad.allhires.com/app/",
+  "source": "Employer website",
+  "minDegree": null,
+  "subjects": [],
+  "sponsorship": null,
+  "contact": {
+   "email": "earlycareers@forsters.co.uk"
+  },
+  "noContact": false,
+  "domain": "forsters.co.uk",
+  "logo": "logos/forsters.co.uk.png",
+  "checked": "2026-12-22",
+  "descSource": "summary",
+  "skills": [
+   "Legal research"
+  ],
+  "company": "Forsters",
+  "title": "First Year Insight Day",
+  "type": "Spring week",
+  "who": "first",
+  "sector": "Law & compliance",
+  "size": "Growing",
+  "url": "https://www.forsters.co.uk/early-careers/open-days-and-events",
+  "openText": "4 May 2027 first year insight day",
+  "summary": "A day at a London law firm on 4 May 2027, meeting trainees and hearing from different departments.",
+  "text": "Forsters is a London law firm.\n\nWhat you would do\n• Talk to trainees about their work\n• Hear from different departments\n• Learn about the firm’s inclusion and responsible business work\n\nWho it is for\n• Students who are still studying and cannot yet apply for vacation schemes or training contracts\n\nGood to know\n• 4 May 2027, in person\n• Applications close 23 April 2027, or earlier if they get enough\n• Help with travel costs is available"
+ },
+ {
   "id": "ad3d106e90f4",
   "places": [
    "London"
@@ -1368,118 +877,40 @@
   "text": "Northridge is an independent London law firm focused on sport.\n\nWhat it is\n• A training contract to qualify as a solicitor, starting in 2029\n• Two trainee places\n\nWhat they look for\n• A 2:1 or above, achieved or expected\n• A real interest in sports law\n\nGood to know\n• LawCareers.Net gives the deadline as 29 January 2027. The firm’s own page lists the vacancy without a date, so check it first\n• The pay shown comes from Chambers Student, not the advert"
  },
  {
-  "id": "b95d34125e0d",
+  "id": "abbaa0016e02",
   "places": [
    "London"
   ],
-  "mode": "On-site",
+  "mode": null,
   "salary": null,
-  "posted": null,
-  "closing": "2027-01-31",
-  "applyUrl": "https://apply.workable.com/capula-investment-management-ltd/j/67C15133C9/",
-  "source": "Workable",
-  "minDegree": "2:1",
-  "subjects": [
-   "Mathematics",
-   "Physics",
-   "Engineering",
-   "Computer science",
-   "STEM"
-  ],
+  "posted": "2026-12-21",
+  "closing": "2027-01-06",
+  "applyUrl": "https://www.w4mpjobs.org/JobDetails.aspx?jobid=101016",
+  "source": "w4mpjobs",
+  "minDegree": null,
+  "subjects": [],
   "sponsorship": null,
-  "contact": null,
+  "contact": {
+   "email": "lyonbrownk@parliament.uk"
+  },
   "noContact": false,
   "domain": null,
   "logo": null,
   "checked": "2026-12-22",
   "descSource": "summary",
   "skills": [
-   "Python"
+   "Research",
+   "Policy",
+   "Problem solving",
+   "Attention to detail"
   ],
-  "company": "Capula",
-  "title": "Discover Capula, insight day",
-  "type": "Spring week",
-  "who": "first",
-  "sector": "Finance & investment",
-  "size": "Growing",
-  "board": "workable:capula-investment-management-ltd",
-  "url": "https://apply.workable.com/capula-investment-management-ltd/j/67C15133C9/",
-  "summary": "A day inside a London hedge fund in mid-April, with a trading simulation and a possible fast track to its 2028 summer internship.",
-  "text": "Capula is a hedge fund with its headquarters in London.\n\nWhat you would do\n• Hear from past interns, traders and portfolio managers\n• Take part in a trading simulation\n\nWhat they ask for\n• A first or second-year student graduating in 2029, on track for a 2:1\n• A quantitative degree such as maths, physics, engineering or computer science\n• Solid Python\n• Based in the UK now\n\nGood to know\n• Mid-April 2027 at the London office\n• An online Python challenge comes first, then a short call\n• Reasonable UK travel costs are repaid\n• Applications close 31 January",
-  "note": "For first or second-year students graduating in 2029."
- },
- {
-  "id": "ff008ff84948",
-  "places": [
-   "London"
-  ],
-  "mode": null,
-  "salary": null,
-  "posted": null,
-  "closing": null,
-  "applyUrl": "https://job-boards.greenhouse.io/mavensecuritiesholdingltd/jobs/8230037",
-  "source": "Greenhouse",
-  "minDegree": null,
-  "subjects": [],
-  "sponsorship": null,
-  "contact": null,
-  "noContact": false,
-  "domain": "mavensecurities.com",
-  "logo": "logos/mavensecurities.com.png",
-  "checked": "2026-12-22",
-  "descSource": "summary",
-  "skills": [
-   "Python",
-   "C++",
-   "Problem solving"
-  ],
-  "company": "Maven Securities",
-  "title": "Women in Technology Spring Week 2027",
-  "type": "Spring week",
-  "who": "first",
-  "unpaid": true,
-  "sector": "Technology & data",
-  "size": "Growing",
-  "board": "greenhouse:mavensecuritiesholdingltd",
-  "url": "https://job-boards.greenhouse.io/mavensecuritiesholdingltd/jobs/8230037",
-  "summary": "A week of coding sessions, shadowing and a hackathon at a London trading firm, with places on the 2028 internship up for grabs.",
-  "text": "Maven Securities is a proprietary trading firm.\n\nWhat you would do\n• Shadow graduate developers\n• Python and C++ training sessions\n• A hackathon with the rest of the group\n• Meet people from each department\n\nWhat they ask for\n• First year of a three-year course, or second year of a four-year course, studying in the UK\n• An interest in technology and problem solving\n\nGood to know\n• 12 to 16 April 2027 in London\n• It is unpaid\n• You are assessed during the week for a fast-tracked place on the 2028 software internship",
-  "note": "Open only to women and non-binary students."
- },
- {
-  "id": "79a3cd724a02",
-  "places": [
-   "London"
-  ],
-  "mode": "On-site",
-  "salary": null,
-  "posted": null,
-  "closing": "2027-04-23",
-  "applyUrl": "https://forsters.grad.allhires.com/app/",
-  "source": "Employer website",
-  "minDegree": null,
-  "subjects": [],
-  "sponsorship": null,
-  "contact": {
-   "email": "earlycareers@forsters.co.uk"
-  },
-  "noContact": false,
-  "domain": "forsters.co.uk",
-  "logo": "logos/forsters.co.uk.png",
-  "checked": "2026-12-22",
-  "descSource": "summary",
-  "skills": [
-   "Legal research"
-  ],
-  "company": "Forsters",
-  "title": "First Year Insight Day",
-  "type": "Spring week",
-  "who": "first",
-  "sector": "Law & compliance",
-  "size": "Growing",
-  "url": "https://www.forsters.co.uk/early-careers/open-days-and-events",
-  "openText": "4 May 2027 first year insight day",
-  "summary": "A day at a London law firm on 4 May 2027, meeting trainees and hearing from different departments.",
-  "text": "Forsters is a London law firm.\n\nWhat you would do\n• Talk to trainees about their work\n• Hear from different departments\n• Learn about the firm’s inclusion and responsible business work\n\nWho it is for\n• Students who are still studying and cannot yet apply for vacation schemes or training contracts\n\nGood to know\n• 4 May 2027, in person\n• Applications close 23 April 2027, or earlier if they get enough\n• Help with travel costs is available"
+  "company": "Office of Gregory Stafford MP",
+  "title": "Parliamentary Researcher",
+  "type": "Entry-level job",
+  "sector": "Policy & charity",
+  "size": "Boutique",
+  "url": "https://www.w4mpjobs.org/JobDetails.aspx?jobid=101016",
+  "summary": "A three-month contract, which may be extended, on health policy research, speeches and briefings for a shadow health minister.",
+  "text": "Gregory Stafford is the MP for Farnham and Bordon and a shadow health minister.\n\nWhat you would do\n• Draft speeches, articles, briefings and letters\n• Research policy and follow developments in health and social care\n• Prepare briefing notes and parliamentary questions\n\nWhat they ask for\n• Excellent writing, research and analytical skills\n• Good organisation and attention to detail\n• Sympathy with the values of the Conservative Party\n• Experience in politics or communications is desirable, not essential\n\nGood to know\n• Pay follows the parliamentary (IPSA) scale and depends on experience\n• Three months at first, with a chance of extension\n• Apply by email by 5pm on 6 January"
  }
 ]
