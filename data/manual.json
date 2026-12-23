@@ -1,91 +1,47 @@
 [
  {
-  "id": "2004ad2072c2",
-  "company": "Blast Theory",
-  "title": "Artists' Assistant",
+  "id": "031c25694117",
+  "company": "Fane",
+  "title": "Marketing Operations Assistant",
   "places": [
-   "Brighton"
+   "London"
   ],
   "type": "Entry-level job",
-  "sector": "Arts & design",
-  "mode": "On-site",
+  "sector": "Marketing & PR",
+  "mode": "Hybrid",
   "salary": {
-   "min": 27500,
-   "max": 27500,
+   "min": 28000,
+   "max": 28000,
    "period": "year"
   },
   "posted": null,
-  "closing": "2027-01-05",
-  "url": "https://opportunities.creativeaccess.org.uk/job/artists-assistant-48909",
-  "applyUrl": "https://opportunities.creativeaccess.org.uk/job/artists-assistant-48909",
+  "closing": "2027-01-03",
+  "url": "https://opportunities.creativeaccess.org.uk/job/marketing-operations-assistant-49294",
+  "applyUrl": "https://opportunities.creativeaccess.org.uk/job/marketing-operations-assistant-49294",
   "source": "Creative Access",
   "size": "Boutique",
-  "summary": "Support an artist group that makes games, films and interactive work. Three days a week: production, research, making and digital content.",
+  "summary": "A six-month paid traineeship in live events marketing: campaigns, print, audience research and reporting.",
   "skills": [
-   "Production",
-   "Video editing",
-   "Research",
-   "Social media",
+   "Marketing",
+   "Excel",
+   "Microsoft Office",
+   "Data analysis",
+   "Paid ads",
    "Administration",
-   "Events",
+   "Writing",
    "Organisation"
   ],
   "minDegree": null,
   "subjects": [],
   "sponsorship": null,
   "contact": null,
-  "noContact": false,
-  "domain": null,
-  "logo": null,
+  "noContact": true,
+  "domain": "fane-group.com",
+  "logo": "logos/fane-group.com.png",
   "checked": "2026-12-23",
   "descSource": "summary",
-  "text": "Blast Theory is an internationally known artists' group based in Portslade, Brighton.\n\nWhat you would do\n• Help with production, travel and equipment\n• Run the studio day to day\n• Research, test and make things with the artists\n• Edit video, update the website and keep the archive in order\n\nWhat they ask for\n• Practical, careful and well organised\n• You may be a recent graduate or early in your career\n• No degree needed; study, volunteering and personal projects count\n\nGood to know\n• Closes at 9am on 5 January\n• £16,500 actual pay for three days a week (£27,500 full-time equivalent)\n• Fixed term to 31 October 2027, possibly becoming permanent\n• The studio is closed until 5 January, so it can't reply before then"
- },
- {
-  "id": "cd8b4d3e129e",
-  "company": "Method Consulting",
-  "title": "Graduate Sustainability Consultant & BREEAM Assessor",
-  "places": [
-   "Swindon",
-   "Bristol"
-  ],
-  "type": "Graduate role",
-  "sector": "Environment & energy",
-  "mode": "Hybrid",
-  "salary": {
-   "min": 32000,
-   "max": 32000,
-   "period": "year"
-  },
-  "posted": null,
-  "closing": "2027-01-31",
-  "url": "https://www.methodllp.com/careers/graduate-careers/graduate-vacancies/graduate-sustainability-consultant-breeam-assessor/",
-  "applyUrl": "https://www.methodllp.com/careers/graduate-careers/graduate-vacancies/graduate-sustainability-consultant-breeam-assessor/",
-  "source": "Employer website",
-  "size": "Boutique",
-  "summary": "Help clients cut the environmental impact of their buildings and train as a BREEAM assessor. £32,000, starting September 2027.",
-  "skills": [
-   "Sustainability",
-   "BREEAM",
-   "Client work",
-   "Organisation",
-   "Communication",
-   "Teamwork"
-  ],
-  "minDegree": null,
-  "subjects": [
-   "Environmental science",
-   "Geography",
-   "Engineering"
-  ],
-  "sponsorship": "no",
-  "contact": null,
-  "noContact": false,
-  "domain": "methodllp.com",
-  "logo": "logos/methodllp.com.png",
-  "checked": "2026-12-23",
-  "descSource": "summary",
-  "text": "Method is an independent sustainability and engineering consultancy for buildings.\n\nWhat you would do\n• Advise clients on reducing a building's environmental impact\n• Support BREEAM and similar rating assessments\n• Work across many clients and project types\n• Possibly measure the carbon in construction materials\n\nWhat they ask for\n• A degree in environmental science, geography, sustainability, engineering or similar\n• Clear written and spoken communication\n• Good planning across competing deadlines\n• Some awareness of BREEAM is a plus\n\nGood to know\n• Send a CV and a covering letter as separate PDFs, quoting reference MC0010\n• No visa sponsorship offered"
+  "text": "Fane produces live talks and touring shows.\n\nWhat you would do\n• Support the marketing team with admin, budgets and invoices\n• Pull together campaign, sales and social media data\n• Manage print for touring shows\n• Help set up paid social campaigns and audience surveys\n\nWhat they ask for\n• Microsoft Excel, Word and Outlook\n• Meta Ads Manager, Asana or email tools are a plus\n\nGood to know\n• £28,000 a year, paid as a training bursary for six months from February 2027\n• Three days a week in the office\n• A tailored cover letter is required",
+  "note": "Open only to people from groups under-represented in the creative industries. Check the advert for who qualifies."
  },
  {
   "id": "6b94619dd320",
@@ -136,34 +92,75 @@
   "text": "Method is an independent sustainability and engineering consultancy for buildings. The graduate programme lasts around two to three years.\n\nWhat you would do\n• Build 3D computer models to test energy use, comfort and daylight\n• Check projects against energy and comfort standards\n• Advise design teams on passive design and renewables\n• Visit construction sites and existing buildings\n\nWhat they ask for\n• A degree in engineering, physical sciences or sustainable building design\n• Understanding of thermodynamics and energy systems\n• Experience with IES Virtual Environment software\n• Coding, Revit or AutoCAD helps but is not essential\n\nGood to know\n• Send a CV and a covering letter as separate PDFs, quoting reference MC008\n• Interviews are planned for February or March 2027\n• No visa sponsorship offered"
  },
  {
-  "id": "031c25694117",
-  "company": "Fane",
-  "title": "Marketing Operations Assistant",
+  "id": "cd8b4d3e129e",
+  "company": "Method Consulting",
+  "title": "Graduate Sustainability Consultant & BREEAM Assessor",
+  "places": [
+   "Swindon",
+   "Bristol"
+  ],
+  "type": "Graduate role",
+  "sector": "Environment & energy",
+  "mode": "Hybrid",
+  "salary": {
+   "min": 32000,
+   "max": 32000,
+   "period": "year"
+  },
+  "posted": null,
+  "closing": "2027-01-31",
+  "url": "https://www.methodllp.com/careers/graduate-careers/graduate-vacancies/graduate-sustainability-consultant-breeam-assessor/",
+  "applyUrl": "https://www.methodllp.com/careers/graduate-careers/graduate-vacancies/graduate-sustainability-consultant-breeam-assessor/",
+  "source": "Employer website",
+  "size": "Boutique",
+  "summary": "Help clients cut the environmental impact of their buildings and train as a BREEAM assessor. £32,000, starting September 2027.",
+  "skills": [
+   "Sustainability",
+   "BREEAM",
+   "Client work",
+   "Organisation",
+   "Communication",
+   "Teamwork"
+  ],
+  "minDegree": null,
+  "subjects": [
+   "Environmental science",
+   "Geography",
+   "Engineering"
+  ],
+  "sponsorship": "no",
+  "contact": null,
+  "noContact": false,
+  "domain": "methodllp.com",
+  "logo": "logos/methodllp.com.png",
+  "checked": "2026-12-23",
+  "descSource": "summary",
+  "text": "Method is an independent sustainability and engineering consultancy for buildings.\n\nWhat you would do\n• Advise clients on reducing a building's environmental impact\n• Support BREEAM and similar rating assessments\n• Work across many clients and project types\n• Possibly measure the carbon in construction materials\n\nWhat they ask for\n• A degree in environmental science, geography, sustainability, engineering or similar\n• Clear written and spoken communication\n• Good planning across competing deadlines\n• Some awareness of BREEAM is a plus\n\nGood to know\n• Send a CV and a covering letter as separate PDFs, quoting reference MC0010\n• No visa sponsorship offered"
+ },
+ {
+  "id": "4f21ea26bbaa",
+  "company": "Hachette UK",
+  "title": "Publicity Assistant",
   "places": [
    "London"
   ],
   "type": "Entry-level job",
-  "sector": "Marketing & PR",
+  "sector": "Media & publishing",
   "mode": "Hybrid",
   "salary": {
-   "min": 28000,
-   "max": 28000,
+   "min": 28250,
+   "max": 28250,
    "period": "year"
   },
   "posted": null,
   "closing": "2027-01-03",
-  "url": "https://opportunities.creativeaccess.org.uk/job/marketing-operations-assistant-49294",
-  "applyUrl": "https://opportunities.creativeaccess.org.uk/job/marketing-operations-assistant-49294",
+  "url": "https://opportunities.creativeaccess.org.uk/job/publicity-assistant-49416",
+  "applyUrl": "https://opportunities.creativeaccess.org.uk/job/publicity-assistant-49416",
   "source": "Creative Access",
-  "size": "Boutique",
-  "summary": "A six-month paid traineeship in live events marketing: campaigns, print, audience research and reporting.",
+  "size": "Larger",
+  "summary": "An entry-level start in book publicity at one of the UK's big publishing groups.",
   "skills": [
-   "Marketing",
-   "Excel",
-   "Microsoft Office",
-   "Data analysis",
-   "Paid ads",
-   "Administration",
+   "PR",
    "Writing",
    "Organisation"
   ],
@@ -172,12 +169,11 @@
   "sponsorship": null,
   "contact": null,
   "noContact": true,
-  "domain": "fane-group.com",
-  "logo": "logos/fane-group.com.png",
+  "domain": "hachette.co.uk",
+  "logo": "logos/hachette.co.uk.png",
   "checked": "2026-12-23",
   "descSource": "summary",
-  "text": "Fane produces live talks and touring shows.\n\nWhat you would do\n• Support the marketing team with admin, budgets and invoices\n• Pull together campaign, sales and social media data\n• Manage print for touring shows\n• Help set up paid social campaigns and audience surveys\n\nWhat they ask for\n• Microsoft Excel, Word and Outlook\n• Meta Ads Manager, Asana or email tools are a plus\n\nGood to know\n• £28,000 a year, paid as a training bursary for six months from February 2027\n• Three days a week in the office\n• A tailored cover letter is required",
-  "note": "Open only to people from groups under-represented in the creative industries. Check the advert for who qualifies."
+  "text": "Listed as an entry-level role on Creative Access, hybrid in London.\n\nOpen the original advert for the full duties and requirements."
  },
  {
   "id": "f395e7c1405b",
@@ -223,9 +219,9 @@
   "text": "The Society of Authors advises and campaigns for writers, illustrators and literary translators.\n\nWhat you would do\n• Answer calls and emails from members\n• Process applications and keep the database accurate\n• Organise committee meetings and events\n• Help keep the office and reception running\n\nWhat they ask for\n• Strong communication and high accuracy\n• Good time management\n• Database or Office 365 experience is a plus\n• A good standard of maths and English\n\nGood to know\n• A tailored cover letter is required, in one document with your CV\n• You need a free Creative Access account to apply"
  },
  {
-  "id": "4f21ea26bbaa",
-  "company": "Hachette UK",
-  "title": "Publicity Assistant",
+  "id": "599624c10d4a",
+  "company": "Bloomsbury Publishing",
+  "title": "Production Assistant, Children's Production (9 months)",
   "places": [
    "London"
   ],
@@ -233,20 +229,19 @@
   "sector": "Media & publishing",
   "mode": "Hybrid",
   "salary": {
-   "min": 28250,
-   "max": 28250,
+   "min": 28500,
+   "max": 28500,
    "period": "year"
   },
   "posted": null,
   "closing": "2027-01-03",
-  "url": "https://opportunities.creativeaccess.org.uk/job/publicity-assistant-49416",
-  "applyUrl": "https://opportunities.creativeaccess.org.uk/job/publicity-assistant-49416",
+  "url": "https://opportunities.creativeaccess.org.uk/job/production-assistant-childrens-production-9-month-ftc-49383",
+  "applyUrl": "https://opportunities.creativeaccess.org.uk/job/production-assistant-childrens-production-9-month-ftc-49383",
   "source": "Creative Access",
   "size": "Larger",
-  "summary": "An entry-level start in book publicity at one of the UK's big publishing groups.",
+  "summary": "A nine-month entry-level contract in the team that turns children's books into finished copies.",
   "skills": [
-   "PR",
-   "Writing",
+   "Production",
    "Organisation"
   ],
   "minDegree": null,
@@ -254,11 +249,11 @@
   "sponsorship": null,
   "contact": null,
   "noContact": true,
-  "domain": "hachette.co.uk",
-  "logo": "logos/hachette.co.uk.png",
+  "domain": null,
+  "logo": null,
   "checked": "2026-12-23",
   "descSource": "summary",
-  "text": "Listed as an entry-level role on Creative Access, hybrid in London.\n\nOpen the original advert for the full duties and requirements."
+  "text": "Listed as an entry-level role on Creative Access: a nine-month fixed-term contract, hybrid in London.\n\nOpen the original advert for the full duties and requirements."
  },
  {
   "id": "f9445477f525",
@@ -302,41 +297,41 @@
   "text": "CA Ecology is a small, independent ecological consultancy in Hampshire with a specialism in bats.\n\nWhat you would do\n• Carry out protected species surveys with experienced ecologists\n• Manage survey data and carry out desk studies\n• Help with habitat surveys and reports\n\nWhat they ask for\n• A degree in ecology or a related subject\n• A full driving licence and a car insured for business use\n• Happy to work unsociable hours in survey season\n• Previous survey experience is useful but not essential\n\nGood to know\n• Five to seven months from April 2027, with potential to extend or become permanent\n• They consider applications as they arrive, so apply early"
  },
  {
-  "id": "599624c10d4a",
-  "company": "Bloomsbury Publishing",
-  "title": "Production Assistant, Children's Production (9 months)",
+  "id": "435109662906",
+  "company": "DK",
+  "title": "Sales Operations Assistant, International",
   "places": [
    "London"
   ],
   "type": "Entry-level job",
-  "sector": "Media & publishing",
-  "mode": "Hybrid",
+  "sector": "Sales & business development",
+  "mode": null,
   "salary": {
    "min": 28500,
    "max": 28500,
    "period": "year"
   },
   "posted": null,
-  "closing": "2027-01-03",
-  "url": "https://opportunities.creativeaccess.org.uk/job/production-assistant-childrens-production-9-month-ftc-49383",
-  "applyUrl": "https://opportunities.creativeaccess.org.uk/job/production-assistant-childrens-production-9-month-ftc-49383",
+  "closing": "2027-01-04",
+  "url": "https://opportunities.creativeaccess.org.uk/job/dk-international-sales-operations-assistant-49487",
+  "applyUrl": "https://opportunities.creativeaccess.org.uk/job/dk-international-sales-operations-assistant-49487",
   "source": "Creative Access",
   "size": "Larger",
-  "summary": "A nine-month entry-level contract in the team that turns children's books into finished copies.",
+  "summary": "An entry-level role supporting the international sales team at an illustrated reference publisher.",
   "skills": [
-   "Production",
-   "Organisation"
+   "Sales",
+   "Administration"
   ],
   "minDegree": null,
   "subjects": [],
   "sponsorship": null,
   "contact": null,
   "noContact": true,
-  "domain": null,
-  "logo": null,
+  "domain": "dk.com",
+  "logo": "logos/dk.com.png",
   "checked": "2026-12-23",
   "descSource": "summary",
-  "text": "Listed as an entry-level role on Creative Access: a nine-month fixed-term contract, hybrid in London.\n\nOpen the original advert for the full duties and requirements."
+  "text": "Listed as an entry-level role on Creative Access, based in Greater London.\n\nOpen the original advert for the full duties and requirements."
  },
  {
   "id": "303e25962f2b",
@@ -381,41 +376,46 @@
   "text": "Cheshire Wildlife Trust is an independent charity covering Cheshire and nearby boroughs.\n\nWhat you would do\n• Support field surveys and habitat assessments\n• Analyse data and write technical reports\n• Work on habitat creation and Biodiversity Net Gain projects\n\nWhat they ask for\n• Some habitat experience from study, work or volunteering\n• An interest in identifying plants, as you will take a field certificate\n• Strong IT skills and confidence with GIS mapping\n\nGood to know\n• Pay starts at around £25,186\n• A DBS check may be needed\n• No visa sponsorship offered"
  },
  {
-  "id": "435109662906",
-  "company": "DK",
-  "title": "Sales Operations Assistant, International",
+  "id": "2004ad2072c2",
+  "company": "Blast Theory",
+  "title": "Artists' Assistant",
   "places": [
-   "London"
+   "Brighton"
   ],
   "type": "Entry-level job",
-  "sector": "Sales & business development",
-  "mode": null,
+  "sector": "Arts & design",
+  "mode": "On-site",
   "salary": {
-   "min": 28500,
-   "max": 28500,
+   "min": 27500,
+   "max": 27500,
    "period": "year"
   },
   "posted": null,
-  "closing": "2027-01-04",
-  "url": "https://opportunities.creativeaccess.org.uk/job/dk-international-sales-operations-assistant-49487",
-  "applyUrl": "https://opportunities.creativeaccess.org.uk/job/dk-international-sales-operations-assistant-49487",
+  "closing": "2027-01-05",
+  "url": "https://opportunities.creativeaccess.org.uk/job/artists-assistant-48909",
+  "applyUrl": "https://opportunities.creativeaccess.org.uk/job/artists-assistant-48909",
   "source": "Creative Access",
-  "size": "Larger",
-  "summary": "An entry-level role supporting the international sales team at an illustrated reference publisher.",
+  "size": "Boutique",
+  "summary": "Support an artist group that makes games, films and interactive work. Three days a week: production, research, making and digital content.",
   "skills": [
-   "Sales",
-   "Administration"
+   "Production",
+   "Video editing",
+   "Research",
+   "Social media",
+   "Administration",
+   "Events",
+   "Organisation"
   ],
   "minDegree": null,
   "subjects": [],
   "sponsorship": null,
   "contact": null,
-  "noContact": true,
-  "domain": "dk.com",
-  "logo": "logos/dk.com.png",
+  "noContact": false,
+  "domain": null,
+  "logo": null,
   "checked": "2026-12-23",
   "descSource": "summary",
-  "text": "Listed as an entry-level role on Creative Access, based in Greater London.\n\nOpen the original advert for the full duties and requirements."
+  "text": "Blast Theory is an internationally known artists' group based in Portslade, Brighton.\n\nWhat you would do\n• Help with production, travel and equipment\n• Run the studio day to day\n• Research, test and make things with the artists\n• Edit video, update the website and keep the archive in order\n\nWhat they ask for\n• Practical, careful and well organised\n• You may be a recent graduate or early in your career\n• No degree needed; study, volunteering and personal projects count\n\nGood to know\n• Closes at 9am on 5 January\n• £16,500 actual pay for three days a week (£27,500 full-time equivalent)\n• Fixed term to 31 October 2027, possibly becoming permanent\n• The studio is closed until 5 January, so it can't reply before then"
  },
  {
   "id": "0f1951b396b1",
@@ -464,6 +464,87 @@
   "text": "ESL is an independent ecological consultancy in Lincoln.\n\nWhat you would do\n• Learn to identify plants and classify habitats to a high level\n• Help design and manage new habitats\n• Join protected species surveys and ecological appraisals\n\nWhat they ask for\n• A relevant degree or vocational course, or equal hands-on experience\n• A genuine interest in UK plants\n• Good writing and organisation\n• A full UK driving licence\n\nGood to know\n• Start expected February or March 2027\n• 28 days' leave plus bank holidays"
  },
  {
+  "id": "20e3e6433e3d",
+  "places": [
+   "London"
+  ],
+  "mode": null,
+  "salary": null,
+  "posted": null,
+  "closing": "2027-01-31",
+  "applyUrl": "https://apply.candidats.io/0fb7b988-3a84-4b7b-9a8e-38a5b46c30fb",
+  "source": "Employer website",
+  "minDegree": null,
+  "subjects": [],
+  "sponsorship": null,
+  "contact": {
+   "email": "graduate.recruitment@harbottle.com"
+  },
+  "noContact": false,
+  "domain": "harbottle.com",
+  "logo": "logos/harbottle.com.png",
+  "checked": "2026-12-23",
+  "descSource": "summary",
+  "skills": [
+   "Client work",
+   "Legal research",
+   "Teamwork",
+   "Attention to detail"
+  ],
+  "company": "Harbottle & Lewis",
+  "title": "Training Contract 2029",
+  "type": "Graduate role",
+  "sector": "Law & compliance",
+  "size": "Growing",
+  "url": "https://gradhub.harbottle.com/grad-hub/your-application/",
+  "estimate": {
+   "min": 50000,
+   "max": 53000,
+   "label": "Reported trainee pay",
+   "source": "Legal Cheek",
+   "url": "https://www.legalcheek.com/firm/harbottle-and-lewis/"
+  },
+  "summary": "Train as a solicitor at a single-office London firm known for media and entertainment law. Applications are open now for a 2029 start.",
+  "text": "Harbottle & Lewis is a London law firm known for media, entertainment, technology and private client work.\n\nWhat it is\n• A training contract to qualify as a solicitor, starting in 2029\n\nWhat they look for\n• A real passion for law and a clear reason for choosing this firm\n• Teamwork, communication and attention to detail\n• Any work experience counts, legal or not\n\nGood to know\n• Applications close 31 January 2027\n• The firm’s page does not give pay, so the figure shown comes from Legal Cheek"
+ },
+ {
+  "id": "e399172fd48f",
+  "places": [
+   "Belfast"
+  ],
+  "mode": null,
+  "salary": {
+   "min": 13.21,
+   "max": 13.21,
+   "period": "hour"
+  },
+  "posted": null,
+  "closing": "2027-01-18",
+  "applyUrl": "https://environmentjob.co.uk/jobs/112630-peatland-restoration-traineeship-x6",
+  "source": "environmentjob",
+  "minDegree": null,
+  "subjects": [],
+  "sponsorship": null,
+  "contact": null,
+  "noContact": false,
+  "domain": "ulsterwildlife.org",
+  "logo": "logos/ulsterwildlife.org.png",
+  "checked": "2026-12-23",
+  "descSource": "summary",
+  "skills": [
+   "Ecology surveys",
+   "GIS"
+  ],
+  "company": "Ulster Wildlife",
+  "title": "Peatland Restoration Traineeship (6 places)",
+  "type": "Graduate role",
+  "sector": "Environment & energy",
+  "size": "Boutique",
+  "url": "https://environmentjob.co.uk/jobs/112630-peatland-restoration-traineeship-x6",
+  "summary": "A paid ten-month start in conservation, with accredited training and hands-on peatland work across Northern Ireland.",
+  "text": "Ulster Wildlife is a conservation charity in Northern Ireland. It is taking on six trainees.\n\nWhat you would do\n• Hands-on peatland restoration\n• Ecological monitoring, GIS and environmental data collection\n• Work with communities, volunteers and partners\n\nWhat they ask for\n• A passion for nature and an interest in starting a conservation career\n• Willingness to learn and work in a team\n• Able to work outdoors in all seasons on uneven ground\n\nGood to know\n• £13.21 an hour, 35 hours a week\n• Runs 12 April 2027 to 11 February 2028\n• Closes at noon on 18 January 2027"
+ },
+ {
   "id": "6756092f39d2",
   "places": [
    "London"
@@ -508,87 +589,6 @@
   "url": "https://fidepartners.factorial.com/job_posting/associate-consultant-intern-london-office-off-cycle-internship-full-time-6-months-25734",
   "summary": "Six months full time at a boutique strategy firm that advises telecoms, media and technology clients and investors.",
   "text": "Fide Partners is a boutique strategy consultancy for telecoms, media and technology, with offices in Madrid, London, Bogotá, Boston and Mexico City.\n\nWhat you would do\n• Research, benchmarking and quantitative analysis for client projects\n• Help size markets and assess go-to-market strategies\n• Support commercial due diligence on target companies\n• Help prepare pitches, client presentations and final reports\n\nWhat they ask for\n• Studying for a degree in business, economics, engineering, finance or a related subject\n• Word, Excel and PowerPoint\n• Excellent English; another European language helps\n• A valid UK work permit\n\nGood to know\n• Full time for six months\n• The advert does not say which year of study you must be in\n• They only read CVs sent as a PDF"
- },
- {
-  "id": "e399172fd48f",
-  "places": [
-   "Belfast"
-  ],
-  "mode": null,
-  "salary": {
-   "min": 13.21,
-   "max": 13.21,
-   "period": "hour"
-  },
-  "posted": null,
-  "closing": "2027-01-18",
-  "applyUrl": "https://environmentjob.co.uk/jobs/112630-peatland-restoration-traineeship-x6",
-  "source": "environmentjob",
-  "minDegree": null,
-  "subjects": [],
-  "sponsorship": null,
-  "contact": null,
-  "noContact": false,
-  "domain": "ulsterwildlife.org",
-  "logo": "logos/ulsterwildlife.org.png",
-  "checked": "2026-12-23",
-  "descSource": "summary",
-  "skills": [
-   "Ecology surveys",
-   "GIS"
-  ],
-  "company": "Ulster Wildlife",
-  "title": "Peatland Restoration Traineeship (6 places)",
-  "type": "Graduate role",
-  "sector": "Environment & energy",
-  "size": "Boutique",
-  "url": "https://environmentjob.co.uk/jobs/112630-peatland-restoration-traineeship-x6",
-  "summary": "A paid ten-month start in conservation, with accredited training and hands-on peatland work across Northern Ireland.",
-  "text": "Ulster Wildlife is a conservation charity in Northern Ireland. It is taking on six trainees.\n\nWhat you would do\n• Hands-on peatland restoration\n• Ecological monitoring, GIS and environmental data collection\n• Work with communities, volunteers and partners\n\nWhat they ask for\n• A passion for nature and an interest in starting a conservation career\n• Willingness to learn and work in a team\n• Able to work outdoors in all seasons on uneven ground\n\nGood to know\n• £13.21 an hour, 35 hours a week\n• Runs 12 April 2027 to 11 February 2028\n• Closes at noon on 18 January 2027"
- },
- {
-  "id": "20e3e6433e3d",
-  "places": [
-   "London"
-  ],
-  "mode": null,
-  "salary": null,
-  "posted": null,
-  "closing": "2027-01-31",
-  "applyUrl": "https://apply.candidats.io/0fb7b988-3a84-4b7b-9a8e-38a5b46c30fb",
-  "source": "Employer website",
-  "minDegree": null,
-  "subjects": [],
-  "sponsorship": null,
-  "contact": {
-   "email": "graduate.recruitment@harbottle.com"
-  },
-  "noContact": false,
-  "domain": "harbottle.com",
-  "logo": "logos/harbottle.com.png",
-  "checked": "2026-12-23",
-  "descSource": "summary",
-  "skills": [
-   "Client work",
-   "Legal research",
-   "Teamwork",
-   "Attention to detail"
-  ],
-  "company": "Harbottle & Lewis",
-  "title": "Training Contract 2029",
-  "type": "Graduate role",
-  "sector": "Law & compliance",
-  "size": "Growing",
-  "url": "https://gradhub.harbottle.com/grad-hub/your-application/",
-  "estimate": {
-   "min": 50000,
-   "max": 53000,
-   "label": "Reported trainee pay",
-   "source": "Legal Cheek",
-   "url": "https://www.legalcheek.com/firm/harbottle-and-lewis/"
-  },
-  "summary": "Train as a solicitor at a single-office London firm known for media and entertainment law. Applications are open now for a 2029 start.",
-  "text": "Harbottle & Lewis is a London law firm known for media, entertainment, technology and private client work.\n\nWhat it is\n• A training contract to qualify as a solicitor, starting in 2029\n\nWhat they look for\n• A real passion for law and a clear reason for choosing this firm\n• Teamwork, communication and attention to detail\n• Any work experience counts, legal or not\n\nGood to know\n• Applications close 31 January 2027\n• The firm’s page does not give pay, so the figure shown comes from Legal Cheek"
  },
  {
   "id": "481079ce4671",
@@ -665,6 +665,84 @@
   "url": "https://targetjobs.co.uk/jobs/graduate-analyst-265169",
   "summary": "Rotate through due diligence, strategy and technology projects at a boutique digital consultancy that works with private equity and large brands.",
   "text": "Palladium is a boutique consultancy covering commercial strategy, digital and technology advice, and due diligence for deals.\n\nWhat you would do\n• Market research and competitor analysis\n• Help develop commercial and digital strategies\n• Support due diligence and transaction work\n• Present findings to senior stakeholders\n\nWhat they ask for\n• At least a 2:1 in a relevant subject\n• Problem solving, strong analytical skills and clear communication\n• The right to work in the UK\n\nGood to know\n• Applications close 31 January 2027\n• Screening calls in February, an assessment event in March and final interviews in April"
+ },
+ {
+  "id": "2037761be63b",
+  "places": [
+   "London"
+  ],
+  "mode": null,
+  "salary": {
+   "min": 33790,
+   "max": 33790,
+   "period": "year"
+  },
+  "posted": "2026-12-21",
+  "closing": "2027-01-09",
+  "applyUrl": "https://www.w4mpjobs.org/JobDetails.aspx?jobid=101013",
+  "source": "w4mpjobs",
+  "minDegree": null,
+  "subjects": [],
+  "sponsorship": null,
+  "contact": {
+   "email": "ralph.bennettrichards@parliament.uk"
+  },
+  "noContact": false,
+  "domain": null,
+  "logo": null,
+  "checked": "2026-12-23",
+  "descSource": "summary",
+  "skills": [
+   "Research",
+   "Policy",
+   "Administration",
+   "Problem solving"
+  ],
+  "company": "Office of Martin Rhodes MP",
+  "title": "Parliamentary Assistant",
+  "type": "Entry-level job",
+  "sector": "Policy & charity",
+  "size": "Boutique",
+  "url": "https://www.w4mpjobs.org/JobDetails.aspx?jobid=101013",
+  "summary": "Five months in a small Westminster team doing research, briefings and speeches. Parliamentary experience is not essential.",
+  "text": "Martin Rhodes is the MP for Glasgow North. This is a fixed-term job in his Westminster office.\n\nWhat you would do\n• Research and policy briefings\n• Draft letters, speeches and parliamentary questions\n• Diary management and general administration\n\nWhat they ask for\n• Excellent communication, research and analytical skills\n• Clear, accurate briefings to a deadline\n• An interest in politics and public policy\n• Knowledge of Scottish politics is useful but not essential\n\nGood to know\n• £33,790\n• Runs 22 February to 23 July 2027\n• Interviews on 18 January in Westminster\n• Apply by email with a CV and a covering letter of up to 500 words"
+ },
+ {
+  "id": "abbaa0016e02",
+  "places": [
+   "London"
+  ],
+  "mode": null,
+  "salary": null,
+  "posted": "2026-12-21",
+  "closing": "2027-01-06",
+  "applyUrl": "https://www.w4mpjobs.org/JobDetails.aspx?jobid=101016",
+  "source": "w4mpjobs",
+  "minDegree": null,
+  "subjects": [],
+  "sponsorship": null,
+  "contact": {
+   "email": "lyonbrownk@parliament.uk"
+  },
+  "noContact": false,
+  "domain": null,
+  "logo": null,
+  "checked": "2026-12-23",
+  "descSource": "summary",
+  "skills": [
+   "Research",
+   "Policy",
+   "Problem solving",
+   "Attention to detail"
+  ],
+  "company": "Office of Gregory Stafford MP",
+  "title": "Parliamentary Researcher",
+  "type": "Entry-level job",
+  "sector": "Policy & charity",
+  "size": "Boutique",
+  "url": "https://www.w4mpjobs.org/JobDetails.aspx?jobid=101016",
+  "summary": "A three-month contract, which may be extended, on health policy research, speeches and briefings for a shadow health minister.",
+  "text": "Gregory Stafford is the MP for Farnham and Bordon and a shadow health minister.\n\nWhat you would do\n• Draft speeches, articles, briefings and letters\n• Research policy and follow developments in health and social care\n• Prepare briefing notes and parliamentary questions\n\nWhat they ask for\n• Excellent writing, research and analytical skills\n• Good organisation and attention to detail\n• Sympathy with the values of the Conservative Party\n• Experience in politics or communications is desirable, not essential\n\nGood to know\n• Pay follows the parliamentary (IPSA) scale and depends on experience\n• Three months at first, with a chance of extension\n• Apply by email by 5pm on 6 January"
  },
  {
   "id": "c6c49a3b3c1b",
@@ -756,84 +834,6 @@
   "url": "https://targetjobs.co.uk/jobs/graduate-developer-it-consultant-255527",
   "summary": "Train to build business software and AI agents on Microsoft’s platforms, then deliver them for clients. Full training given.",
   "text": "Ceox is a technology consultancy near Guildford working for business and public sector clients.\n\nWhat you would do\n• Learn Microsoft Power Platform, Dynamics 365 and Copilot Studio\n• Design and deliver software and AI tools for clients\n• Work towards Microsoft certifications with a mentor\n\nWhat they ask for\n• A first or 2:1, achieved or expected, in science, technology, engineering, maths, business or economics\n• Clear communication with clients and colleagues\n• A programming module or similar experience is a plus\n\nGood to know\n• £30,000, rising to £33,000 after probation, plus profit share\n• Starts January 2027\n• Permanent, working from home with team days in Shalford, near Guildford"
- },
- {
-  "id": "2037761be63b",
-  "places": [
-   "London"
-  ],
-  "mode": null,
-  "salary": {
-   "min": 33790,
-   "max": 33790,
-   "period": "year"
-  },
-  "posted": "2026-12-21",
-  "closing": "2027-01-09",
-  "applyUrl": "https://www.w4mpjobs.org/JobDetails.aspx?jobid=101013",
-  "source": "w4mpjobs",
-  "minDegree": null,
-  "subjects": [],
-  "sponsorship": null,
-  "contact": {
-   "email": "ralph.bennettrichards@parliament.uk"
-  },
-  "noContact": false,
-  "domain": null,
-  "logo": null,
-  "checked": "2026-12-23",
-  "descSource": "summary",
-  "skills": [
-   "Research",
-   "Policy",
-   "Administration",
-   "Problem solving"
-  ],
-  "company": "Office of Martin Rhodes MP",
-  "title": "Parliamentary Assistant",
-  "type": "Entry-level job",
-  "sector": "Policy & charity",
-  "size": "Boutique",
-  "url": "https://www.w4mpjobs.org/JobDetails.aspx?jobid=101013",
-  "summary": "Five months in a small Westminster team doing research, briefings and speeches. Parliamentary experience is not essential.",
-  "text": "Martin Rhodes is the MP for Glasgow North. This is a fixed-term job in his Westminster office.\n\nWhat you would do\n• Research and policy briefings\n• Draft letters, speeches and parliamentary questions\n• Diary management and general administration\n\nWhat they ask for\n• Excellent communication, research and analytical skills\n• Clear, accurate briefings to a deadline\n• An interest in politics and public policy\n• Knowledge of Scottish politics is useful but not essential\n\nGood to know\n• £33,790\n• Runs 22 February to 23 July 2027\n• Interviews on 18 January in Westminster\n• Apply by email with a CV and a covering letter of up to 500 words"
- },
- {
-  "id": "abbaa0016e02",
-  "places": [
-   "London"
-  ],
-  "mode": null,
-  "salary": null,
-  "posted": "2026-12-21",
-  "closing": "2027-01-06",
-  "applyUrl": "https://www.w4mpjobs.org/JobDetails.aspx?jobid=101016",
-  "source": "w4mpjobs",
-  "minDegree": null,
-  "subjects": [],
-  "sponsorship": null,
-  "contact": {
-   "email": "lyonbrownk@parliament.uk"
-  },
-  "noContact": false,
-  "domain": null,
-  "logo": null,
-  "checked": "2026-12-23",
-  "descSource": "summary",
-  "skills": [
-   "Research",
-   "Policy",
-   "Problem solving",
-   "Attention to detail"
-  ],
-  "company": "Office of Gregory Stafford MP",
-  "title": "Parliamentary Researcher",
-  "type": "Entry-level job",
-  "sector": "Policy & charity",
-  "size": "Boutique",
-  "url": "https://www.w4mpjobs.org/JobDetails.aspx?jobid=101016",
-  "summary": "A three-month contract, which may be extended, on health policy research, speeches and briefings for a shadow health minister.",
-  "text": "Gregory Stafford is the MP for Farnham and Bordon and a shadow health minister.\n\nWhat you would do\n• Draft speeches, articles, briefings and letters\n• Research policy and follow developments in health and social care\n• Prepare briefing notes and parliamentary questions\n\nWhat they ask for\n• Excellent writing, research and analytical skills\n• Good organisation and attention to detail\n• Sympathy with the values of the Conservative Party\n• Experience in politics or communications is desirable, not essential\n\nGood to know\n• Pay follows the parliamentary (IPSA) scale and depends on experience\n• Three months at first, with a chance of extension\n• Apply by email by 5pm on 6 January"
  },
  {
   "id": "ad3d106e90f4",
