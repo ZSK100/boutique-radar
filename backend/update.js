@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { pool } from './http.js';
 import { fetchBoard, fetchReed, fetchAdzuna, label } from './sources.js';
 import { codingNeed } from './coding.js';
-import { gradFit, sectorOf, ukPlaces, saysClosed, oneUniversity, whoFor, titleAbroad, looksAmerican, outside } from './classify.js';
+import { gradFit, sectorOf, ukPlaces, saysClosed, oneUniversity, whoFor, titleAbroad, looksAmerican, outside, cleanTitle, properName } from './classify.js';
 import { findSkills } from '../shared/vocab.js';
 import { enrich, estimates, domainFrom, annual } from './enrich.js';
 import { dedupe, companyKey } from './dedupe.js';
@@ -42,9 +42,9 @@ export function toCard(raw, { source, slug = '', openings = 0, today = londonTod
   const e = enrich(raw), fit = gradFit({ title: raw.title, text: e.text, type: raw.type, department: raw.department });
   if (!fit.ok) return { rejected: fit.reason };
   const bad = reject({ title: raw.title, places, text: e.text, closing: e.closing, posted: e.posted, type: fit.type, salary: e.salary }, today); if (bad) return { rejected: bad };
-  const company = cleanName(name || raw.company);
+  const company = properName(cleanName(name || raw.company), e.text);
   const who = whoFor(`${raw.title}\n${e.text}`, fit.type);
-  return { id: id(source, slug, raw.sourceId || raw.url), title: raw.title.replace(/\s+/g, ' ').trim(), company, places, type: fit.type, who, unpaid: /\bunpaid\b/i.test(e.text) && fit.type !== 'Entry-level job' && fit.type !== 'Graduate role' || undefined, coding: codingNeed(raw.title, e.text), sector: sectorOf({ title: raw.title, department: raw.department, text: e.text }),
+  return { id: id(source, slug, raw.sourceId || raw.url), title: cleanTitle(raw.title, places), company, places, type: fit.type, who, unpaid: /\bunpaid\b/i.test(e.text) && fit.type !== 'Entry-level job' && fit.type !== 'Graduate role' || undefined, coding: codingNeed(raw.title, e.text), sector: sectorOf({ title: raw.title, department: raw.department, text: e.text }),
     mode: e.mode, salary: e.salary, posted: e.posted, closing: e.closing, url: raw.url, applyUrl: http(raw.applyUrl) ? raw.applyUrl : raw.url, source: label(source), openings, size: openings && openings <= 15 ? 'Boutique' : openings && openings <= 60 ? 'Growing' : openings ? 'Larger' : null,
     summary: e.summary, skills: e.skills, minDegree: e.minDegree, minUcas: e.minUcas, minGcse: e.minGcse, subjects: e.subjects, sponsorship: e.sponsorship, contact: e.contact, noContact: e.noContact, snippet: !!raw.snippet, text: e.text, domain: domain || domainFrom(raw.html, company, slug), descSource: raw.snippet ? 'extract' : 'original' };
 }
@@ -59,15 +59,15 @@ async function saveFirms(root, jobs, today, log, reader) { const f = path.join(r
 export async function recheck({ root, log = console.log, env = process.env }) {
   const file = path.join(root, 'site/data/jobs.json'), data = JSON.parse(await fs.readFile(file, 'utf8')), today = londonToday(), withLarger = /^(yes|true|1)$/i.test(env.INCLUDE_LARGER || ''), out = [], why = {};
   for (const j of data.jobs) {
-    const d = await read(path.join(root, `site/data/d/${j.id}.json`), { text: '' }), text = d.text || '', own = j.descSource === 'original'; j.company = cleanName(j.company); j.descSource ||= d.descSource;
+    const d = await read(path.join(root, `site/data/d/${j.id}.json`), { text: '' }), text = d.text || '', own = j.descSource === 'original'; j.company = properName(cleanName(j.company), text); if (j.source === 'environmentjob') j.source = 'Environmentjob'; j.descSource ||= d.descSource;
     if (own) j.places = j.places.filter(p => !outside(p) && !/^unit \d/i.test(p)).map(p => (/,/.test(p) && /\d|\b(?:rd|road|street)\b/i.test(p) ? p.split(',').map(x => x.trim()).filter(x => !/\d|\b(?:rd|road|street)\b/i.test(x)).at(-1) || p : p));
     const fit = own ? gradFit({ title: j.title, text, type: j.type === 'Internship' ? 'intern' : '' }) : { ok: true, type: j.type };
     const bad = !j.places.length ? 'not in the UK' : !fit.ok ? fit.reason : !withLarger && isLarger(j) ? 'larger firm, left out for now' : reject({ ...j, text }, today);
     if (bad) { why[bad] = [...(why[bad] || []), `${j.company}: ${j.title}`]; continue; }
     if (own) { j.type = fit.type; j.who = whoFor(`${j.title}\n${text}`, fit.type); j.sector = sectorOf({ title: j.title, text }); j.skills = findSkills(`${j.title}\n${text}`); if (/Intern|Spring/.test(j.type) && /\bunpaid\b/i.test(text)) j.unpaid = true; }
-    j.coding = codingNeed(j.title, text); out.push({ ...j, text });
+    j.coding = codingNeed(j.title, text); j.title = cleanTitle(j.title, j.places); out.push({ ...j, text });
   }
-  const unique = dedupe(out); log(`Rechecked ${data.jobs.length} roles, kept ${unique.length}, merged ${out.length - unique.length} duplicates`); for (const [r, l] of Object.entries(why)) log(`  left out, ${r}: ${l.join('; ')}`);
+  const unique = dedupe(out), est = estimates(unique); for (const j of unique) if (!j.estimate?.label) j.estimate = j.salary ? null : est(j); log(`Rechecked ${data.jobs.length} roles, kept ${unique.length}, merged ${out.length - unique.length} duplicates`); for (const [r, l] of Object.entries(why)) log(`  left out, ${r}: ${l.join('; ')}`);
   if (unique.length < data.jobs.length * .4) throw new Error('The recheck would remove most roles, so nothing was changed.');
   const pics = path.join(root, 'site/logos'); await fs.mkdir(pics, { recursive: true }); await addLogos(unique, pics, { log });
   await saveFirms(root, unique, today, log);
@@ -92,8 +92,8 @@ export async function run({ root, fetcher = fetchBoard, log = console.log, env =
 
   log('Looking for employers not seen before');
   const known = new Set(registry.map(key)), queue = [], week = 7 * 864e5;
-  const due = !seen._discovered || Date.now() - Date.parse(seen._discovered) > week;
-  if (due && minutes > 0) { const found = await finder({ until: started + minutes * 60000 * 0.4, log }); if (found.length) { for (const b of found) seen[key(b)] ??= ''; seen._discovered = today; } }
+  const due = !seen._discovered || seen._list !== 'v2' || Date.now() - Date.parse(seen._discovered) > week;
+  if (due && minutes > 0) { const found = await finder({ until: started + minutes * 60000 * 0.25, log }); if (found.length) { for (const b of found) seen[key(b)] ??= ''; seen._discovered = today; if (found.some(b => b.ats === 'teamtailor')) seen._list = 'v2'; } }
   for (const [k, when] of Object.entries(seen)) if (!k.startsWith('_') && !known.has(k)) queue.push([k, when]);
   queue.sort((a, b) => a[1].localeCompare(b[1])); const stale = new Date(Date.now() - 45 * 864e5).toISOString().slice(0, 10);
   // Platforms are interleaved so that no single one is hit hard.
@@ -118,7 +118,7 @@ export async function run({ root, fetcher = fetchBoard, log = console.log, env =
   unique.sort((a, b) => (a.closing || '9999').localeCompare(b.closing || '9999') || (b.posted || '').localeCompare(a.posted || '') || a.id.localeCompare(b.id));
 
   const list = await writeRoles(root, unique);
-  const stats = { roles: list.length, employers: new Set(list.map(j => companyKey(j.company))).size, boards: registry.length, found: added, read: Object.values(rejected).reduce((a, b) => a + b, 0) + cards.length };
+  const stats = { skipped: Object.fromEntries(Object.entries(rejected).sort((a, b) => b[1] - a[1]).slice(0, 14)), roles: list.length, employers: new Set(list.map(j => companyKey(j.company))).size, boards: registry.length, found: added, read: Object.values(rejected).reduce((a, b) => a + b, 0) + cards.length };
   await fs.writeFile(D('site/data/jobs.json'), JSON.stringify({ updated: new Date().toISOString(), stats, jobs: list }, null, 0) + '\n');
   // An employer leaves the daily list after 14 failed days, or 120 days without a UK role; it can be found again later.
   const live = registry.filter(b => { const quiet = b.uk && Date.now() - Date.parse(b.uk) > 120 * 864e5; if ((b.fails || 0) >= 14 || quiet) { seen[key(b)] = today; return false; } return true; }).sort((a, b) => key(a).localeCompare(key(b)));

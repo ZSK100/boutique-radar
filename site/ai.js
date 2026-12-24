@@ -4,7 +4,9 @@ import { buildPrompt, readAnswer } from './prompt.js';
 const wait = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r(null), ms))]);
 let sample; const claude = () => (sample ??= window.claude?.use ? wait(window.claude.use('sample').catch(() => null), 15000) : Promise.resolve(null));
 export const hasWriter = () => !!AI_URL || !!window.claude?.use;
-export async function askWriter(input) {
+/** One quiet second try, because a dropped connection or a garbled answer usually works the next time. */
+export async function askWriter(input) { try { return await ask(input); } catch (e) { if (['busy', 'off'].includes(e.message) || e.code === 'rate_limited' || e.name === 'TimeoutError') throw e; await new Promise(r => setTimeout(r, 900)); return ask(input); } }
+async function ask(input) {
   const s = AI_URL ? null : await claude();
   if (s) { const { system, user } = buildPrompt(input), r = await s(`${system}\n\n${user}`, { modelTier: 'default' }); const a = readAnswer(r?.text); if (!a) throw new Error('unreadable'); return a; }
   if (!AI_URL) throw new Error('off');

@@ -81,17 +81,32 @@ export function gradFit({ title, text = '', type = '', department = '' }) {
   if (/\b(senior|head of|director|principal)\b/i.test(t)) return no('too senior');
   if (pastIntake(t)) return no('left over from a past year');
   const y = yearsNeeded(text), intern = /\bintern(?:ship)?\b|off[- ]cycle/i.test(t) || /^intern/i.test(type) || /\b(?:\d{1,2}|six|eight|ten|twelve)[- ](?:week|month) (?:period|internship|placement)\b/i.test(text);
+  if (!graduateTitle && /\b(?:hiring|recruiting)\b[^.\n]{0,60}\bat (?:a )?mid[- ]level\b/i.test(text)) return no('aimed at mid-level people');
   if (strong) {
-    if (y > 2) return no(`asks for ${y} years`);
+    if (y > (graduateTitle || intern ? 2 : 1)) return no(`asks for ${y} years`);
     if (intern && /penultimate[- ]year/i.test(text) && !/graduat(?:e|es|ed)\b[^.\n]{0,60}(?:welcome|apply|eligible)|recent graduates?|final[- ]year/i.test(text)) return no('penultimate-year students only');
   } else {
     if (!MEDIUM.test(t)) return no('no entry-level signal');
     if (y > 1) return no(`asks for ${y} years`);
     if (!WELCOME.test(text) && !entryLevel(text)) return no('no sign it suits a graduate');
   }
-  return { ok: true, type: intern ? 'Internship' : /\b(scheme|programme|program|intake|graduate|trainee|academy)\b/i.test(t) && /\b(graduate|trainee|academy|early career)/i.test(t) ? 'Graduate role' : 'Entry-level job' };
+  return { ok: true, type: intern ? 'Internship' : /\b(scheme|programme|program|intake|graduates?|trainee|academy)\b/i.test(t) && /\b(graduates?|trainee|academy|early career)/i.test(t) ? 'Graduate role' : 'Entry-level job' };
 }
+// Job titles that settle the sector by themselves, whatever the employer does.
+const SURE = [
+  ['Law & compliance', /\b(?:training contract|trainee solicitor|paralegal|compliance (?:analyst|associate|officer|assistant))\b/i],
+  ['Accounting & tax', /\b(?:accountant|audit(?:or)?|tax)\b/i],
+  ['People & recruitment', /\brecruit(?:er|ment consultant)|\btalent acquisition\b|\bpeople (?:&|and) culture\b/i],
+  ['Sales & business development', /\b(?:sales|business) development rep|\bsales (?:rep|associate|executive)|\baccount strategist\b/i],
+  ['Marketing & PR', /\bpaid (?:ads|media|social)\b|\bmarketing\b|\bevents? (?:specialist|executive|assistant|coordinator)\b/i],
+  ['Operations & support', /\bcustomer (?:success|support|service|operations|happiness|experience)\b/i],
+  ['Engineering', /\b(?:building physics|mechanical|electrical|civil|structural|chemical|manufacturing) engineer/i],
+  ['Technology & data', /\b(?:software|ios|android|web|security|platforms?|gtm|genai|ai|ml|machine learning|data|business systems|devops|cloud|full[- ]stack)(?:[ /]\w+)? (?:engineer|developer|scientist|consultant)|\bdeveloper\b|\bsalesforce admin/i]
+];
 export function sectorOf({ title, department = '', text = '' }) {
+  if (!/\bquant/i.test(title)) for (const [name, r] of SURE) if (r.test(title)) return name;
+  if (/\b(?:consultant|associate)\b/i.test(title) && (text.match(/\brecruitment\b/gi) || []).length > 2 && !/\bfulfil/i.test(title)) return 'People & recruitment';
+  if (/\baccount executive\b/i.test(title) && /\b(?:quota|outbound|closing deals|sales cycle|pipeline)\b/i.test(text)) return 'Sales & business development';
   let best = 'Operations & support', top = 0;
   for (const [name, src] of Object.entries(SECTORS)) {
     const generic = name === 'Operations & support' ? 0.35 : 1;
@@ -99,4 +114,15 @@ export function sectorOf({ title, department = '', text = '' }) {
     if (v > top) { top = v; best = name; }
   }
   return best;
+}
+
+/** "Graduate Analyst - £50,000 + Share Options" -> "Graduate Analyst". The pay and the place have their own spots on the card. */
+export function cleanTitle(title, places = []) {
+  let t = String(title).replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').replace(/\s+/g, ' ').trim(); const was = t, city = places.map(p => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  t = t.replace(/\s*\((?:[fmdwx]\/){1,3}[fmdwx]\)/i, '').replace(/\s*[-–|,(]\s*(?:up to\s*)?£\s?\d[\d,.]*k?\b.*$/i, ''); if (city) t = t.replace(new RegExp(`\\s*(?:[-–|,]\\s*(?:${city})(?:,? (?:UK|office))?|\\((?:${city})\\))$`, 'i'), ''); t = t.replace(/\(\s+/g, '(').replace(/\s+\)/g, ')').trim(); return t.length > 5 ? t : was;
+}
+/** Some boards only know a firm as "Taptapsend". Its own advert says "Taptap Send". */
+export function properName(name, text = '') {
+  if (/[\s&]/.test(name) || !/^[A-Z][a-z0-9]{4,}$/.test(name)) return name; const find = w => { const n = {}; for (const m of String(text).matchAll(new RegExp(`(?<![\\w@./-])${w.split('').join("[ .&'-]?")}(?![\\w@/-]|\\.\\w)`, 'gi'))) if (/^[A-Z0-9]/.test(m[0]) && m[0] !== m[0].toUpperCase()) n[m[0]] = (n[m[0]] || 0) + 1; return Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0]; };
+  const same = find(name.toLowerCase()); if (same) return same; const short = name.toLowerCase().replace(/(?:careers?|projects|jobs|hq|group)$/, ''); return short !== name.toLowerCase() && short.length > 3 ? find(short) || name : name;
 }

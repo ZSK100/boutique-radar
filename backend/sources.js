@@ -51,7 +51,7 @@ export const parsers = {
       salary: pay(j.salary?.min, j.salary?.max, j.salary?.currency, j.salary?.period), department: s(j.department) }));
   },
   pinpoint(data, slug) {
-    return arr(data?.data).map(j => ({ sourceId: s(j.id), company: s(j.company_name) || pretty(slug.replace(/^careers\.|^jobs\./, '').split('.')[0]), title: s(j.title), locations: [join(j.location?.city || j.location?.name, j.location?.province)].filter(Boolean),
+    return arr(data?.data).map(j => ({ sourceId: s(j.id), company: s(j.company_name) || pretty(slug.replace(/^careers\.|^jobs\./, '').split('.')[0]), title: s(j.title), locations: [join(j.location?.city || j.location?.name, j.location?.province)].filter(Boolean), country: s(j.compensation_currency) === 'GBP' || /£/.test(s(j.compensation)) || /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i.test(s(j.location?.postal_code)) ? 'GB' : '',
       remote: s(j.workplace_type), html: ['description', 'key_responsibilities', 'skills_knowledge_expertise', 'benefits'].map(k => (j[`${k}_header`] ? `<h3>${s(j[`${k}_header`])}</h3>` : '') + s(j[k])).join('\n'),
       url: j.url, applyUrl: j.url, posted: null, closing: j.deadline_at || null, salary: j.compensation_visible ? pay(j.compensation_minimum, j.compensation_maximum, j.compensation_currency, j.compensation_frequency) : null, department: s(j.job?.department?.name), type: s(j.employment_type_text) }));
   },

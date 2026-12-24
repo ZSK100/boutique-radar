@@ -1,4 +1,5 @@
-// Finds employers nobody told us about. Two free sources:
+// Finds employers nobody told us about. Three free sources:
+//  0. StoreSignal's ATS job boards directory (CC BY 4.0, https://github.com/storesignalhq/ats-job-boards).
 //  1. Common Crawl, a public index of billions of web pages: every address on a hiring platform reveals an employer.
 //  2. An open list of employer boards kept by Feashliaa/job-board-aggregator (CC BY-NC 4.0, non-commercial use).
 import { get } from './http.js';
@@ -15,18 +16,21 @@ export function slugsFrom(lines, rx) {
   for (const l of String(lines).split('\n')) { if (!l) continue; let u; try { u = JSON.parse(l).url; } catch { continue; } const m = String(u).match(rx); if (!m) continue; let s; try { s = decodeURIComponent(m[1]); } catch { continue; } if (s.length > 1 && !JUNK.test(s) && !/\.(txt|xml|ico|js|css|png)$/i.test(s)) out.add(s); }
   return [...out];
 }
+/** The first two columns of the directory are the hiring system and the employer's id on it. */
+export const boardsFrom = csv => String(csv).split('\n').slice(1).map(l => l.match(/^([a-z]+),([\w.%-]+),/i)).filter(m => m && /^(?:greenhouse|lever|ashby|workable|teamtailor|recruitee|pinpoint)$/.test(m[1]) && !JUNK.test(m[2])).map(m => ({ ats: m[1], slug: m[2] }));
 export async function discover({ until, log = console.log }) {
   const found = [];
+  try { const list = boardsFrom(await get('https://raw.githubusercontent.com/storesignalhq/ats-job-boards/main/boards.csv', { as: 'text', timeout: 60000 })); found.push(...list); log(`  Employer directory: ${list.length} employers`); } catch (e) { log(`  Employer directory: skipped (${e.message})`); }
   try {
     const [{ 'cdx-api': api }] = await get('https://index.commoncrawl.org/collinfo.json');
-    for (const [ats, url, rx] of PATTERNS) {
-      if (Date.now() > until) break;
+    let missed = 0; for (const [ats, url, rx] of PATTERNS) {
+      if (Date.now() > until || missed > 2) break;
       try {
         const q = `${api}?url=${encodeURIComponent(url)}&output=json&fl=url`, { pages = 1 } = await get(`${q}&showNumPages=true`, { timeout: 60000 });
         const set = new Set();
         for (let p = 0; p < Math.min(pages, 12) && Date.now() < until; p++) slugsFrom(await get(`${q}&page=${p}`, { as: 'text', timeout: 120000 }), rx).forEach(s => set.add(s));
         set.forEach(slug => found.push({ ats, slug })); log(`  Common Crawl ${url}: ${set.size} employers`);
-      } catch (e) { log(`  Common Crawl ${url}: skipped (${e.message})`); }
+      } catch (e) { missed++; log(`  Common Crawl ${url}: skipped (${e.message})`); }
     }
   } catch (e) { log(`  Common Crawl unavailable (${e.message})`); }
   for (const ats of ['greenhouse', 'lever', 'ashby']) try {

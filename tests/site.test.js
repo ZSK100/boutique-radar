@@ -49,8 +49,8 @@ test('AI lines are only used when they are true to the original', () => {
   const old = 'Built an Excel model to track stock, saving 5 hours a week for the team', d = fromText(CV2), id = d.blocks.find(b => /Excel model/.test(textOf(b))).id, sid = d.blocks.find(b => /Served/.test(textOf(b))).id, kid = d.blocks.find(b => /French/.test(textOf(b))).id;
   assert.equal(problem('Built an Excel model to report on inventory performance, saving the team 5 hours a week', old, CV2), '');
   for (const [bad, why] of [['Built an Excel model saving 10 hours a week for the team', 'new number'], ['Built an Excel and SQL model to track stock, saving 5 hours a week', 'new skill'], ['Led a team building an Excel model, saving 5 hours a week', 'bigger claim'], ['Built an Excel model for Deloitte to track stock, saving 5 hours', 'new name'], ['Leveraged Excel to track stock, saving 5 hours a week', 'stock phrase'], ['Built an Excel model to track stock for the team', 'lost a number']]) assert.equal(problem(bad, old, CV2), why, bad);
-  const r = tailor(d, J, ADVERT, { lines: [{ id, text: 'Built an Excel model to report on inventory performance — saving the team 5 hours a week' }, { id: sid, text: 'Managed 40 customers a day at the till' }, { id: kid, text: 'Python, Excel, SQL, Teamwork, French' }], values: ['Clear thinking'], focus: 'inventory analytics', proof: 'I built an Excel model that saved my team 5 hours a week.' }), t = plain(r.blocks);
-  assert.match(t, /inventory performance, saving the team 5 hours/); assert.match(t, /Served customers/); assert.doesNotMatch(t, /40|SQL/); assert.equal(r.used, 1); assert.ok(r.score > r.was); assert.match(r.proof, /5 hours/);
+  const r = tailor(d, J, ADVERT, { lines: [{ id, text: 'Built an Excel model to report on stock performance — saving the team 5 hours a week' }, { id: sid, text: 'Managed 40 customers a day at the till' }, { id: kid, text: 'Python, Excel, SQL, Teamwork, French' }], values: ['Clear thinking'], focus: 'inventory analytics', proof: 'I built an Excel model that saved my team 5 hours a week.' }), t = plain(r.blocks);
+  assert.match(t, /stock performance, saving the team 5 hours/); assert.match(t, /Served customers/); assert.doesNotMatch(t, /40|SQL/); assert.equal(r.used, 1); assert.ok(r.score > r.was); assert.match(r.proof, /5 hours/);
 });
 test('the score only judges what the role asks for, and says why it is not 100', async () => {
   const { review, roleText, addSkill, addPoint, addFact, places, reword } = await import('../site/tailoring.js'), ad = `About us\nWe use machine learning and run events.\nWhat you will do\n• Run hypothesis testing on customer data and share findings with senior leaders every week in person\n• Build financial models in Excel and explain your insights\nWhat we look for\n• Strong Excel and problem solving skills, plus a degree in Economics\n• Clear communication with a small team of analysts across the business\nBenefits\n• Social events and a pension`;
@@ -90,4 +90,15 @@ test('key points are short and use only the advert’s own lines', async () => {
   const k = keyPoints('About us\nWe are big.\n\nWhat you’ll do\n• Build models in Excel\n• Write client reports\n\nWhat we’re looking for\n• 2+ years is not needed\n• A 2:1 degree in any subject\n\nBenefits\n• Free lunch\n\nWe are an equal opportunities employer');
   assert.deepEqual(k, { tasks: ['Build models in Excel', 'Write client reports'], asks: ['2+ years is not needed', 'A 2:1 degree in any subject'] });
   assert.ok(shorten('word '.repeat(80)).length <= 117); assert.deepEqual(keyPoints(''), { tasks: [], asks: [] });
+});
+
+test('real answers from the AI writer lift the score and never add anything untrue', async () => {
+  const F = JSON.parse(await fs.readFile(new URL('./ai-answers.json', import.meta.url), 'utf8')); let up = 0;
+  for (const x of F.jobs) {
+    const d = fromText(F.cv), ans = { ...x.answer, lines: [...x.answer.lines, ...(x.second || [])] }, t = tailor(d, x.job, x.advert, ans), text = plain(t.blocks);
+    assert.ok(t.used >= 5, `${x.job.company} used ${t.used}`); assert.ok(t.score >= t.was, x.job.company); up += t.score - t.was;
+    for (const n of ['2,?000', '700', '10m', '250k', '5 ']) assert.match(text, new RegExp(n)); assert.match(text, /Database Management: /); assert.doesNotMatch(text, /[\u2010\u2011\u202f—]|acted as|lending|boutique/i); assert.ok((text.match(/problem.solving/gi) || []).length < 2);
+    assert.ok(t.proof.length > 40); assert.doesNotMatch(t.proof, /lending|boutique|cost-saving|client-focused/i);
+  }
+  assert.ok(up > 25, `total ${up}`); const m = F.jobs.find(x => x.job.company === 'Fane'), t = tailor(fromText(F.cv), m.job, m.advert, { lines: F.madeUp }); assert.doesNotMatch(plain(t.blocks), /marketing|audience/i);
 });

@@ -100,7 +100,8 @@ export function estimates(jobs) {
   return job => {
     if (job.salary || /Internship|Spring week/.test(job.type)) return null;
     const g = (groups[job.sector] || []).sort((a, b) => a - b);
-    if (g.length >= 8) return { min: g[Math.floor(g.length * .25)], max: g[Math.floor(g.length * .75)], source: `${g.length} similar adverts on Boutique Radar today`, url: null };
+    const lo = g[Math.floor(g.length * .25)], hi = g[Math.floor(g.length * .75)]; if (g.length >= 10 && hi <= lo * 1.5) return { min: g[Math.floor(g.length * .25)], max: g[Math.floor(g.length * .75)], source: `${g.length} similar adverts on Boutique Radar today`, url: null };
+    if (job.sector === 'Law & compliance' && !/training contract|solicitor/i.test(job.title)) return null; // that average is for law firm trainees
     const b = BENCHMARKS[job.sector]; return b ? { min: b.amount, max: b.amount, source: b.source, url: b.url } : null;
   };
 }
