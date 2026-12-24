@@ -16,9 +16,12 @@ for (const j of data.jobs) {
   await fs.access(R(`site/data/d/${j.id}.json`)).catch(() => bad(j, 'description file missing'));
 }
 if (errors.length) { console.error(`Build stopped, ${errors.length} problem(s):\n  ${errors.slice(0, 50).join('\n  ')}`); process.exit(1); }
+await fs.access(R('site/data/firms.json')).catch(() => fs.writeFile(R('site/data/firms.json'), '{}\n'));
 const V = p => R('node_modules', p); await fs.mkdir(R('site/vendor'), { recursive: true });
-await fs.copyFile(R('shared/vocab.js'), R('site/vocab.js')); await fs.copyFile(V('pdfjs-dist/legacy/build/pdf.min.mjs'), R('site/vendor/pdf.js')); await fs.copyFile(V('pdfjs-dist/legacy/build/pdf.worker.min.mjs'), R('site/vendor/pdf.worker.js')); await fs.copyFile(V('mammoth/mammoth.browser.min.js'), R('site/vendor/mammoth.js'));
+await fs.copyFile(R('shared/vocab.js'), R('site/vocab.js')); await fs.copyFile(R('shared/prompt.js'), R('site/prompt.js')); await fs.copyFile(V('pdfjs-dist/legacy/build/pdf.min.mjs'), R('site/vendor/pdf.js')); await fs.copyFile(V('pdfjs-dist/legacy/build/pdf.worker.min.mjs'), R('site/vendor/pdf.worker.js')); await fs.copyFile(V('pdf-lib/dist/pdf-lib.esm.min.js'), R('site/vendor/pdf-lib.js')); await fs.copyFile(V('@pdf-lib/fontkit/dist/fontkit.umd.min.js'), R('site/vendor/fontkit.js')); await fs.rm(R('site/vendor/mammoth.js'), { force: true });
 await fs.rm(R('dist'), { recursive: true, force: true }); await fs.cp(R('site'), R('dist'), { recursive: true }); await fs.writeFile(R('dist/.nojekyll'), '');
+// The address of the free AI writer lives in data/ai-url.txt, so uploading a new version of the site never wipes it.
+const ai = (await fs.readFile(R('data/ai-url.txt'), 'utf8').catch(() => '')).match(/https:\/\/[^\s"'<>]+/)?.[0] || ''; await fs.writeFile(R('dist/config.js'), `export const AI_URL = ${JSON.stringify(ai)};\n`); console.log(ai ? `AI writer: ${ai}` : 'AI writer: not set up yet (see README)');
 // Leave out logos no live role uses any more.
 const used = new Set(data.jobs.map(j => j.logo).filter(Boolean)); for (const f of await fs.readdir(R('dist/logos'))) if (!used.has(`logos/${f}`)) await fs.rm(R('dist/logos', f));
 console.log(`Built dist/ with ${data.jobs.length} roles (${data.jobs.filter(j => j.closing && j.closing >= today).length} with a published closing date). No problems found.`);

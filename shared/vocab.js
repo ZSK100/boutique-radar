@@ -71,3 +71,5 @@ const cache = new Map();
 const rx = src => { if (!cache.has(src)) cache.set(src, new RegExp(`(?<![a-z0-9])(?:${src})(?![a-z0-9])`, 'i')); return cache.get(src); };
 export const findSkills = text => { const t = String(text || ''); return SKILLS.filter(([, r]) => rx(r).test(t)).map(([n]) => n); };
 export const countTerms = (text, src) => (String(text || '').match(new RegExp(`(?<![a-z0-9])(?:${src})`, 'gi')) || []).length;
+/** The advert's own words for a skill, e.g. Statistics -> "hypothesis testing". */
+export const phraseFor = (name, text) => { const r = SKILLS.find(([n]) => n === name)?.[1]; return r ? String(text || '').match(rx(r))?.[0] || '' : ''; };

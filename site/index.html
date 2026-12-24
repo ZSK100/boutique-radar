@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boutique Radar</title>
-<meta name="claude:search" content="Boutique Radar is a UK graduate job board for entry-level roles at small and lesser-known firms. Visitors filter live roles by city, sector, salary and closing date, get each one scored out of 10 against their CV and grades, and write a direct email to the person hiring. Deep green and lime on white, with a job search box and a circular radar of company logos. Also known as a graduate scheme tracker or job finder.">
-<meta name="description" content="UK graduate and entry-level roles at boutique firms, scored out of 10 against your CV. Free, with closing dates and pay on every role.">
+<meta name="claude:search" content="Boutique Radar is a UK graduate job board for entry-level roles at small and lesser-known firms. Visitors filter live roles by city, sector, salary and closing date, get each one scored out of 10 against their CV and grades, and write a direct email to the person hiring. Deep green and lime on white, with a circular radar of company logos. It also tailors a CV to each role and exports it to Word. Also known as a graduate scheme tracker or job finder.">
+<meta name="description" content="UK graduate and entry-level roles at boutique firms, with your CV tailored to each one and a direct email to the firm written for you. Free.">
 <meta name="theme-color" content="#0c3b31">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%230c3b31'/%3E%3Cg fill='none' stroke='%235fb896' stroke-width='1.800'%3E%3Ccircle cx='24' cy='24' r='16.500'/%3E%3Ccircle cx='24' cy='24' r='8.500'/%3E%3C/g%3E%3Cg%3E%3Cpath d='M24 24 24 3.500A20.500 20.500 0 0 1 41.750 13.750Z' fill='%23c4f04d'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='2.600' fill='%23fff'/%3E%3Ccircle cx='13.500' cy='31.500' r='3.600' fill='%23c4f04d'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,33 +15,38 @@
 <a class="skip" href="#roles">Skip to roles</a>
 <header class="top">
   <a class="logo" href="#top" aria-label="Boutique Radar, home"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#0c3b31"/><g fill="none" stroke="#5fb896" stroke-width="1.800"><circle cx="24" cy="24" r="16.500"/><circle cx="24" cy="24" r="8.500"/></g><g class="beam"><path d="M24 24 24 3.500A20.500 20.500 0 0 1 41.750 13.750Z" fill="#c4f04d"/></g><circle cx="24" cy="24" r="2.600" fill="#fff"/><circle cx="13.500" cy="31.500" r="3.600" fill="#c4f04d"/></svg>Boutique Radar</a>
-  <p class="about">Graduate roles at the small firms other job sites often miss, checked daily and scored against your CV.</p>
-  <nav aria-label="Main"><a href="#roles">Roles</a><a href="#match">Score my CV</a><a href="#email">Email a firm</a><a href="#how">How it works</a><button id="saved-btn" type="button">Saved<b id="saved-n">0</b></button></nav>
+  <p class="about">Graduate roles at boutique firms, with your CV tailored and a direct email written for each one.</p>
+  <nav aria-label="Main"><a href="#roles">Roles</a><a href="#match">My CV</a><a href="#email">Email a firm</a><a href="#how">FAQs</a><button id="saved-btn" type="button">Saved<b id="saved-n">0</b></button><button id="track-btn" type="button">Appli<span class="lng">cations</span><span class="sht">ed</span><b id="track-n">0</b></button></nav>
 </header>
 
 <main id="top">
 <section class="hero">
   <div class="hero-text">
-    <h1>Find the graduate job your friends haven’t seen</h1>
-    <p>Boutique firms hire quietly, often only on their own website. Search them here, then write straight to the person who decides.</p>
-    <form class="find" id="find" role="search"><label class="vh" for="h-q">Job, firm or skill</label><input id="h-q" type="search" placeholder="Job, firm or skill"><label class="vh" for="h-place">City or area</label><select id="h-place"><option value="">Anywhere in the UK</option></select><button class="btn sun" type="submit" id="hero-count">Search roles</button></form>
-    <div class="quick" id="quick"></div>
-    <p class="small" id="fresh"></p>
+    <h1>Find the graduate job your friends haven’t seen <span class="smile">yet <i aria-hidden="true">;)</i></span></h1>
+    <p class="tagline">We tailor your CV and write to the firm for <span class="smile">you <i aria-hidden="true">:)</i></span></p>
+    <div class="pitch"><svg class="aim" viewBox="0 0 96 72" aria-hidden="true"><circle class="hit" cx="62" cy="36" r="30"/><g class="board"><circle cx="62" cy="36" r="30" fill="#fff"/><circle cx="62" cy="36" r="22" fill="#1c6b53"/><circle cx="62" cy="36" r="14" fill="#fff"/><circle cx="62" cy="36" r="6.500" fill="#c4f04d"/></g><g class="arrow" fill="none" stroke="#c4f04d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 36H60" stroke="#0c3b31" stroke-width="8"/><path d="M10 36H60M4 28l8 8-8 8M13 28l8 8-8 8"/></g></svg>
+    <p>Pick a boutique firm you’d love to work for. We’ll rework your CV for it and write a cold email straight to the person hiring. Quick check, hit send, and <b>you’re on their radar!</b></p></div>
+    <div class="pitch stand"><svg class="crowd" viewBox="33 0 110 72" role="img" aria-label="One bright, smiling CV standing out in a row of identical grey ones"><g transform="translate(33 30)"><rect width="28" height="38" rx="4" fill="#2f7a62"/><path d="M6 9h10M6 17h16M6 23h16M6 29h10" stroke="#74b39d" stroke-width="2.400" stroke-linecap="round"/></g><g transform="translate(115 30)"><rect width="28" height="38" rx="4" fill="#2f7a62"/><path d="M6 9h10M6 17h16M6 23h16M6 29h10" stroke="#74b39d" stroke-width="2.400" stroke-linecap="round"/></g><g class="you"><rect x="65" y="8" width="46" height="60" rx="7" fill="#c4f04d"/><g fill="#0a2b23"><circle cx="80" cy="26" r="3"/><circle cx="96" cy="26" r="3"/></g><path d="M77 34q11 10 22 0M75 51h26M75 59h16" fill="none" stroke="#0a2b23" stroke-width="3.200" stroke-linecap="round"/></g><g class="rays" stroke="#c4f04d" stroke-width="3" stroke-linecap="round"><path d="M60 8l-6-5M116 8l6-5M88 0v-6"/></g></svg><p>Lots of applicants send every firm the same CV. Yours is automatically tailored to each one and paired with a unique email, so <b>you stand out from the crowd!</b></p></div>
   </div>
+  <p class="daily"><svg class="cal" viewBox="0 0 44 46" aria-hidden="true"><rect x="3" y="7" width="38" height="36" rx="7" fill="#fff"/><g fill="#0a2b23"><circle cx="16" cy="26" r="2.600"/><circle cx="28" cy="26" r="2.600"/></g><path d="M14 32.500q8 7 16 0" fill="none" stroke="#0a2b23" stroke-width="2.800" stroke-linecap="round"/><g class="page"><path d="M3 18h38v18a7 7 0 0 1-7 7H10a7 7 0 0 1-7-7z" fill="#d9f3e4"/><path d="M12 26h20M12 33h13" stroke="#5a9c85" stroke-width="2.800" stroke-linecap="round"/></g><path d="M3 18v-4a7 7 0 0 1 7-7h24a7 7 0 0 1 7 7v4z" fill="#c4f04d"/><path d="M14 3v8M30 3v8" stroke="#5fb896" stroke-width="3.600" stroke-linecap="round"/></svg><span>Updated for you everyday <b class="smile"><i>:)</i></b></span></p>
+  <div class="picks" id="quick" role="group" aria-label="Choose what you are looking for"></div>
+  <div class="radar-box"><p class="poke">Click a logo to see the job<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.500 12.500 12 19l6.500-6.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
   <div class="scope" id="scope" role="group" aria-label="Radar of open roles. The closer to the centre, the sooner it closes.">
     <div class="disc"><i class="ring r2"></i><i class="ring r1"></i><i class="sweep"></i></div>
     <span class="lab l1">2 weeks left</span><span class="lab l2">6 weeks</span><span class="lab l3">No set date</span><div id="blips"></div>
-  </div>
+  </div></div>
 </section>
 
 <section class="soon" aria-labelledby="soon-h"><h2 id="soon-h">Closing first</h2><div id="soon" class="soon-row"></div></section>
 
-<section class="match" id="match" aria-labelledby="match-h">
+
+<section class="roles" id="roles" aria-labelledby="roles-h">
+  <div class="roles-head"><h2 id="roles-h">Open roles</h2><p id="count" role="status"></p><p class="small" id="fresh"></p></div>
+  <details class="cvbar" id="match"><summary><span><b id="cvbar-t">Add your CV to have it tailored to each role and boost your chances!</b><small id="cvbar-s">You also get a match score out of 10. It takes a minute, and your name and contact details stay in your browser.</small></span><i class="btn sun" id="cvbar-b">Add my CV</i></summary>
   <div class="match-in">
     <div class="intro">
-      <h2 id="match-h">Know your odds before you apply</h2>
-      <p>Add your master CV once. Every role then gets a score out of 10, with what already fits and what is missing.</p>
-      <p class="private">Your CV and grades stay in this browser. They are never uploaded, and you can wipe them at any time.</p>
+      <p>Add your master CV once. We tailor a copy to any role you pick, and score every role out of 10 so you know which are worth it.</p>
+      <p class="private">Your file and grades stay in this browser, and you can wipe them at any time. When you press “Tailor CV”, only the wording below your contact details goes to our AI writer. Your name, email and phone number are never sent.</p>
       <div class="eg" id="eg"><div class="dial" style="--p:7.8;--c:var(--lime)">7.8<small>of 10</small></div><b>Junior Research Analyst</b><em>Example score, not a real role</em><p><span class="y">Your CV shows Excel, Research, Economics</span><span class="y">You meet the 2:1 they ask for</span><span class="n">Not on your CV yet: SQL, Tableau</span></p></div>
       <div id="cv-result" hidden></div>
     </div>
@@ -50,107 +55,123 @@
       <p class="msg" id="cv-msg" role="status"></p>
       <details id="paste"><summary>Paste the text instead</summary><textarea id="cv-text" rows="6" aria-label="CV text" placeholder="Paste your CV here"></textarea></details>
       <fieldset>
-        <legend>Grades <span>(optional)</span></legend>
+        <legend>Grades</legend>
         <p class="why">Why we ask: some firms set a minimum grade. Adding yours lets us mark down roles you’d be screened out of and lift the ones you qualify for. Leave anything blank and it simply isn’t counted.</p>
         <div class="grid">
           <label>Degree subject<input id="p-course" name="course" placeholder="e.g. Political Economy"></label>
-          <label>Degree grade, predicted or achieved<select id="p-degree"><option value="">Rather not say</option><option value="1st">First</option><option>2:1</option><option>2:2</option><option value="3rd">Third</option></select></label>
+          <label>Degree grade, predicted or achieved<select id="p-degree" data-prompt><option value="">Choose your grade</option><option value="1st">First</option><option>2:1</option><option>2:2</option><option value="3rd">Third</option></select></label>
           <label>A levels<input id="p-alevels" placeholder="e.g. A A B" maxlength="20" autocapitalize="characters"></label>
           <div class="two"><label>GCSE maths<input id="p-gcseMaths" placeholder="e.g. 7" maxlength="2"></label><label>GCSE English<input id="p-gcseEnglish" placeholder="e.g. 6" maxlength="2"></label></div>
         </div>
         <label class="tick"><input type="checkbox" id="p-visa"> I need visa sponsorship</label>
       </fieldset>
-      <div class="row"><button class="btn sun" type="submit">Score the roles</button><button class="btn text" type="button" id="forget">Wipe my details</button></div>
+      <div class="row"><button class="btn sun" type="submit" id="cv-go">Save and score the roles</button><button class="btn text" type="button" id="forget">Wipe my details</button></div>
     </form>
   </div>
-</section>
-
-<section class="roles" id="roles" aria-labelledby="roles-h">
-  <div class="roles-head"><h2 id="roles-h">Open roles</h2><p id="count" role="status"></p></div>
-  <div class="bar">
-    <label class="search"><span class="vh">Search roles</span><input id="q" type="search" placeholder="Search a job, firm or skill"></label>
-    <label class="sort">Sort by<select id="sort"><option value="closing">Closing first</option><option value="match">Best match</option><option value="new">Newest</option><option value="pay">Highest pay</option><option value="az">Firm, A to Z</option></select></label>
-    <button class="btn plain" id="filter-btn" type="button" aria-expanded="false" aria-controls="filters">Filters <b id="filter-n"></b></button>
-  </div>
+  </details>
   <div class="tabs" id="progs" role="group" aria-label="Kind of programme"></div>
   <select id="f-prog" hidden><option value=""></option><option value="grad"></option><option value="intern"></option><option value="spring"></option></select>
-  <div class="views" role="group" aria-label="Which of these to show"><button type="button" data-view="all" aria-pressed="true">Everything</button><button type="button" data-view="saved" aria-pressed="false">Saved</button><button type="button" data-view="applied" aria-pressed="false">Applied</button></div>
-  <div class="layout">
+  <div class="bar">
+    <div class="views" role="group" aria-label="Which of these to show"><button type="button" data-view="all" aria-pressed="true">Everything</button><button type="button" data-view="new" aria-pressed="false" id="view-new" hidden></button><button type="button" data-view="saved" aria-pressed="false">Saved</button><button type="button" data-view="applied" aria-pressed="false">My applications</button></div>
+    <label id="sort-wrap" class="sort">Sort by<select id="sort"><option value="closing">Closing first</option><option value="match">Best match</option><option value="new">Newest</option><option value="pay">Highest pay</option><option value="az">Firm, A to Z</option></select></label>
+    <button class="btn plain" id="filter-btn" type="button" aria-expanded="false" aria-controls="filters">Filters <b id="filter-n"></b></button>
+  </div>
+  <div id="board" hidden></div>
+  <div class="layout" id="layout">
     <form id="filters" aria-label="Filters">
+      <label>Job, firm or skill<input id="q" type="search" placeholder="Any"></label>
       <label>City or area<select id="f-place"></select></label>
       <label>Industry<select id="f-sector"></select></label>
-      <label>Firm size<select id="f-size"><option value="">Any size</option><option>Boutique</option><option>Growing</option></select></label>
       <label>Closing<select id="f-close"><option value="">Any time</option><option value="7">Within 7 days</option><option value="14">Within 14 days</option><option value="31">Within a month</option><option value="none">No set date</option></select></label>
       <label>Pay from<select id="f-pay"><option value="">Any pay</option><option value="25000">£25,000</option><option value="28000">£28,000</option><option value="30000">£30,000</option><option value="35000">£35,000</option><option value="40000">£40,000</option></select></label>
+      <label>Coding<select id="f-code"><option value="">Any</option><option value="no">No coding needed</option><option value="yes">Coding needed</option><option value="Python">Python</option><option value="R">R</option><option value="SQL">SQL</option></select></label>
       <label>Working style<select id="f-mode"><option value="">Any</option><option>Remote</option><option>Hybrid</option><option>On-site</option></select></label>
       <label id="f-score-wrap">Match score<select id="f-score"><option value="">Any score</option><option value="5">5 and up</option><option value="6">6 and up</option><option value="7">7 and up</option><option value="8">8 and up</option></select></label>
       <label class="tick"><input type="checkbox" id="f-stated"> Only roles that state pay</label>
       <label class="tick"><input type="checkbox" id="f-visa"> Hide “no sponsorship” roles</label>
       <button class="btn plain" type="button" id="clear">Clear filters</button>
     </form>
-    <div><div id="list" aria-live="off"></div><button class="btn plain more" id="more" type="button" hidden>Show more roles</button></div>
+    <div><div id="list" aria-live="off" tabindex="-1"></div><nav id="pager" aria-label="Pages of roles" hidden><div id="pages"></div><p id="page-note" role="status"></p></nav></div>
   </div>
 </section>
 
-<section class="goal" aria-labelledby="goal-h">
-  <div class="goal-in"><div><h2 id="goal-h">Three good applications beat thirty rushed ones</h2><p id="goal-text"></p></div>
-  <div class="pips" id="pips" role="img" aria-label="Applications today"></div><a class="btn sun" href="#roles" id="goal-btn">Pick the next one</a></div>
-</section>
-
 <section class="cold" id="email" aria-labelledby="email-h">
-  <div><h2 id="email-h">Skip the queue. Write to the person who decides.</h2>
-  <p>At a boutique firm, the person hiring is often a partner or founder who reads their own inbox. A short, specific email can get you noticed before the shortlist is drawn up.</p>
-  <ol><li>Pick a role, or name any firm you like.</li><li>Fill in a few details about you.</li><li>Find the right person with the search links, check the draft, and send it from your own email.</li></ol>
+  <div><h2 id="email-h">Your CV and your email, straight to the firm</h2>
+  <p>At a boutique firm, the person hiring is often a partner or founder who reads their own inbox. A short email with a CV built for the role can get you noticed before the shortlist is drawn up.</p>
+  <ol><li>Pick a role. We move your most relevant experience to the top of your CV and show you what’s missing.</li><li>Download the tailored CV. We only use what you wrote, and never invent experience.</li><li>We write the email and help you find who to send it to. It opens in your own inbox, ready for you to attach the CV and send.</li></ol>
   <button class="btn sun" type="button" id="email-any">Write my email</button></div>
-  <figure aria-hidden="true"><pre id="sample"></pre><figcaption>Example draft with made-up details</figcaption></figure>
+  <figure aria-hidden="true"><pre id="sample"></pre><figcaption>We fill in the highlighted parts with your details and theirs</figcaption></figure>
 </section>
 
 <section class="how" id="how" aria-labelledby="how-h">
-  <h2 id="how-h">How it works</h2>
+  <h2 id="how-h">How it works / FAQs</h2>
   <div class="qa">
-    <div><h3>Where do the roles come from?</h3><p>Straight from employers’ own public job boards on Greenhouse, Lever, Ashby, Workable, Teamtailor, Recruitee and Pinpoint, which many small firms use behind their careers page. The search also looks for employers it hasn’t met before, and checks a hand-picked list of roles on specialist sites.</p></div>
-    <div><h3>Could a role be made up or out of date?</h3><p>Every card links to a real advert and shows the day it was last checked. Roles that close, expire or disappear from the employer’s board are removed at the next daily check. Always confirm the details on the original advert before you apply.</p></div>
-    <div><h3>Can I apply for an internship in my final year?</h3><p>Often, yes. The brackets after each internship tell you what the advert says. If it doesn’t say, we ask you to check rather than guess. Spring weeks are nearly always for first-years.</p></div>
-    <div><h3>Why do some roles have no closing date?</h3><p>Many small firms never publish one and stop when they find someone. We say “Not stated” rather than guess. Treat those as urgent.</p></div>
-    <div><h3>What does the pay estimate mean?</h3><p>If an advert says “competitive” or nothing, we show that, plus the typical graduate pay for that industry and where the figure comes from. Published averages lean towards large employers, so a small firm may pay less.</p></div>
-    <div><h3>How is the score out of 10 worked out?</h3><p>It compares the skills in the advert with your CV, then your industry experience, degree subject, grades and activities. It is a guide to where to spend your time, not a prediction of whether you’ll be hired.</p></div>
-    <div><h3>Who is it for?</h3><p>Final-year students and recent graduates in any subject, plus spring weeks for students earlier in their degree. Internships that rule out final-years, roles asking for several years’ experience, and jobs outside the UK are left out.</p></div>
+    <details name="faq"><summary>Where do the roles come from, and are they real?</summary><p>Straight from employers’ own job boards, plus a hand-picked list of roles on specialist sites. We search every night and remove roles that have closed. Every card links to the real advert, so check it before you apply.</p></details>
+    <details name="faq"><summary>How is my CV tailored?</summary><p>We rewrite your points in the company’s own words, using the job description and what it says it values. Anything with a new number, skill or claim is thrown out, so nothing is made up. You keep your design and page count, and can download it as a PDF or Word file.</p></details>
+    <details name="faq"><summary>What do the scores mean?</summary><p>The score out of 10 shows how well a role suits your CV and grades. The ATS score out of 100 shows how closely your CV matches that advert. Both are our own estimates, so they can’t promise you an interview.</p></details>
+    <details name="faq"><summary>Who does my email go to?</summary><p>Someone who hires or makes decisions at the company, if we can find them. We never guess an address. If there isn’t a published one, we link you to the right people on LinkedIn. You always press send yourself.</p></details>
+    <details name="faq"><summary>Can I apply in my final year?</summary><p>Yes, to graduate roles and many internships. The brackets after each internship tell you what the advert says. Spring weeks are nearly always for first-years.</p></details>
+    <details name="faq"><summary>What if there’s no pay or closing date?</summary><p>Lots of small firms don’t publish them, so we say so rather than guess. We show typical pay for the industry instead. If there’s no closing date, apply soon, because the role can close at any time.</p></details>
   </div>
 </section>
 </main>
 
 <footer><div><strong>Boutique Radar</strong><p>Free for students and graduates. Not affiliated with any employer listed. Logos belong to their owners and are shown to identify each firm.</p></div>
-<div><strong>Your privacy</strong><p>No account, no tracking and no cookies. Your CV, grades, saved roles and drafts are kept only in this browser.</p></div>
-<div><strong>Go to</strong><p><a href="#roles">Open roles</a><br><a href="#match">Score my CV</a><br><a href="#email">Email a firm</a><br><a href="#how">How it works</a></p></div></footer>
+<div><strong>Your privacy</strong><p>No account, no tracking and no cookies. Your CV, tailored copies, grades, saved roles, applications and drafts are kept only in this browser. Clearing your browser data clears them too. When you tailor a CV, its wording is sent to our AI writer without your name or contact details, and isn’t stored by us or used to train AI.</p></div>
+<div><strong>Go to</strong><p><a href="#roles">Open roles</a><br><a href="#match">My CV</a><br><a href="#email">Email a firm</a><br><a href="#how">How it works / FAQs</a></p></div></footer>
 
+<dialog id="tailor" aria-labelledby="tailor-h">
+  <div class="dhead"><div><h2 id="tailor-h">Your CV, tailored</h2><p id="tailor-sub"></p></div><button class="x" aria-label="Close" type="button" id="tailor-x">×</button></div>
+  <div id="tailor-wait"><div class="wait-l"><svg class="lifter go" viewBox="0 0 96 84" aria-hidden="true"></svg><strong>Doing the heavy lifting for you</strong><p id="wait-s"></p></div><ol id="wait-l" aria-live="polite"></ol><div class="wait-b"><div class="wbar" id="wait-bar" role="progressbar" aria-label="Tailoring your CV" aria-valuemin="0" aria-valuemax="100"><i></i></div><b id="wait-p">0%</b></div></div>
+  <div class="cv-cols" id="tailor-done" hidden>
+    <div class="cv-side">
+      <div class="score"><div class="dial" id="ats"></div><div><b>ATS score</b><span id="ats-s"></span></div></div>
+      <section id="fixes" aria-live="polite"></section>
+      <h3 id="opt-h"></h3><p id="opt-p"></p>
+      <ul class="ticks" id="opt-l"></ul>
+      <div id="opt-v"></div>
+      <p class="warn2" id="opt-w" hidden></p>
+      <p class="promise"><b>Nothing here is invented.</b> Every line comes from your own CV. Read it through before you send it.</p>
+      <button class="btn sun" type="button" id="tailor-pdf">Download PDF</button><button class="btn blue" type="button" id="tailor-word">Download Word</button>
+      <button class="btn plain" type="button" id="tailor-mail">Next: email the firm</button>
+      <button class="btn text" type="button" id="tailor-reset">Tailor it again</button>
+      <p class="small" id="opt-n"></p>
+    </div>
+    <div class="cv-main"><p class="small">Click any line to edit it. <span class="key-new">Green</span> marks what we changed, and won’t show in your download.</p><p class="small" id="page-n"></p><div id="page" class="page-box"></div></div>
+  </div>
+  <div id="confirm" hidden><span><b id="confirm-t"></b><small id="confirm-s"></small></span><button class="btn plain" type="button" id="confirm-no">No, undo</button><button class="btn sun" type="button" id="confirm-yes">Yes, keep it</button></div>
+</dialog>
 <dialog id="mail" aria-labelledby="mail-h">
   <form id="mail-form" method="dialog" novalidate>
     <header><div><h2 id="mail-h">Email the decision maker</h2><p id="mail-sub"></p></div><button class="x" value="close" aria-label="Close" type="button" id="mail-x">×</button></header>
     <p class="warn" id="mail-warn" hidden></p>
+    <div class="kinds seg" role="radiogroup" aria-label="What to write"><label><input type="radio" name="kind" value="first" id="m-kind-first" checked>First email</label><label><input type="radio" name="kind" value="follow" id="m-kind-follow">Follow-up after a week</label><label><input type="radio" name="kind" value="note" id="m-kind-note">Short LinkedIn message</label></div>
     <div class="mail-cols">
       <div class="fields">
-        <label id="m-company-wrap">Firm<input id="m-company" placeholder="Firm name"></label>
-        <fieldset><legend>Who to write to</legend>
-          <p class="why">Look for a partner, founder, team head or talent lead. We never guess a name or address for you.</p>
-          <p class="links"><a id="find-li" target="_blank" rel="noopener">Search LinkedIn</a><a id="find-web" target="_blank" rel="noopener">Search the web</a></p>
-          <div class="grid"><label>Their name<input id="m-contact" placeholder="e.g. Ms Patel"></label><label>Their email<input id="m-to" type="email" placeholder="name@firm.co.uk"></label></div></fieldset>
-        <fieldset><legend>About you</legend><div class="grid">
+        <label id="m-company-wrap">Company<input id="m-company" placeholder="Company name"></label>
+        <fieldset><legend>Who it’s going to</legend><div id="m-people"></div>
+          <div class="grid" id="m-own" hidden><label>Their name<input id="m-contact" placeholder="e.g. Ms Adams"></label><label>Their email<input id="m-to" type="email" placeholder="name@firm.co.uk"></label></div></fieldset>
+        <fieldset id="m-specific" class="yours"><legend>Your turn: what makes you different?</legend>
+          <p class="why">This is the only part we need from you. One or two sentences that prove you can do it.</p>
+          <textarea id="m-experience" rows="4" aria-label="One or two sentences that prove you can do it" placeholder="e.g. As president of my university's consulting society, I led a team of 12 and ran four live client case projects."></textarea>
+          <button class="btn plain" type="button" id="m-idea" hidden>Suggest one from my CV</button></fieldset>
+        <details id="m-more"><summary><span>Your details</span><small id="m-more-s"></small></summary><div class="grid">
           <label>Full name<input id="m-name" autocomplete="name"></label><label>University<input id="m-university" placeholder="e.g. City, University of London"></label>
-          <label>Course<input id="m-course"></label><label>Year<select id="m-year"><option value="">Choose</option><option>second-year</option><option>penultimate-year</option><option>final-year</option><option value="master's">Master’s</option><option>recent graduate</option></select></label>
+          <label>Course<input id="m-course"></label><label>Year<select id="m-year" data-prompt><option value="">Choose your year</option><option value="second-year">Second year</option><option value="penultimate-year">Penultimate year</option><option value="final-year">Final year</option><option value="master's">Master’s</option><option value="recent graduate">Recent graduate</option></select></label>
           <label>Grade to mention<select id="m-grade"><option value="">Leave out</option><option value="1st">First</option><option>2:1</option><option>2:2</option></select></label><label>Available from<input id="m-available" placeholder="e.g. July 2027"></label>
-          <label>Phone<input id="m-phone" type="tel" autocomplete="tel"></label><label>LinkedIn<input id="m-linkedin" placeholder="linkedin.com/in/you"></label></div></fieldset>
-        <fieldset><legend>Make it specific</legend>
-          <div class="seg" role="radiogroup" aria-label="Opening line"><label><input type="radio" name="style" value="role" id="m-style-role" checked>The role</label><label><input type="radio" name="style" value="deal" id="m-style-deal">A deal or project</label><label><input type="radio" name="style" value="post" id="m-style-post">A LinkedIn post</label></div>
+          <label>Phone<input id="m-phone" type="tel" autocomplete="tel"></label><label>LinkedIn<input id="m-linkedin" placeholder="linkedin.com/in/you"></label></div></details>
+        <details id="m-extra"><summary><span>Mention a deal or a post</span><small>Optional</small></summary>
+          <div class="seg" id="m-openers" role="radiogroup" aria-label="Opening line"><label><input type="radio" name="style" value="role" id="m-style-role" checked>The role</label><label><input type="radio" name="style" value="deal" id="m-style-deal">A deal or project</label><label><input type="radio" name="style" value="post" id="m-style-post">A LinkedIn post</label></div>
           <label id="m-hook-wrap" hidden><span id="m-hook-label">Which deal or project?</span><input id="m-hook" placeholder="e.g. the sale of Acme Foods to Bolt"></label>
-          <label>What the firm is known for<input id="m-focus" placeholder="e.g. mid-market healthcare deals"></label>
-          <label>One or two sentences that prove you can do it<textarea id="m-experience" rows="3" placeholder="e.g. As president of my university's consulting society, I led a team of 12 and ran four live client case projects."></textarea></label></fieldset>
+          <label>What the company is known for<input id="m-focus" placeholder="e.g. mid-market healthcare deals"></label></details>
       </div>
-      <div class="draft"><p class="left" id="m-left" role="status"></p><p class="subj"><span>Subject</span> <b id="m-subject"></b></p><div id="m-body"></div>
+      <div class="draft"><p class="left" id="m-left" role="status"></p><p class="subj" id="m-subj"><span>Subject</span> <b id="m-subject"></b></p><div id="m-body"></div>
         <div class="row"><button class="btn sun" type="button" id="m-copy">Copy email</button><a class="btn plain" id="m-gmail" target="_blank" rel="noopener">Open in Gmail</a><a class="btn plain" id="m-outlook" target="_blank" rel="noopener">Outlook</a><a class="btn text" id="m-app">Mail app</a></div>
-        <p class="small">Attach your CV before you send, and read it through once in your own voice.</p></div>
+        <p class="small" id="m-tip"></p></div>
     </div>
   </form>
 </dialog>
+<div id="nudge" role="status"><button type="button" class="nx" id="nudge-x" aria-label="Close">×</button><div><strong id="nudge-h"></strong><p id="nudge-t"></p></div><svg class="lifter" viewBox="0 0 96 84" aria-hidden="true"><path d="M40 68v11M56 68v11M35 80h6M55 80h6" stroke="#fff" stroke-width="4" stroke-linecap="round"/><g class="arms" fill="none" stroke="#c4f04d" stroke-width="5.500" stroke-linecap="round"><path d="M33 46 25 14M63 46l8-32"/></g><g class="torso"><rect x="31" y="30" width="34" height="40" rx="6" fill="#c4f04d"/><circle cx="42" cy="43" r="2.500" fill="#0a2b23"/><circle cx="54" cy="43" r="2.500" fill="#0a2b23"/><path d="M41 50q7 7 14 0M40 61h16" fill="none" stroke="#0a2b23" stroke-width="2.800" stroke-linecap="round"/></g><g class="bar"><path d="M8 14h80" stroke="#fff" stroke-width="4" stroke-linecap="round"/><g fill="#5fd3a6"><rect x="12" y="1" width="7" height="26" rx="3"/><rect x="77" y="1" width="7" height="26" rx="3"/></g><g fill="#fff"><rect x="4" y="5" width="6" height="18" rx="3"/><rect x="86" y="5" width="6" height="18" rx="3"/></g></g><path class="effort" d="M22 34l-7-3M21 41h-8M74 34l7-3M75 41h8" stroke="#c4f04d" stroke-width="2.600" stroke-linecap="round"/></svg><div class="nb"><button type="button" class="btn sun" id="nudge-mail">Write my email</button><button type="button" class="btn" id="nudge-done">Mark as applied</button></div><i class="count"></i></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript><p class="nojs">Boutique Radar needs JavaScript to list roles and score your CV.</p></noscript>
 <script type="module" src="app.js"></script>

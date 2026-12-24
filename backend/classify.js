@@ -1,8 +1,17 @@
 // Decides whether an advert is (a) in the UK and (b) realistic for a new graduate.
 import { SECTORS, countTerms } from '../shared/vocab.js';
-const CITIES = ['London', 'Manchester', 'Birmingham', 'Leeds', 'Bristol', 'Liverpool', 'Sheffield', 'Edinburgh', 'Glasgow', 'Cardiff', 'Belfast', 'Newcastle', 'Nottingham', 'Leicester', 'Cambridge', 'Oxford', 'Reading', 'Brighton', 'Southampton', 'Portsmouth', 'York', 'Bath', 'Exeter', 'Norwich', 'Coventry', 'Aberdeen', 'Dundee', 'Swansea', 'Plymouth', 'Milton Keynes', 'Guildford', 'Cheltenham', 'Gloucester', 'Swindon', 'Derby', 'Stoke-on-Trent', 'Preston', 'Hull', 'Sunderland', 'Durham', 'Lancaster', 'Lincoln', 'Peterborough', 'Ipswich', 'Chelmsford', 'Maidstone', 'Canterbury', 'Chatham', 'Croydon', 'Watford', 'Slough', 'Crawley', 'Basingstoke', 'Winchester', 'Warwick', 'Worcester', 'Northampton', 'Bedford', 'Luton', 'Stevenage', 'St Albans', 'Chester', 'Warrington', 'Bolton', 'Stockport', 'Huddersfield', 'Bradford', 'Wakefield', 'Harrogate', 'Middlesbrough', 'Darlington', 'Inverness', 'Perth', 'Stirling', 'Newport', 'Wrexham', 'Bournemouth', 'Poole', 'Truro', 'Telford', 'Shrewsbury', 'Hereford', 'Colchester', 'Southend', 'Basildon', 'Hursley', 'Bridgend', 'Bicester', 'Farnborough', 'Woking', 'Horsham', 'Chichester', 'Eastbourne', 'Hastings', 'Harlow', 'Tunbridge Wells', 'Redhill', 'Bracknell', 'Didcot', 'Abingdon', 'Loughborough', 'Solihull', 'Salford', 'Malvern', 'Yeovil', 'Taunton'];
+export const CITIES = ['London', 'Manchester', 'Birmingham', 'Leeds', 'Bristol', 'Liverpool', 'Sheffield', 'Edinburgh', 'Glasgow', 'Cardiff', 'Belfast', 'Newcastle', 'Nottingham', 'Leicester', 'Cambridge', 'Oxford', 'Reading', 'Brighton', 'Southampton', 'Portsmouth', 'York', 'Bath', 'Exeter', 'Norwich', 'Coventry', 'Aberdeen', 'Dundee', 'Swansea', 'Plymouth', 'Milton Keynes', 'Guildford', 'Cheltenham', 'Gloucester', 'Swindon', 'Derby', 'Stoke-on-Trent', 'Preston', 'Hull', 'Sunderland', 'Durham', 'Lancaster', 'Lincoln', 'Peterborough', 'Ipswich', 'Chelmsford', 'Maidstone', 'Canterbury', 'Chatham', 'Croydon', 'Watford', 'Slough', 'Crawley', 'Basingstoke', 'Winchester', 'Warwick', 'Worcester', 'Northampton', 'Bedford', 'Luton', 'Stevenage', 'St Albans', 'Chester', 'Warrington', 'Bolton', 'Stockport', 'Huddersfield', 'Bradford', 'Wakefield', 'Harrogate', 'Middlesbrough', 'Darlington', 'Inverness', 'Perth', 'Stirling', 'Newport', 'Wrexham', 'Bournemouth', 'Poole', 'Truro', 'Telford', 'Shrewsbury', 'Hereford', 'Colchester', 'Southend', 'Basildon', 'Hursley', 'Bridgend', 'Bicester', 'Farnborough', 'Woking', 'Horsham', 'Chichester', 'Eastbourne', 'Hastings', 'Harlow', 'Tunbridge Wells', 'Redhill', 'Bracknell', 'Didcot', 'Abingdon', 'Loughborough', 'Solihull', 'Salford', 'Malvern', 'Yeovil', 'Taunton'];
 const UK = /\b(uk|u\.k\.|gb|gbr|united kingdom|great britain|england|scotland|wales|northern ireland|greater london|yorkshire|lancashire|cheshire|kent|surrey|sussex|essex|hampshire|hertfordshire|oxfordshire|cambridgeshire|berkshire|devon|cornwall|dorset|somerset|norfolk|suffolk|derbyshire|west midlands|east midlands|merseyside|tyne and wear)\b/i;
 const NOT_UK = /\b(usa?|u\.s\.|united states|canada|ontario|australia|new south wales|new zealand|ireland(?<!northern ireland)|dublin|india|germany|france|spain|portugal|poland|netherlands|singapore|hong kong|south africa|new england|connecticut|massachusetts|alabama|kentucky|ohio|pennsylvania|texas|california|new york|new jersey|ma|al|ct|on|nsw|tx|ca|ny|nj|pa|ky|oh|nh|me)\b/i;
+// American places that share a name with British ones: "Cheshire, Connecticut", "Norfolk, VA", "Nashua, New Hampshire".
+const US = /\b(alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|new hampshire|new jersey|new mexico|new york|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|virginia|washington|west virginia|wisconsin|wyoming|united states|usa)\b/i, US_CODE = /,\s*(?:A[KLRZ]|C[AOT]|DE|FL|GA|HI|I[ADLN]|K[SY]|LA|M[ADEINOST]|N[CDEHJMVY]|O[HKR]|PA|RI|S[CD]|T[NX]|UT|V[AT]|W[AIVY])\b/;
+const SAYS_UK = /\b(united kingdom|great britain|england|scotland|northern ireland|uk|gb|gbr)\b/i;
+const ABROAD = /\b(brussels|paris|berlin|munich|frankfurt|hamburg|amsterdam|rotterdam|madrid|barcelona|lisbon|porto|milan|rome|zurich|geneva|vienna|prague|warsaw|krakow|budapest|bucharest|sofia|athens|stockholm|copenhagen|oslo|helsinki|tallinn|riga|vilnius|dublin|cork|luxembourg|dubai|abu dhabi|tel aviv|istanbul|mumbai|bangalore|bengaluru|delhi|hyderabad|singapore|hong kong|tokyo|shanghai|sydney|melbourne|toronto|vancouver|montreal|chicago|boston|san francisco|austin|seattle|miami|denver|atlanta|yerevan|belgium|denmark|greece|italy|germany|france|spain|portugal|poland|netherlands|ireland|switzerland|sweden|norway|india|canada|australia|argentina|colombia|vietnam|thailand|philippines|brazil|mexico)\b/i;
+export const outside = raw => US_CODE.test(raw) || (US.test(raw) && !SAYS_UK.test(raw)) || /\(eu\)|\b(global|emea|apac|worldwide|anywhere)\b/i.test(raw) || (ABROAD.test(raw) && !SAYS_UK.test(raw));
+/** The title itself puts the job in another country: "Trader Intern - Brussels". */
+export const titleAbroad = title => { const end = String(title).match(/(?:[-–—|,(@]|\bin)\s*([\p{L} ]{3,24})\)?\s*$/u)?.[1]; return !!end && ABROAD.test(end) && !cityRx.some(([, r]) => r.test(title)) && !SAYS_UK.test(title); };
+/** A town with a British name in an advert that is plainly American and never mentions the UK. */
+export const looksAmerican = (places, text) => !places.some(p => /^(London|UK-wide|Remote \(UK\))$/.test(p)) && !/£|\b(?:UK|U\.K\.|United Kingdom|England|Scotland|Wales|Britain|British)\b/.test(text) && (/401\s?\(?k\)?|high school (?:diploma|degree)|U\.S\. citizen|SEC-registered|authorized to work in the (?:US|U\.S\.|United States)/i.test(text) || (/\$\s?\d{2}/.test(text) && US.test(text)));
 const cityRx = CITIES.map(c => [c, new RegExp(`\\b${c.replace(/[- ]/g, '[- ]')}\\b`, 'i')]);
 /** UK places in a list of location strings, or [] when the role is not in the UK. */
 export function ukPlaces(locations, country = '') {
@@ -10,11 +19,11 @@ export function ukPlaces(locations, country = '') {
   const out = [];
   for (const raw of locations.flatMap(l => String(l).split(/\s*(?:;|\||\bor\b|\/|•)\s*/)).filter(Boolean)) {
     const explicit = UK.test(raw) && !/new england|new south wales/i.test(raw);
-    if (!explicit && NOT_UK.test(raw)) continue;
+    if ((!explicit && NOT_UK.test(raw)) || ((US.test(raw) || US_CODE.test(raw)) && !SAYS_UK.test(raw)) || outside(raw)) continue;
     const hits = cityRx.filter(([, r]) => r.test(raw)).map(([n]) => n).filter((n, _, a) => !(n === 'Newport' && a.length > 1));
     if (hits.length) { if (!foreign || explicit) out.push(...hits); }
     else if (explicit) out.push(/remote/i.test(raw) ? 'Remote (UK)' : /^(uk|gb|united kingdom|england|great britain)$/i.test(raw.trim()) ? 'UK-wide' : raw.replace(/,\s*(uk|gb|united kingdom|england|scotland|wales|great britain).*$/i, '').trim() || 'UK-wide');
-    else if (knownUK) out.push(/remote/i.test(raw) ? 'Remote (UK)' : raw.replace(/,.*$/, '').trim());
+    else if (knownUK) { const town = raw.split(',').map(x => x.trim()).find(x => x && !/\d|\b(?:unit|floor|suite|road|rd|street|st|lane|house|building|park|court|avenue)\b/i.test(x)); if (/remote/i.test(raw)) out.push('Remote (UK)'); else if (town) out.push(town); }
   }
   if (!out.length && knownUK && !locations.length) out.push('UK-wide');
   return [...new Set(out)];
@@ -22,7 +31,7 @@ export function ukPlaces(locations, country = '') {
 const STRONG = /\b(graduates?|grad|trainee|entry[- ]level|junior|jnr|intern|internship|off[- ]cycle|early careers?|new starter|school of|academy)\b/i;
 const MEDIUM = /\b(analyst|associate|assistant|coordinator|co-ordinator|executive|administrator|consultant|researcher|advis[eo]r|officer|paralegal|developer|engineer|designer|technician|representative|scientist|writer|editor|planner|surveyor|economist|accountant|auditor|buyer|merchandiser|specialist|ecologist|programmer|copywriter|negotiator|sdr|bdr)\b/i;
 const SENIOR = /\b(senior|snr|sr|lead|leader|head|principal|director|vp|vice president|partner|chief|c[teof]o|manager|management level|staff (?:software|engineer|data|product)|experienced|expert|mid[- ]?level|mid[- ]?weight|supervisor|specialist ii|ii|iii|iv|consultant \d|level [3-9]|team lead)\b/i;
-const NOT_GRAD = /\b(undergraduates?|industrial placement|placement (?:year|student)|year in industry|sandwich|work experience|school leaver|apprentice(?:ship)?|post-?graduate researcher|phd student|graduate (?:recruitment|recruiter|admissions|talent) (?:manager|lead|partner|advis[eo]r|coordinator|specialist)|graduate school|graduate programme manager|talent (?:pool|community|network)|speculative|general application|register your interest)\b/i;
+const NOT_GRAD = /\b(undergraduates?|industrial placement|placement (?:year|student)|year in industry|sandwich|work experience|school leaver|apprentice(?:ship)?|post-?graduate researcher|phd student|graduate (?:recruitment|recruiter|admissions|talent) (?:manager|lead|partner|advis[eo]r|coordinator|specialist)|graduate school|graduate programme manager|talent (?:pool|community|network)|speculative|general application|register your interest|cv drop|expressions? of interest|career changers?|ph\.?d)\b|\bfuture (?:[\w-]+ ){0,4}(?:opportunit(?:y|ies)|openings?|roles?|graduates?|talent)\b/i;
 // Short insight programmes, usually for first-years, held around Easter.
 const SPRING = /\b(spring (?:week|insight|programme|program|into)|insight (?:day|week|programme|program|scheme|event|series)|first[- ]year (?:insight|scheme|programme|program|open day|workshop))\b/i;
 const FIRST = /\b(?:first|1st)(?: or second| and second|\/second)?[- ]years?\b/i;
@@ -44,14 +53,18 @@ export function yearsNeeded(text) {
   let need = 0;
   const re = /([^.\n]{0,60}?)\b(\d{1,2}|one|two|three|four|five|six|seven|eight|ten)\s*(\+|plus)?\s*(?:(?:-|–|—|to)\s*(\d{1,2}|one|two|three|four|five|six|seven|eight|ten)\s*(\+)?\s*)?(?:years?|yrs?)(?:['’]s?)?\s*(?:\+\s*)?(?:of\s+)?([^.\n]{0,60})/gi;
   for (const m of String(text).matchAll(re)) {
-    if (!/experien|background|track record|working (?:in|as|with)|post[- ]?qualif|in (?:a|an|the) (?:similar|relevant)/i.test(m[6])) continue;
+    if (!/experien|background|track record|working (?:in|as|with)|post[- ]?qualif|in (?:a|an|the) (?:similar|relevant)|quota|selling|full[- ]cycle/i.test(m[6]) && !/\b(?:experienced?|typically|ideally|minimum(?: of)?|at least)\b[^,;]{0,45}$/i.test(m[1])) continue;
     if (/\b(we have|we've|our|team has|firm has|company|combined|founded|over the (?:last|past)|with over|more than|up to|maximum|less than|no more than|under)\b[^,;]*$/i.test(m[1]) && !/\b(you|must|require|minimum|at least)\b/i.test(m[1])) continue;
     const n = WORDS[m[2].toLowerCase()] ?? Number(m[2]);
     if (n <= 15) need = Math.max(need, n);
   }
   return need;
 }
-const WELCOME = /\b(recent graduate|graduates?\b[^.\n]{0,40}\b(?:welcome|encouraged|apply)|entry[- ]level|no (?:previous |prior )?experience (?:is )?(?:required|needed|necessary)|experience (?:is )?(?:not (?:required|essential|necessary)|beneficial but not essential)|start(?:ing)? (?:of )?your career|first (?:step|role|job)|early (?:in your )?career|full training (?:is |will be )?(?:provided|given)|0\s*(?:-|–|to)\s*[12]\s*years?|up to (?:one|1|two|2) years?|bachelor['’]?s? degree or|degree[- ]educated|recently graduated|kick-?start your career|launch your career)\b/i;
+const WELCOME = /\b(recent(?:ly)? graduat(?:e|es|ed)|graduates?\b[^.\n]{0,40}\b(?:are welcome|is welcome|welcome to|encouraged|apply)|(?:no|without) (?:previous |prior )?(?:\w+ )?experience (?:is )?(?:required|needed|necessary)|(?:previous|prior|work|professional|commercial|relevant|sales) experience (?:is )?(?:not (?:required|essential|necessary)|beneficial but not essential)|(?:start|launch|kick-?start|begin)(?:ing)? (?:of )?your career|your first (?:role|job|step)|a first (?:role|job)|first step (?:in|into|towards?) your|early (?:in your |stage of your )?career|early-career|full training (?:is |will be )?(?:provided|given)|(?:0|zero)\s*(?:-|–|to)\s*[12]\s*years?|up to (?:one|1|two|2) years?)\b/i;
+/** "This is an entry-level role" counts. "This is not an entry-level role" or "our managers started in entry-level roles" does not. */
+const entryLevel = text => [...String(text).matchAll(/([^.\n]{0,45})\b(?:entry[- ]level|junior)\b,?[\w ,/()-]{0,20}\b(?:role|position|opportunity|job)\b(?!s)/gi)].some(m => !/\b(not|isn['’]t|unlike|beyond|from|started|experience in an?|worked in an?)\b/i.test(m[1]));
+/** "2021 intake" in a title means nobody took the advert down. */
+const pastIntake = (t, now = new Date().getFullYear()) => { const y = [...t.matchAll(/\b(20[12]\d)\b/g)].map(m => Number(m[1])); return y.length > 0 && Math.max(...y) < now; };
 /** -> { ok, type, reason } */
 export function gradFit({ title, text = '', type = '', department = '' }) {
   const t = title.replace(/[()[\]]/g, ' '), no = reason => ({ ok: false, reason });
@@ -66,6 +79,7 @@ export function gradFit({ title, text = '', type = '', department = '' }) {
   const strong = STRONG.test(t) || /\b(early careers?|graduates?)\b/i.test(department), graduateTitle = /\b(graduate|trainee|entry[- ]level)\b/i.test(t);
   if (SENIOR.test(t) && !graduateTitle) return no('too senior');
   if (/\b(senior|head of|director|principal)\b/i.test(t)) return no('too senior');
+  if (pastIntake(t)) return no('left over from a past year');
   const y = yearsNeeded(text), intern = /\bintern(?:ship)?\b|off[- ]cycle/i.test(t) || /^intern/i.test(type) || /\b(?:\d{1,2}|six|eight|ten|twelve)[- ](?:week|month) (?:period|internship|placement)\b/i.test(text);
   if (strong) {
     if (y > 2) return no(`asks for ${y} years`);
@@ -73,7 +87,7 @@ export function gradFit({ title, text = '', type = '', department = '' }) {
   } else {
     if (!MEDIUM.test(t)) return no('no entry-level signal');
     if (y > 1) return no(`asks for ${y} years`);
-    if (!WELCOME.test(text)) return no('no sign it suits a graduate');
+    if (!WELCOME.test(text) && !entryLevel(text)) return no('no sign it suits a graduate');
   }
   return { ok: true, type: intern ? 'Internship' : /\b(scheme|programme|program|intake|graduate|trainee|academy)\b/i.test(t) && /\b(graduate|trainee|academy|early career)/i.test(t) ? 'Graduate role' : 'Entry-level job' };
 }

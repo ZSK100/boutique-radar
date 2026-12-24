@@ -1,0 +1,241 @@
+{
+ "Palladium Digital": {
+  "checked": "2026-12-23",
+  "contacts": [
+   {
+    "name": "Mark Lewis",
+    "role": "Chief Operating Officer",
+    "why": "Runs the firm day to day",
+    "kind": "person",
+    "url": "https://palladiumdigital.com/about-us/",
+    "email": "mark.lewis@palladiumdigital.co.uk",
+    "linkedin": "https://www.linkedin.com/in/mark-lewis-4b093a26/"
+   },
+   {
+    "name": "Dan Shreeve",
+    "role": "Senior Director, Head of Transaction Advisory",
+    "why": "Senior enough to say yes or pass you on",
+    "kind": "person",
+    "url": "https://palladiumdigital.com/about-us/",
+    "email": "dan.shreeve@palladiumdigital.co.uk",
+    "linkedin": "https://www.linkedin.com/in/dan-shreeve/"
+   },
+   {
+    "name": "Nick Edwards",
+    "role": "Managing Director, Commercial Strategy",
+    "why": "Senior enough to say yes or pass you on",
+    "kind": "person",
+    "url": "https://palladiumdigital.com/about-us/",
+    "email": "nick.edwards@palladiumdigital.co.uk",
+    "linkedin": "https://www.linkedin.com/in/nick-edwards-6a91822/"
+   }
+  ]
+ },
+ "Northridge": {
+  "checked": "2026-12-23",
+  "contacts": [
+   {
+    "name": "Hannah Brunskill",
+    "role": "COO & Counsel",
+    "why": "Runs the firm day to day",
+    "kind": "person",
+    "url": "https://northridgelaw.com/our-team/",
+    "email": "hannah.brunskill@northridgelaw.com"
+   },
+   {
+    "name": "Katie Backhurst",
+    "role": "Acting Office Manager",
+    "why": "Runs the firm day to day",
+    "kind": "person",
+    "url": "https://northridgelaw.com/our-team/",
+    "email": "katie.backhurst@northridgelaw.com"
+   }
+  ]
+ },
+ "Fide Partners": {
+  "checked": "2026-12-23",
+  "contacts": [
+   {
+    "name": "Hans Heinsohn",
+    "role": "Chief Operating Officer",
+    "why": "Runs the firm day to day",
+    "kind": "person",
+    "url": "https://fidepartners.com/team/"
+   },
+   {
+    "name": "Tom Allegaert",
+    "role": "Partner",
+    "why": "Senior enough to say yes or pass you on",
+    "kind": "person",
+    "url": "https://fidepartners.com/team/"
+   },
+   {
+    "name": "Ignacio Gómez",
+    "role": "Partner",
+    "why": "Senior enough to say yes or pass you on",
+    "kind": "person",
+    "url": "https://fidepartners.com/team/"
+   },
+   {
+    "email": "hr@fidepartners.com",
+    "kind": "hiring",
+    "url": "https://www.fidepartners.com/"
+   }
+  ]
+ },
+ "Method Consulting": {
+  "checked": "2026-12-23",
+  "contacts": [
+   {
+    "name": "Sam Winter",
+    "role": "Executive HR Advisor",
+    "why": "Works on hiring",
+    "kind": "person",
+    "url": "https://www.methodllp.com/about-us/our-people/"
+   }
+  ]
+ },
+ "Systemiq": {
+  "checked": "2026-12-23",
+  "contacts": [
+   {
+    "name": "Amy Paterson",
+    "role": "Partner, London",
+    "why": "Senior enough to say yes or pass you on",
+    "kind": "person",
+    "url": "https://www.systemiq.earth/our-team/"
+   }
+  ]
+ },
+ "Hiverge": {
+  "checked": "2026-12-23",
+  "contacts": [
+   {
+    "name": "Alhussein Fawzi",
+    "role": "Co-founder and CEO",
+    "why": "Leads the firm",
+    "kind": "person",
+    "url": "https://www.hiverge.ai/",
+    "linkedin": "https://www.linkedin.com/in/alhussein-fawzi-b685242b/"
+   }
+  ]
+ },
+ "Ceox": {
+  "checked": "2026-12-23",
+  "contacts": [
+   {
+    "name": "Christian Oliver",
+    "role": "Leadership team, Operations",
+    "why": "Runs the firm day to day",
+    "kind": "person",
+    "url": "https://ceox.co.uk/leadership-team"
+   },
+   {
+    "email": "hello@ceox.co.uk",
+    "kind": "office",
+    "url": "https://www.ceox.co.uk/"
+   }
+  ]
+ },
+ "Q5": {
+  "checked": "2026-12-23",
+  "contacts": [
+   {
+    "name": "Annie Cull",
+    "role": "UK Recruitment Adviser",
+    "why": "Works on hiring",
+    "kind": "person",
+    "url": "https://www.q5partners.com/people/"
+   },
+   {
+    "name": "Emma Hakansson",
+    "role": "Global Early Careers Director",
+    "why": "Works on hiring",
+    "kind": "person",
+    "url": "https://www.q5partners.com/people/"
+   }
+  ],
+  "linkedin": "https://www.linkedin.com/company/q5"
+ },
+ "Mytos": {
+  "checked": "2026-12-23",
+  "contacts": [
+   {
+    "name": "Milo Dundas",
+    "role": "Senior Operations Manager",
+    "why": "Runs the firm day to day",
+    "kind": "person",
+    "url": "https://www.mytos.bio/about"
+   },
+   {
+    "name": "Justin Chan",
+    "role": "Head of Engineering",
+    "why": "Senior enough to say yes or pass you on",
+    "kind": "person",
+    "url": "https://www.mytos.bio/about"
+   }
+  ]
+ },
+ "Blast Theory": {
+  "checked": "2026-12-23",
+  "contacts": [
+   {
+    "name": "Anne Rupert",
+    "role": "Business Director",
+    "why": "Runs the firm day to day",
+    "kind": "person",
+    "url": "https://www.blasttheory.co.uk/people/?group=staff-member"
+   },
+   {
+    "name": "Kizzie Furini",
+    "role": "Studio Manager",
+    "why": "Runs the firm day to day",
+    "kind": "person",
+    "url": "https://www.blasttheory.co.uk/people/?group=staff-member"
+   }
+  ]
+ },
+ "Reedsy": {
+  "checked": "2026-12-23",
+  "contacts": [
+   {
+    "name": "Carolina Escobar",
+    "role": "Recruiter, Spain",
+    "why": "Works on hiring",
+    "kind": "person",
+    "url": "https://reedsy.com/about/team"
+   },
+   {
+    "name": "Martin Cavannagh",
+    "role": "Head of Content, UK",
+    "why": "Senior enough to say yes or pass you on",
+    "kind": "person",
+    "url": "https://reedsy.com/about/team"
+   },
+   {
+    "name": "Megan Thomson",
+    "role": "Head of Performance Marketing, UK",
+    "why": "Senior enough to say yes or pass you on",
+    "kind": "person",
+    "url": "https://reedsy.com/about/team"
+   }
+  ],
+  "linkedin": "https://www.linkedin.com/company/reedsy"
+ },
+ "Limbic": {
+  "checked": "2026-12-23",
+  "linkedin": "https://www.linkedin.com/company/limbic-ai"
+ },
+ "Fane": {
+  "checked": "2026-12-23",
+  "linkedin": "https://www.linkedin.com/company/fane-productions"
+ },
+ "South East Rivers Trust": {
+  "checked": "2026-12-23",
+  "linkedin": "https://www.linkedin.com/company/south-east-rivers-trust"
+ },
+ "Invinity": {
+  "checked": "2026-12-23",
+  "linkedin": "https://www.linkedin.com/company/invinity-energy-systems"
+ }
+}

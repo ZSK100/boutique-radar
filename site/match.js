@@ -36,8 +36,22 @@ export function scoreRole(me, job) {
   return { score: Math.round(Math.max(1, Math.min(cap, 1 + 9 * x)) * 10) / 10, good, gaps, rough: wanted.length < 3 };
 }
 /** Contact details a CV usually opens with, to save typing in the email form. */
+const DEG_WORD = String.raw`(?:BSc|B\.Sc|BA|B\.A|BEng|MEng|MSci|LLB|LLM|BBA|BCom|MA|MSc|M\.Sc|MPhys|MChem|MMath|MBA)`;
+/** The visitor's university, course, year and grade, read from the Education part of their CV. */
+export function studiesFrom(cv, now = new Date()) {
+  const L = String(cv || '').split('\n').map(l => l.replace(/^[•\s]+/, '').trim()), out = { university: '', course: '', year: '', grade: '' }, UNI = /\b(?:university|college london|imperial college|london school of economics|\bLSE\b|\bUCL\b|\bSOAS\b|school of economics)/i, i = L.findIndex(l => UNI.test(l) && !/society|union|students?'|ambassador|consult/i.test(l)); if (i < 0) return out;
+  const near = L.slice(i, i + 4).filter((l, k) => !k || !/^[A-Z &]{6,}$/.test(l)), line = near[0], uni = line.match(/\bCity,?\s+(?:St\.? George['’]?s,?\s+)?University of London\b|(?:The )?University of (?:the )?[A-Z][\w'’-]+(?:(?: and| &)? [A-Z][\w'’-]+){0,3}|(?:[A-Z][\w'’&-]+(?: of)? ){1,4}(?:University|College London)(?: (?:of )?(?:London|Birmingham|Belfast))?|Imperial College London|London School of Economics(?: and Political Science)?|\b(?:LSE|UCL|SOAS)\b/)?.[0] || ''; out.university = uni.trim();
+  const all = near.join(' , '), piece = near.join('\n').replace(uni, ' , ').split(/\n|,|\||\s[–—-]\s|\t|\s{3,}/).map(x => x.trim()).find(x => new RegExp(`(?:^|[\\s(])${DEG_WORD}(?:$|[\\s).])`).test(x)) || '';
+  out.course = piece.replace(new RegExp(`\\(?\\b${DEG_WORD}\\b\\.?\\)?`, 'g'), '').replace(/\((?:hons|honours)\)|\b(?:hons|honours)\b|\b(?:in|degree)\b|\b(?:19|20)\d\d\b.*$|\b(?:predicted|expected|first|1\s?st|2:[12])\b.*$/gi, '').replace(/^[\s:()-]+|[\s:()-]+$/g, '').replace(/\s+/g, ' ');
+  out.grade = /\b(?:1\s?st|first)[ -]*class|\bfirst(?: predicted| \(|$)|\b1st\b|\b1\s?:\s?1\b/i.test(all) ? '1st' : /2\s?[:.]\s?1|upper second/i.test(all) ? '2:1' : /2\s?[:.]\s?2|lower second/i.test(all) ? '2:2' : '';
+  // Only the degree's own dates count. The next line down is often a school or a first job.
+  const dated = near.find(l => /\b20\d\d\b/.test(l)) || '', going = /present|now\b|current|ongoing/i.test(dated);
+  const ys = [...dated.matchAll(/\b(20\d\d)\b/g)].map(m => +m[1]), acad = now.getFullYear() - (now.getMonth() < 8 ? 1 : 0), start = Math.min(...ys), long = /\b(?:MEng|MSci|MPhys|MChem|MMath)\b|year in industry|placement year|sandwich|\b4[- ]year/i.test(all) ? 4 : 3, end = ys.length > 1 ? Math.max(...ys) : (going || /predicted/i.test(all)) && ys.length ? start + long : ys[0];
+  if (ys.length) { const left = end - acad; if (/\bM(?:A|Sc|BA)\b/.test(piece) && left >= 1) out.year = "master's"; else out.year = left <= 0 ? 'recent graduate' : left === 1 ? 'final-year' : left === 2 ? (long === 3 || end - start === 3 ? 'second-year' : 'penultimate-year') : ''; }
+  return out;
+}
 export function detailsFrom(cv) {
   const t = String(cv || ''), first = t.split('\n').map(l => l.trim()).find(Boolean) || '';
-  return { email: t.match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i)?.[0] || '', phone: t.match(/(?:\+44\s?7\d{3}|\b07\d{3})[\s-]?\d{3}[\s-]?\d{3}\b/)?.[0] || '', linkedin: t.match(/(?:www\.)?linkedin\.com\/in\/[\w%-]+/i)?.[0] || '',
+  return { ...studiesFrom(t), email: t.match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i)?.[0] || '', phone: t.match(/(?:\+44\s?7\d{3}|\b07\d{3})[\s-]?\d{3}[\s-]?\d{3}\b/)?.[0] || '', linkedin: t.match(/(?:www\.)?linkedin\.com\/in\/[\w%-]+/i)?.[0] || '',
     name: /^[\p{L}'’-]+(?: [\p{L}'’.-]+){1,3}$/u.test(first) && !/curriculum|vitae|resume/i.test(first) ? first.replace(/\S+/g, w => w === w.toUpperCase() && w.length > 2 ? w[0] + w.slice(1).toLowerCase() : w) : '' };
 }
