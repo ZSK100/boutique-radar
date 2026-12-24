@@ -3,7 +3,7 @@ import { writeEmail, writeFollowUp, writeNote, missing, mailLinks, NEEDED } from
 import { keyPoints } from './points.js';
 import { niceSelects } from './select.js';
 import { readCv } from './cv.js';
-import { tailor, linesFor, review, termsFor, places, addSkill, addPoint, addFact, reword, roleText, settle, theirsOnly, seenIn, tidyLine, bestPlaces, setLine } from './tailoring.js';
+import { tailor, linesFor, review, termsFor, places, addSkill, addPoint, addFact, reword, roleText, settle, theirsOnly, seenIn, noteLines, noteAsk, sumUp, tidyNote, tidyLine, bestPlaces, setLine } from './tailoring.js';
 import { findSkills } from './vocab.js';
 import { fromText, mend, keptFile, keepFile, textOf, plain } from './cvdoc.js';
 import { drawPage, toPdf, toWord, layout, fit } from './cvout.js';
@@ -272,7 +272,7 @@ const master = () => mend(store.doc) || (store.profile.cv ? fromText(store.profi
 function openTailor(j) {
   if (!me().ready) { waiting = j; openCv(); say(`Add your CV and we’ll tailor it for ${j.company}.`); return; }
   if (!store.doc && store.profile.file) { waiting = j; openCv(); say('Please choose your CV file once more. We can now keep its own design, so we need to read it again.'); return; }
-  tJob = j; $('tailor-sub').textContent = `${j.title} at ${j.company}`; if (!$('tailor').open) $('tailor').showModal(); $('tailor').scrollTop = 0; const kept = store.cvs[j.id]; prop = null; $('confirm').hidden = true; if (kept?.v === 4) showTailored(kept); else makeTailored(j);
+  tJob = j; $('tailor-sub').textContent = `${j.title} at ${j.company}`; if (!$('tailor').open) $('tailor').showModal(); $('tailor').scrollTop = 0; const kept = store.cvs[j.id]; prop = null; $('confirm').hidden = true; if (kept?.v === 5) showTailored(kept); else makeTailored(j);
 }
 const myName = () => detailsFrom(store.profile.cv).name;
 /** A second, smaller pass at the words the first one missed. The first answer stands if this fails. */
@@ -306,7 +306,7 @@ async function makeTailored(j) {
     ans = await step(async () => (ans ? push(ans, j, doc, advert, firm) : null), a => (a ? '' : ['Skipped', 'skip'])); if (gone()) return S.stop();
   } else await step(async () => {});
   let t = await step(async () => tailor(doc, j, advert, ans)); if (gone()) return S.stop();
-  t = await step(async () => { try { const f = await fit(doc, t.blocks); return { ...t, blocks: f.blocks }; } catch (e) { console.warn('layout', e?.message); return t; } }); Object.assign(t, { why, on: today(), v: 4, score: review(t.blocks, j, advert, t.values).score, was: review(doc.blocks, j, advert, t.values).score }); await pause(650); S.stop(); if (gone()) return;
+  t = await step(async () => { try { const f = await fit(doc, t.blocks); return { ...t, blocks: f.blocks }; } catch (e) { console.warn('layout', e?.message); return t; } }); Object.assign(t, { why, on: today(), v: 5, score: review(t.blocks, j, advert, t.values).score, was: review(doc.blocks, j, advert, t.values).score }); await pause(650); S.stop(); if (gone()) return;
   store.cvs[j.id] = t; const old = Object.entries(store.cvs).sort((a, b) => String(b[1].on).localeCompare(String(a[1].on))); for (const [k] of old.slice(8)) if (k !== j.id) delete store.cvs[k]; keep(); showTailored(t);
 }
 function showTailored(t) {
@@ -328,15 +328,22 @@ async function paper(blocks, locked = false) {
 function pageNote(L) { const up = master().pages, n = L?.goal; $('page-n').hidden = !L; if (!L) return; $('page-n').className = `small${L.over ? ' hot' : ''}`; $('page-n').textContent = L.over ? `This now runs past ${n} ${n === 1 ? 'page' : 'pages'}. Shorten or delete a line and it’ll fit again.` : `${n} ${n === 1 ? 'page' : 'pages'}${up ? `, the same as the CV you uploaded` : ''}.`; }
 
 // ---------- why the score is not 100, and a button to fix each reason ----------
-let fixing = 0, prop = null; const short = s => (s.length > 90 ? `${s.slice(0, 88).replace(/\s\S*$/, '')}…` : s);
+/** Turns whatever the visitor typed, however long or messy, into one CV point. A long answer is never pasted in as it is. */
+async function writeUp(said, base, blocks, theirs, say = '') {
+  const own = tidyNote(said); if (!hasWriter()) return own ? { text: own } : { why: 'That’s too long for one CV point. Cut it to a sentence or two: what you did and what came of it.' };
+  const spots = new Set(places(blocks).map(p => p.id)), here = linesFor({ blocks }, myName(), true).filter(l => spots.has(l.id)).slice(0, 14), any = linesFor({ blocks }, myName(), true).find(l => l.edit), notes = noteLines(said.replaceAll(myName() || '\u0000', 'I')); let busy = false;
+  for (const again of [false, true]) { try { const a = await askWriter({ ...base, lines: [...here, ...(any ? [any] : []), ...notes], fact: noteAsk(base.company, say, again, said.split(/\s+/).length) }), n = a.lines.find(l => l.id === 'NEW'), r = sumUp(n?.text, said, plain(blocks), theirs); if (r.text) return { text: r.text, under: n.under }; console.info('write-up', r.why); } catch (e) { busy = e.message === 'busy' || e.code === 'rate_limited'; break; } }
+  return own ? { text: own } : { why: busy ? 'Our writer is busy right now. Your answer is still here, so try again in a few minutes.' : 'We couldn’t sum that up accurately. Add a line on what you did and what came of it, then try again.' };
+}
+let fixing = 0, prop = null; const typed = new Map(), noteKey = i => `${tJob?.id}|${i}`; const short = s => (s.length > 90 ? `${s.slice(0, 88).replace(/\s\S*$/, '')}…` : s);
 async function drawFixes(t) {
-  const j = tJob, me2 = ++fixing, advert = await advertOf(j); if (me2 !== fixing || j !== tJob || prop) return; const { gaps } = review(t.blocks, j, advert, t.values), q = x => `“${esc(x)}”`, c = esc(j.company), go = (k, w = 'Write it for me') => `<button class="btn sun" type="button" data-fix="${k}">${w}</button>`, look = hasWriter(), ask = (what, eg) => `<label>${what}<textarea rows="2" data-say${eg ? ` placeholder="${eg}"` : ''}></textarea></label>`;
+  const j = tJob, me2 = ++fixing, advert = await advertOf(j); if (me2 !== fixing || j !== tJob || prop) return; const { gaps } = review(t.blocks, j, advert, t.values), q = x => `“${esc(x)}”`, c = esc(j.company), go = (k, w = 'Write it for me') => `<button class="btn sun" type="button" data-fix="${k}">${w}</button>`, look = hasWriter(), ask = (what, eg, k = '') => `<label>${what}<small>Write as much as you like. We’ll pick out what ${c} looks for and turn it into one strong CV point.</small><textarea rows="4" maxlength="6000" data-say="${esc(k)}"${eg ? ` placeholder="${eg}"` : ''}>${esc(typed.get(noteKey(k)) || '')}</textarea></label>`;
   const line = id => textOf(t.blocks.find(b => b.id === id));
   const show = (g, i) => { let h, b; const did = t.tried?.[g.kind + (g.skill || '')];
-    if (g.kind === 'skill' && !g.soft) { h = `${esc(g.say)} isn’t on your CV`; b = `<p>${g.theirs && g.theirs.toLowerCase() !== g.say.toLowerCase() ? `${c} asks for ${q(g.theirs)}.` : `${c} asks for this.`} If you’ve used it, add it. If not, leave it, because they may ask about it at interview.</p>${ask('What did you do with it? (optional, but stronger)', 'e.g. tested survey results for my dissertation')}${go(i, 'Yes, add it for me')}`; }
-    else if (g.kind === 'skill') { h = `Nothing shows ${g.say.toLowerCase()}`; b = `<p>${c} asks for this. ${did ? 'We couldn’t find it in your existing points, so tell us one time you did it.' : look ? 'Tell us one time you did it, or leave this empty and we’ll look for it in your existing points.' : 'Tell us one time you did it and we’ll add the point.'}</p>${ask('What did you do?', 'e.g. presented our findings to a panel of four')}${go(i)}`; }
-    else if (g.kind === 'words') { h = `Use more of ${c}’s own words`; b = `<p>${did ? 'We’ve used every one that honestly fits your CV as it is. If you’ve done something that matches these, tell us and we’ll place it.' : 'Their advert repeats these and your CV doesn’t say them yet:'}</p><div class="chips">${g.words.slice(0, 10).map(w => `<span>${esc(w)}</span>`).join('')}</div>${!did && look ? go(i, 'Work them in for me') : `${ask('What have you done that fits?', 'e.g. tested pricing ideas for a student start-up')}${go(i)}`}`; }
-    else if (g.kind === 'values') { h = `Show more of what ${c} values`; b = `<p>They care about ${(g.missing || g.values).map(q).join(', ')}. Tell us one thing you’ve done that shows it.</p>${ask('What did you do?')}${go(i)}`; }
+    if (g.kind === 'skill' && !g.soft) { h = `${esc(g.say)} isn’t on your CV`; b = `<p>${g.theirs && g.theirs.toLowerCase() !== g.say.toLowerCase() ? `${c} asks for ${q(g.theirs)}.` : `${c} asks for this.`} If you’ve used it, add it. If not, leave it, because they may ask about it at interview.</p>${ask('Tell us about a time you used it (optional, but stronger)', 'e.g. tested survey results for my dissertation', `skill${g.skill}`)}${go(i, 'Yes, add it for me')}`; }
+    else if (g.kind === 'skill') { h = `Nothing shows ${g.say.toLowerCase()}`; b = `<p>${c} asks for this. ${did ? 'We couldn’t find it in your existing points, so tell us one time you did it.' : look ? 'Tell us one time you did it, or leave this empty and we’ll look for it in your existing points.' : 'Tell us one time you did it and we’ll add the point.'}</p>${ask('Tell us about a time you did this', 'e.g. presented our findings to a panel of four', `skill${g.skill}`)}${go(i)}`; }
+    else if (g.kind === 'words') { h = `Use more of ${c}’s own words`; b = `<p>${did ? 'We’ve used every one that honestly fits your CV as it is. If you’ve done something that matches these, tell us and we’ll place it.' : 'Their advert repeats these and your CV doesn’t say them yet:'}</p><div class="chips">${g.words.slice(0, 10).map(w => `<span>${esc(w)}</span>`).join('')}</div>${!did && look ? go(i, 'Work them in for me') : `${ask('Tell us about something you’ve done that fits', 'e.g. tested pricing ideas for a student start-up', 'words')}${go(i)}`}`; }
+    else if (g.kind === 'values') { h = `Show more of what ${c} values`; b = `<p>They care about ${(g.missing || g.values).map(q).join(', ')}. </p>${ask('Tell us about a time you showed this', '', 'values')}${go(i)}`; }
     else if (g.kind === 'numbers') { h = `Add numbers to ${g.ids.length === 1 ? 'a point' : `${g.ids.length} points`}`; b = `<p>Recruiters trust results they can measure. How many, how much or how often?</p>${g.ids.map(id => `<label>${esc(short(line(id)))}<input data-num="${esc(id)}" placeholder="e.g. for 40 clients"></label>`).join('')}${go(i, 'Add them for me')}`; }
     else if (g.kind === 'stock') { h = `Replace ${q(g.word)}`; b = '<p>It reads like AI wrote it. Click the line on your CV and use a plainer word.</p>'; } else { h = esc(g.title); b = `<p>${esc(g.tip)}</p>`; }
     return `<details class="fix" name="fix"><summary><span>${h}</span><i>+${Math.max(1, Math.round(g.pts))}</i></summary><div>${b}</div></details>`; };
@@ -346,7 +353,7 @@ async function drawFixes(t) {
 /** Applies suggested changes to a set of lines. `own` is the visitor's master CV, which only takes new facts, never one role's wording. */
 function apply(blocks, items, own = false) {
   for (const x of items) if (x.on) {
-    if (x.kind === 'skill') blocks = addSkill(blocks, x.name); else if (x.kind === 'new') blocks = addPoint(blocks, x.spots[x.at].id, own ? x.said : x.text, own ? x.label : '', x.id); else if (own) { if (x.fact) blocks = addFact(blocks, x.id, x.fact); } else blocks = setLine(blocks, x.id, x.text);
+    if (x.kind === 'skill') blocks = addSkill(blocks, x.name); else if (x.kind === 'new') blocks = addPoint(blocks, x.spots[x.at].id, x.text, '', x.id); else if (own) { if (x.fact) blocks = addFact(blocks, x.id, x.fact); } else blocks = setLine(blocks, x.id, x.text);
   } return blocks;
 }
 /** The new version with each suggested line marked, so it can be shown on the page before anybody agrees to it. */
@@ -367,9 +374,10 @@ const spotlight = id => { const el = [...$('page').querySelectorAll('.ln')].find
 function dropProposal() { prop = null; $('confirm').hidden = true; const t = store.cvs[tJob?.id]; if (t) { drawFixes(t); paper(t.blocks); } }
 $('confirm-no').addEventListener('click', dropProposal);
 $('confirm-yes').addEventListener('click', async () => {
-  const j = tJob, t = store.cvs[j.id], was = t.score, items = prop.items, next = proposed(), ids = next.filter(b => b.prop).map(b => b.id), m = master(); m.blocks = apply(m.blocks, items, true); store.doc = m; store.profile.cv = plain(m.blocks); t.blocks = apply(t.blocks, items); prop = null; $('confirm').hidden = true;
+  const j = tJob, t = store.cvs[j.id], was = t.score, items = prop.items, next = proposed(), ids = next.filter(b => b.prop).map(b => b.id), m = master(); m.blocks = apply(m.blocks, items, true); store.doc = m; store.profile.cv = plain(m.blocks); t.blocks = apply(t.blocks, items); typed.delete(prop.key); prop = null; $('confirm').hidden = true;
   t.score = review(t.blocks, j, await advertOf(j), t.values).score; keep(); rescore(); drawScore(t); drawFixes(t); await paper(t.blocks); for (const id of ids) [...$('page').querySelectorAll('.ln')].find(x => x.dataset.line === String(id))?.classList.add('look'); toast(t.score > was ? `Added. Your score went from ${was} to ${t.score}` : 'Added to your CV');
 });
+$('fixes').addEventListener('input', e => { if (e.target.dataset.say !== undefined) typed.set(noteKey(e.target.dataset.say), e.target.value); });
 $('fixes').addEventListener('change', e => { const i = e.target.dataset.keep; if (i === undefined || !prop) return; prop.items[i].on = e.target.checked; showProposal(false); });
 $('fixes').addEventListener('click', async e => {
   const see = e.target.closest('[data-show]'), move = e.target.closest('[data-spot]'); if (see) return spotlight(see.dataset.show); if (move && prop) { const x = prop.items[move.dataset.spot]; x.at = (x.at + 1) % x.spots.length; await showProposal(false); return spotlight(x.id); }
@@ -379,14 +387,15 @@ $('fixes').addEventListener('click', async e => {
   const label = btn.textContent; btn.disabled = true; btn.textContent = 'Finding the best place…'; const ask = x => (hasWriter() ? askWriter({ ...base, ...x }).catch(() => null) : Promise.resolve(null)), theirs = theirsOnly(plain(t.blocks), j, advert), lines = (b, labels) => linesFor({ blocks: b }, myName(), labels), terms = termsFor(t.blocks, j, advert, true), edits = r => { const old = new Map(t.blocks.map(b => [String(b.id), textOf(b)])); for (const b of r) if (old.get(String(b.id)) !== textOf(b)) items.push({ id: b.id, kind: 'edit', old: old.get(String(b.id)), text: textOf(b), on: true }); };
   if (g.kind === 'numbers') { let b = t.blocks; for (const x of nums) b = addFact(b, x.dataset.num, x.value.trim()); const ids = nums.map(x => x.dataset.num), a = await ask({ lines: lines(b).filter(l => ids.includes(String(l.id))), terms: [] }); edits(reword(b, a?.lines, '', theirs).blocks); for (const x of items) x.fact = nums.find(n => n.dataset.num === String(x.id))?.value.trim(); }
   else {
-    if (hard) { const brief = said && (said.split(/\s+/).length < 5 || /^(?:my|in|at|during|on|for|the|a|an)\b/i.test(said)); items.push({ id: 'skill', kind: 'skill', name: brief ? `${g.say} (${said.replace(/^(?:in |at |during |on |for )?(?:my |the |an? )?/i, '').replace(/[.,;]+/g, '')})` : g.say, on: true }); if (brief) said = ''; }
+    if (hard) { const brief = said && said.split(/\s+/).length < 9 && (said.split(/\s+/).length < 5 || /^(?:my|in|at|during|on|for|the|a|an)\b/i.test(said)); items.push({ id: 'skill', kind: 'skill', name: brief ? `${g.say} (${said.replace(/^(?:in |at |during |on |for )?(?:my |the |an? )?/i, '').replace(/[.,;]+/g, '')})` : g.say, on: true }); if (brief) said = ''; }
     if (said) {
-      const a = await ask({ lines: lines(t.blocks, true), terms, fact: said }), n = a?.lines.find(l => l.id === 'NEW'), all = `${plain(t.blocks)}\n${said}`, lead = tidyLine(n?.text || '').match(/^[A-Z][^:.]{2,38}:\s+/)?.[0] || '', good = n ? settle(tidyLine(n.text).slice(lead.length), said, all, new Set([...theirs].filter(x => !all.toLowerCase().includes(x))), said.length * 1.6 + 60).text : '', ok = !!good, tagName = g.kind === 'skill' && !findSkills(said).includes(g.skill) ? g.say : '';
-      const text = ok && (g.kind !== 'skill' || findSkills(lead + good).includes(g.skill)) ? lead + good : `${tagName ? `${tagName}: ` : ''}${said}`, spots = bestPlaces(t.blocks, said, ok ? n.under : ''); if (spots.length) items.push({ id: `N${Date.now().toString(36).slice(-6)}`, kind: 'new', text, said, label: tagName, spots, at: 0, on: true }); edits(reword(t.blocks, a?.lines.filter(l => l.id !== 'NEW'), '', theirs).blocks);
+      btn.textContent = 'Writing it up…'; const wide = g.kind === 'words' || g.kind === 'values', more = wide && hasWriter() ? ask({ lines: lines(t.blocks), terms, again: true }) : null, got = await writeUp(said, { ...base, terms }, t.blocks, theirs, g.kind === 'skill' ? g.say : '');
+      if (!got.text) { if (j !== tJob) return; btn.disabled = false; btn.textContent = label; return toast(got.why); }
+      const shows = g.kind !== 'skill' || hard || findSkills(got.text).includes(g.skill), text = shows ? got.text : `${g.say}: ${got.text.replace(/^[A-Z][^:.]{2,38}:\s+/, '')}`, spots = bestPlaces(t.blocks, said, got.under); if (spots.length) items.push({ id: `N${Date.now().toString(36).slice(-6)}`, kind: 'new', text, spots, at: 0, on: true }); const b = await more; if (b) edits(reword(t.blocks, b.lines, '', theirs).blocks);
     } else if (!hard) { const a = await ask({ lines: lines(t.blocks), terms: g.kind === 'skill' ? [(g.theirs || g.say).toLowerCase(), ...terms.slice(0, 8)] : terms, again: true }), r = reword(t.blocks, a?.lines, '', theirs).blocks; if (g.kind !== 'skill' || findSkills(plain(r)).includes(g.skill)) edits(r); (t.tried ??= {})[tag] = 1; keep(); }
   }
   if (j !== tJob || !$('tailor').open || prop) return; if (!items.length) { toast(g.kind === 'skill' ? 'We couldn’t find that in your points. Tell us one time you did it.' : 'Nothing else on your CV honestly fits. Tell us something you’ve done.'); return drawFixes(t); }
-  prop = { items }; try { const lim = Math.max(6, (await layout(master(), t.blocks)).step); while (items.some(x => x.kind === 'edit' && x.on) && (await layout(master(), proposed())).step > lim) { const x = items.filter(x => x.kind === 'edit').sort((a, b) => (b.text.length - b.old.length) - (a.text.length - a.old.length))[0]; items.splice(items.indexOf(x), 1); } } catch { /* the page note says if it is too long */ }
+  const own = box.querySelector('[data-say]'); prop = { items, key: own && noteKey(own.dataset.say) }; try { const lim = Math.max(6, (await layout(master(), t.blocks)).step); while (items.some(x => x.kind === 'edit' && x.on) && (await layout(master(), proposed())).step > lim) { const x = items.filter(x => x.kind === 'edit').sort((a, b) => (b.text.length - b.old.length) - (a.text.length - a.old.length))[0]; items.splice(items.indexOf(x), 1); } } catch { /* the page note says if it is too long */ }
   btn.textContent = label; showProposal();
 });
 let rescoring; $('page').addEventListener('input', e => {
@@ -421,6 +430,15 @@ async function drawPeople() {
 }
 function pickPerson() { const p = document.querySelector('[name=to]:checked'); if (p && p.value !== 'own') { $('m-to').value = p.dataset.email; $('m-contact').value = p.dataset.name; $('m-own').hidden = true; } else if (p) { $('m-to').value = ''; $('m-contact').value = ''; $('m-own').hidden = false; $('m-contact').focus(); } drawMail(); }
 $('m-people').addEventListener('change', e => { e.stopPropagation(); pickPerson(); });
+// A long answer is cut down to a line for the email. Their own words can always be put back.
+let whole = '', cutting = 0; const setProof = v => { $('m-experience').value = v; $('m-experience').dispatchEvent(new Event('input', { bubbles: true })); }, wordy = v => v.trim().split(/\s+/).length > 34;
+function tidyBtn() { const v = $('m-experience').value; if (!cutting) { $('m-tidy').disabled = false; $('m-tidy').hidden = !whole && !wordy(v); $('m-tidy').textContent = whole ? 'Put my own words back' : 'Sum it up for me'; } }
+async function cutProof() {
+  const v = $('m-experience').value.trim(), j = mailJob, co = j?.company || $('m-company').value.trim() || 'a graduate employer'; if (cutting || !wordy(v)) return; const id = ++cutting; $('m-tidy').hidden = false; $('m-tidy').disabled = true; $('m-tidy').textContent = 'Summing it up…'; const advert = j ? await advertOf(j) : '', doc = store.doc ? master() : { blocks: [] };
+  const got = await writeUp(v, { title: j?.title || 'graduate role', company: co, advert: roleText(advert).slice(0, 2500), values: '', terms: [] }, doc.blocks, j ? theirsOnly(plain(doc.blocks), j, advert) : new Set()); cutting = 0;
+  if (id && mailJob === j && $('mail').open && $('m-experience').value.trim() === v) { if (got.text) { const t = got.text.replace(/^[A-Z][^:.]{2,38}:\s+/, ''); whole = ''; setProof(`I ${t[0].toLowerCase()}${t.slice(1).replace(/\.?$/, '.')}`); whole = v; } else toast(got.why); } tidyBtn();
+}
+$('m-tidy').addEventListener('click', () => { if (whole) { const v = whole; whole = ''; setProof(v); tidyBtn(); } else cutProof(); }); $('m-experience').addEventListener('change', () => { if (!whole) cutProof(); }); $('m-experience').addEventListener('input', e => { if (e.isTrusted) whole = ''; tidyBtn(); });
 $('m-idea').addEventListener('click', () => { $('m-experience').value = store.cvs[mailJob.id].proof; $('m-experience').dispatchEvent(new Event('input', { bubbles: true })); $('m-experience').focus(); });
 function openMail(j, kind = 'first') {
   mailJob = j || null; const cv = detailsFrom(store.profile.cv), t = store.cvs[j?.id];
@@ -428,7 +446,7 @@ function openMail(j, kind = 'first') {
   $('m-focus').value = t?.focus || ''; if (!store.mine.experience && (t?.proof || Object.values(store.cvs).some(x => x.proof === $('m-experience').value))) $('m-experience').value = t?.proof || ''; $('m-idea').hidden = !t?.proof || $('m-experience').value === t.proof; $('m-style-role').checked = true; $(`m-kind-${kind}`).checked = true; $('m-company-wrap').hidden = !!j; $('m-people').innerHTML = ''; $('m-own').hidden = true;
   $('mail-sub').textContent = j ? `${j.title} at ${j.company}` : 'Any company, whether or not they are advertising';
   const w = $('mail-warn'); w.hidden = !j?.noContact; w.textContent = j?.noContact ? `This advert asks applicants not to contact ${j.company} directly. Apply through the advert, and use an email only for roles they aren’t advertising.` : '';
-  drawMail(); $('m-more').open = ['name', 'university', 'course', 'year'].some(k => !$(`m-${k}`).value); $('m-extra').open = false; if (!$('mail').open) $('mail').showModal(); $('mail').scrollTop = 0; drawPeople();
+  whole = ''; tidyBtn(); drawMail(); $('m-more').open = ['name', 'university', 'course', 'year'].some(k => !$(`m-${k}`).value); $('m-extra').open = false; if (!$('mail').open) $('mail').showModal(); $('mail').scrollTop = 0; drawPeople();
 }
 function drawMail() {
   const f = Object.fromEntries(M.map(k => [k, $(`m-${k}`).value])); f.style = document.querySelector('[name=style]:checked').value; const kind = document.querySelector('[name=kind]:checked').value, note = kind === 'note', t = store.track[mailJob?.id]; f.applied = !!t; f.wrote = !!store.emailed[mailJob?.id]; f.fao = !!document.querySelector('[name=to]:checked')?.dataset.via;

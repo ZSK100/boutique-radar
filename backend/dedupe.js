@@ -19,7 +19,7 @@ export function dedupe(jobs) {
   // The same advert posted by a parent company and its start-up is one vacancy. Keep the name the advert talks about most.
   const out = [], byText = new Map(), says = (j, name = j.company) => (j.text || '').split(new RegExp(name.replace(/[^\w ]/g, '.').slice(0, 30), 'i')).length;
   for (const j of [...seen.values()].flat()) {
-    const words = (j.text || '').replace(/[\W\d]+/g, '').toLowerCase(), k = words.length > 600 ? words.slice(200) : '', twin = (k && byText.get(k)) || out.find(o => o.company !== j.company && o.places.some(p => j.places.includes(p)) && says(o, j.company) > 1 && says(j, o.company) > 1 && sameTitle(o, j));
+    const words = (j.text || '').replace(/[\W\d]+/g, '').toLowerCase(), k = words.length > 600 ? words.slice(200) : '', twin = (k && byText.get(k)) || out.find(o => o.company !== j.company && o.places.some(p => j.places.includes(p)) && ((says(o, j.company) > 1 && says(j, o.company) > 1 && sameTitle(o, j)) || (alike(o, j) && sameTitle(o, j))));
     if (!twin) { out.push(j); if (k) byText.set(k, j); continue; }
     if (says(j) > says(twin)) { out[out.indexOf(twin)] = j; byText.set(k, j); }
   }
@@ -27,4 +27,6 @@ export function dedupe(jobs) {
 }
 const tokens = (j, o) => new Set(slugify(j.title).split('-').filter(w => w && !/^(and|or|the|a|of|for|bc)$/.test(w) && !`${slugify(j.company)}-${slugify(o.company)}`.split('-').includes(w)));
 const sameTitle = (a, b) => { const x = tokens(a, b), y = tokens(b, a), both = [...x].filter(w => y.has(w)).length; return both >= 2 && both / new Set([...x, ...y]).size > .8; };
+/** Nearly the same advert, word for word, under two names. */
+const alike = (a, b) => { const W = j => new Set((j.text || '').toLowerCase().match(/[a-z]{4,}/g) || []), x = W(a), y = W(b); if (Math.min(x.size, y.size) < 80) return false; const both = [...x].filter(w => y.has(w)).length; return both / Math.max(x.size, y.size) > .85; };
 export const companyKey = company;

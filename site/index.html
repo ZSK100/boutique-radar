@@ -152,9 +152,9 @@
         <fieldset><legend>Who it’s going to</legend><div id="m-people"></div>
           <div class="grid" id="m-own" hidden><label>Their name<input id="m-contact" placeholder="e.g. Ms Adams"></label><label>Their email<input id="m-to" type="email" placeholder="name@firm.co.uk"></label></div></fieldset>
         <fieldset id="m-specific" class="yours"><legend>Your turn: what makes you different?</legend>
-          <p class="why">This is the only part we need from you. One or two sentences that prove you can do it.</p>
-          <textarea id="m-experience" rows="4" aria-label="One or two sentences that prove you can do it" placeholder="e.g. As president of my university's consulting society, I led a team of 12 and ran four live client case projects."></textarea>
-          <button class="btn plain" type="button" id="m-idea" hidden>Suggest one from my CV</button></fieldset>
+          <p class="why">Tell us about your best example, in as much detail as you like. We’ll trim it to a line or two that suits this firm.</p>
+          <textarea id="m-experience" rows="4" maxlength="6000" aria-label="Your best example" placeholder="e.g. As president of my university's consulting society, I led a team of 12 and ran four live client case projects."></textarea>
+          <button class="btn plain" type="button" id="m-idea" hidden>Suggest one from my CV</button><button class="btn plain" type="button" id="m-tidy" hidden>Sum it up for me</button></fieldset>
         <details id="m-more"><summary><span>Your details</span><small id="m-more-s"></small></summary><div class="grid">
           <label>Full name<input id="m-name" autocomplete="name"></label><label>University<input id="m-university" placeholder="e.g. City, University of London"></label>
           <label>Course<input id="m-course"></label><label>Year<select id="m-year" data-prompt><option value="">Choose your year</option><option value="second-year">Second year</option><option value="penultimate-year">Penultimate year</option><option value="final-year">Final year</option><option value="master's">Master’s</option><option value="recent graduate">Recent graduate</option></select></label>

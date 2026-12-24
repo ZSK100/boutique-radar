@@ -137,7 +137,7 @@ export function tailor(doc, job, advert, ans) {
     const old = textOf(b), id = String(b.id); let text = b.bullet || b.kind === 'skills' ? tidyLine(old) : old.replace(/\s*—\s*/g, ', ');
     const isList = b.kind === 'skills' && !b.head && old.split(',').length > 2;
     if (by.has(id) && (b.bullet || b.kind === 'skills') && !b.head) {
-      let best = '', top = -1, why = ''; for (const raw of by.get(id)) { let t = '', w = ''; if (isList) { t = tidyLine(raw); const set = s => words(s).sort().join(' '), a = new Set(words(old)); if (words(t).some(x => !a.has(x)) || set(t).length < set(old).length * .9) { t = ''; w = 'list changed'; } } else ({ text: t, why: w } = settle(raw, old, cv, theirs)); if (t && fresh(t, old).some(s => told.has(s))) { t = ''; w = 'said twice'; } why ||= w; if (t && worth(t) > top) { best = t; top = worth(t); } }
+      let best = '', top = -1, why = ''; for (const raw of by.get(id)) { let t = '', w = ''; if (isList) { const lab = b.bullet ? old.match(LABEL)?.[0] || '' : ''; t = tidyLine(raw); if (lab && !t.startsWith(lab.trim())) t = lab + t; const set = s => words(s).sort().join(' '), a = new Set(words(old)); if (words(t).some(x => !a.has(x)) || set(t).length < set(old).length * .9) { t = ''; w = 'list changed'; } } else ({ text: t, why: w } = settle(raw, old, cv, theirs)); if (t && fresh(t, old).some(s => told.has(s))) { t = ''; w = 'said twice'; } why ||= w; if (t && worth(t) > top) { best = t; top = worth(t); } }
       if (best && best !== old) { text = best; used++; for (const s of fresh(best, old)) told.add(s); } else if (!best) { refused.push({ id, why }); }
     }
     if (isList && text === tidyLine(old)) text = swap(text); return restyle(b, text);
@@ -164,3 +164,24 @@ export function ownProof(blocks, worth = t => t.length) {
   return `${firm ? `At ${firm}, I` : 'I'} ${L.t[0].toLowerCase()}${L.t.slice(1).replace(/\.$/, '')}.`;
 }
 export { kindOf };
+
+// ---------- when the visitor tells us about something they did ----------
+/** What they typed, in pieces the writer accepts. It can be long: a pasted brief, notes, half sentences. */
+export const noteLines = said => { const out = []; let c = ''; for (const w of String(said).replace(/\s+/g, ' ').trim().slice(0, 6000).split(' ')) { if (c && (c + w).length > 640) { out.push(c); c = ''; } c += `${w.slice(0, 600)} `; } if (c.trim()) out.push(c); return out.map((x, i) => ({ id: `M${i}`, text: `MY NOTES: ${x.trim()}`, edit: false })); };
+export const noteAsk = (company, say = '', harder = false, long = 99) => `Everything is in the context lines that start MY NOTES. They may include the brief I was set or doubts. Pick out what I did, how, who for and the result, choosing what ${String(company).slice(0, 40)} would care about most${say ? `, showing ${say.toLowerCase().slice(0, 24)}` : ''}. Sum it up as ONE CV bullet of ${long < 25 ? `up to ${long + 6}` : harder ? '18 to 28' : '20 to 35'} words${long < 25 ? ', adding no details' : ''}. Keep names, numbers and results as I put them. Never copy the brief or mention doubts.`;
+const digits = (t, have) => t.replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/gi, m => (have.has(String(DIGIT[m.toLowerCase()])) ? DIGIT[m.toLowerCase()] : m));
+/** Checks a summary against what they typed. Leaving things out is the point, but nothing may be added. */
+export function sumUp(raw, said, cv = '', theirs = new Set()) {
+  const no = why => ({ text: '', why }), src = `${said}`, have = new Set([...nums(src), ...(src.toLowerCase().match(/\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/g) || []).map(w => String(DIGIT[w]))]), all = digits(tidyLine(raw || ''), have).replace(/^(?:the candidate|i)\s+/i, ''), lead = all.match(/^[A-Z][^:.]{2,38}:\s+/)?.[0] || ''; let n = cap(all.slice(lead.length)).replace(/\.$/, '');
+  if (n.length < 25) return no('empty'); const low = src.toLowerCase(), stems = new Set(words(src).map(stem)), known = w => stems.has(stem(w)) || low.includes(w);
+  const first = n.split(/\s/)[0]; if (new RegExp(LEVEL.source, 'i').test(first) && !low.includes(first.toLowerCase().slice(0, 4))) n = n.replace(/^\S+/, 'Worked on');
+  if (nums(n).some(x => !have.has(x))) return no('new number'); const sk = new Set(findSkills(src)); if (findSkills(n).some(s => !sk.has(s) && !SOFT.has(s) && !/^(?:Data analysis|Stakeholder management)$/.test(s))) return no('new skill');
+  if (CLICHE.test(n) && !CLICHE.test(src)) return no('stock phrase'); if ((n.match(LEVEL) || []).some(x => !low.includes(x.toLowerCase().slice(0, 4))) || (n.match(RAISED) || []).some(x => !low.includes(x.toLowerCase()))) return no('bigger claim');
+  if ([...n.matchAll(/(?<=[a-z,;)] )([A-Z][\w&'’-]{2,})/g)].some(m => !low.includes(m[1].toLowerCase().replace(/['’]s$/, '')))) return no('new name');
+  const c = [...new Set(words(n.replace(/-/g, ' ')).filter(w => !STOP.has(w) && w.length > 3))], new_ = c.filter(w => !known(w)); if (new_.some(w => theirs.has(stem(w)) && !EVERYDAY.has(stem(w)))) return no('borrowed claim'); if (new_.filter(w => !EVERYDAY.has(stem(w)) && !PLAINWORD.has(stem(w))).length > Math.max(3, c.length * .4)) return no('not what they said');
+  const W = t => t.toLowerCase().match(/[a-z0-9£%]+/g) || [], size = W(src).length; if (size < 25 ? new_.length > 2 || W(n).length > size + 9 : new_.filter(w => !DIGIT[w]).length > c.length * .85) return no('padded');
+  const big = W(src).join(' '), mine = W(n); if (W(src).length > 40) for (let i = 0; i + 13 <= mine.length; i++) if (big.includes(mine.slice(i, i + 13).join(' '))) return no('copied');
+  if (mine.length > 48 || n.length > 330) return no('too long'); return { text: `${lead}${n}`, why: '' };
+}
+/** The best we can do alone with a short answer. A long one is never pasted in as it stands: '' means wait for the writer. */
+export function tidyNote(said) { const t = tidyLine(String(said).replace(/\s+/g, ' ')).replace(/^(?:so|well|basically|um|ok|yeah)[, ]+/i, '').replace(/^(?:i|we)(?:['’]ve| have)?\s+(?:also )?/i, '').replace(/[.\s]+$/, ''); return t.split(' ').length > 32 || t.length > 230 || /[.!?]\s+\S+.*[.!?]\s/.test(t) ? '' : cap(t); }
