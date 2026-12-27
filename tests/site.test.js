@@ -115,3 +115,26 @@ test('a long answer is summed up into one CV point, never pasted in', async () =
   assert.equal(tidyNote(brief), ''); assert.equal(tidyNote(cafe), ''); assert.equal(tidyNote('i presented our findings to a panel of four.'), 'Presented our findings to a panel of four'); assert.ok(noteLines(brief.repeat(4)).every(l => l.text.length <= 700)); assert.ok(noteAsk('A very long company name that goes on and on forever', 'Attention to detail and more', true).length <= 400);
   const d = fromText('SAM\nsam@example.com\nSKILLS\n• Technical: Excel, Tableau, PowerPoint\n• Interests: Tennis, boxing, stock market investing, chess'), id = d.blocks.findLast(b => b.bullet).id; assert.match(plain(tailor(d, J, ADVERT, { lines: [{ id, text: 'Chess, tennis, boxing, stock market investing' }] }).blocks), /Interests: Chess, tennis/);
 });
+
+test('a plain-English request is understood, not written on the CV', async () => {
+  const { intentOf, targetOf, dropItem, places } = await import('../site/tailoring.js'), G = 'Problem solving';
+  for (const [t, want] of [['just add problem solving to my skills section', 'skill'], ['add it to skills section', 'skill'], ['add it', 'skill'], ['nah leave this one', 'none'], ['make the park avenue one shorter and mention problem solving', 'edit'], ['add it to the google hackathon one, i had to solve how to keep api costs down', 'edit'], ['remove linkedin from my skills', 'remove'], ['can you mention i organised a charity run', 'ask'], ['i fixed the booking system at my society when it crashed', 'point'], ['Added a new feature to the society website that doubled sign ups', 'point'], ['Used my excel skills to build a model in my internship', 'point']]) assert.equal(intentOf(t, G).do, want, t);
+  assert.deepEqual(intentOf('add it to skills section', G).names, [G]); assert.deepEqual(intentOf('put python and tableau in my skills').names, ['Python', 'Tableau']);
+  const d = fromText('SAM\nsam@example.com\nEXPERIENCE\nData Internship, Deloitte Aug 2025\n• Dashboard Creation: Built a Tableau dashboard\n• Risk Analysis: Ran outlier detection\nLEADERSHIP\n• President: Ran the society\nSKILLS\n• Technical: Excel, LinkedIn, Tableau.');
+  assert.match(textOf(targetOf(d.blocks, 'make the deloitte dashboard one shorter')), /^Dashboard/); assert.equal(targetOf(d.blocks, 'make the spaceship one shorter'), null); assert.equal(dropItem(d.blocks, 'linkedin').text, 'Technical: Excel, Tableau.'); assert.ok(places(d.blocks).some(p => p.name === 'LEADERSHIP'));
+});
+test('a rewrite cannot change who led, who was picked, or water the line down', () => {
+  const old = "Selected from university cohort to lead a team designing and facilitating 'Market Diplomacy' - a business strategy, ethics and AI risk simulation";
+  assert.equal(problem('Selected a team designing and facilitating a business strategy simulation on market diplomacy, incorporating ethics and AI risk considerations', old, old), 'lost an achievement');
+  assert.equal(problem('Prepared weekly reports and outreach to clients for them', 'Led outreach to clients and prepared weekly reports for them', 'x'), 'lost the lead');
+  assert.equal(problem('Interpreted £10m of revenue data in Excel, checking revenue patterns and cost drivers', 'Interpreted £10m of revenue data in Excel, identifying revenue patterns and cost drivers', 'Excel'), 'vaguer than before');
+});
+
+test('an account keeps everything from both devices, and the newer CV wins', async () => {
+  const { pack, unpack, join, explain, hasAccounts } = await import('../site/account.js'); assert.equal(hasAccounts, false);
+  const big = { profile: { cv: 'Zoë £10m – “quote” '.repeat(4000) }, saved: { a: 1 } }, z = await pack(big); assert.ok(z.length < 20000); assert.deepEqual(await unpack(z), big);
+  const here = { saved: { a: '2026-12-01' }, track: { a: { stage: 'applied' } }, cvs: { a: { v: 6 } }, doc: { kind: 'pdf' }, cvAt: 5, profile: { cv: 'new', file: 'new.pdf' }, mine: {} }, there = { saved: { b: '2026-12-02' }, track: {}, cvs: { b: { v: 6 } }, doc: { kind: 'docx' }, cvAt: 9, profile: { cv: 'newest', file: 'n.docx', maths: '7' }, mine: { year: 'final' } };
+  let r = join(here, there); assert.deepEqual(Object.keys(r.out.saved).sort(), ['a', 'b']); assert.equal(r.out.profile.cv, 'newest'); assert.equal(r.newer, false); assert.deepEqual(Object.keys(r.out.cvs), ['b']); assert.equal(r.out.mine.year, 'final');
+  r = join({ ...here, cvAt: 12 }, there); assert.equal(r.out.profile.cv, 'new'); assert.equal(r.out.profile.maths, '7'); assert.deepEqual(Object.keys(r.out.cvs), ['a']); assert.equal(join(here, null).out, here); assert.equal(join({ saved: {}, profile: {} }, there).out.profile.file, 'n.docx');
+  assert.match(explain({ code: 'INVALID_LOGIN_CREDENTIALS' }), /don’t match/); assert.match(explain({ code: 'what' }), /try again/);
+});

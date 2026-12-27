@@ -7,7 +7,7 @@ const PLAIN = [[/\bspearheaded\b/gi, 'led'], [/\bleveraged\b/gi, 'used'], [/\ble
 const LEVEL = /\b(?:led|leading|managed|managing|directed|headed|founded|owned|oversaw|supervised|chaired|launched|sole)\b/gi;
 const cap = s => (s ? s[0].toUpperCase() + s.slice(1) : s);
 /** Long dashes out, stock phrases into plain words. Date ranges keep theirs. */
-export const tidyLine = t => { let s = String(t).replace(/[\u2010-\u2012\u2212]/g, '-').replace(/[\u00a0\u2007\u2009\u202f]/g, ' ').replace(/\u00ad|\u200b/g, '').replace(/([£$€]\d[\d,.]*) (?=(?:k|m|bn)\b)/gi, '$1').replace(/\s*—\s*/g, ', ').replace(/(\D)\s+–\s+(?=\D)/g, '$1, ').replace(/\s{2,}/g, ' ').replace(/,\s*,/g, ','); for (const [r, w] of PLAIN) s = s.replace(r, m => (m[0] === m[0].toUpperCase() ? cap(w) : w)); return s.trim(); };
+export const tidyLine = t => { let s = String(t).replace(/[\u2010-\u2012\u2212]/g, '-').replace(/[\u00a0\u2007\u2009\u202f]/g, ' ').replace(/\u00ad|\u200b/g, '').replace(/([£$€]\d[\d,.]*) (?=(?:k|m|bn)\b)/gi, '$1').replace(/(\d) %/g, '$1%').replace(/\s*—\s*/g, ', ').replace(/(\D)\s+–\s+(?=\D)/g, '$1, ').replace(/\s{2,}/g, ' ').replace(/,\s*,/g, ','); for (const [r, w] of PLAIN) s = s.replace(r, m => (m[0] === m[0].toUpperCase() ? cap(w) : w)); return s.trim(); };
 const nums = t => (String(t).match(/\d[\d,.]*/g) || []).map(x => x.replace(/[,.]+$/, '').replace(/,/g, ''));
 const words = t => String(t).toLowerCase().match(/[a-z][a-z'+#&-]{2,}/g) || [];
 const STOP = new Set('the and for with you your our will are this that from have has into who their they them can able about work working role team teams including other such well what which when more most within across through using used use also must should would like strong good excellent great experience skills skill ability knowledge understanding years year new all any may not one two both between over under per via each every some its is be as an to of in on at by or we us it if do does than then there here out up day days week job jobs company business firm people person candidate candidates ideal successful join looking help support ensure provide make take get based level high key part time full range wide variety related relevant similar field degree graduate graduates student students opportunity environment'.split(' '));
@@ -20,6 +20,9 @@ export function problem(next, old, cv, room = Math.max(old.length * 1.4, old.len
   if (nums(n).some(x => !known.has(x))) return 'new number'; if (nums(old).filter(x => x.length > 0).some(x => !nums(n).includes(x))) return 'lost a number';
   if (findSkills(n).some(s => !had.has(s) && !SOFT.has(s))) return 'new skill'; if (CLICHE.test(n) && !CLICHE.test(old)) return 'stock phrase';
   const lv = new Set((old.match(LEVEL) || []).map(x => x.toLowerCase().slice(0, 4))); if ((n.match(LEVEL) || []).some(x => !lv.has(x.toLowerCase().slice(0, 4)) && !(lv.size && /^(?:led|lead|mana|head|dire)/i.test(x)))) return 'bigger claim';
+  // Being picked, winning or leading must not get lost or change its meaning on the way.
+  for (const m of old.matchAll(WON)) if (!new RegExp(`\\b${m[1].slice(0, 4)}\\w*${m[2] ? `\\s+${m[2].trim()}` : ''}`, 'i').test(n)) return 'lost an achievement'; if (lv.size && !(n.match(LEVEL) || []).length && !/\b(?:directed|ran|running|run|organis|coordinat|co-ordinat|launch|found|built|operat)/i.test(n)) return 'lost the lead';
+  const vague = (t, x) => new RegExp(`\\b${x}\\w*`, 'i').test(t); if (['check', 'test', 'explain', 'demonstrat', 'show'].some(x => vague(n, x) && !vague(old, x))) return 'vaguer than before';
   const up = new Set((old.match(RAISED) || []).map(x => x.toLowerCase())); if ((n.match(RAISED) || []).some(x => !up.has(x.toLowerCase()))) return 'bigger claim';
   if (/\b(?:act(?:ed|ing)|serv(?:ed|ing)|work(?:ed|ing)) as\b/i.test(n) && !/ as\b/.test(old)) return 'bigger claim';
   const a = content(old), b = content(n); if ([...b].some(s => theirs.has(s))) return 'borrowed claim'; if (a.size > 5 && [...a].filter(s => b.has(s)).length < a.size * .45) return 'lost detail';
@@ -34,6 +37,7 @@ const RAISED = /\b(?:senior|executive|c-suite|board|director|global|award[- ]win
 /** Words from the advert that say something about the employer's own business, and are nowhere on this CV. */
 export const theirsOnly = (cv, job, advert) => { const mine = new Set(words(cv).map(stem)); return new Set(words(`${job.title}\n${job.company}\n${advert}`).filter(w => w.length > 3 && !STOP.has(w)).map(stem).filter(s => !mine.has(s) && !EVERYDAY.has(s) && !PLAINWORD.has(s))); };
 const DIGIT = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
+const WON = /\b(selected|chosen|awarded|won|win|winner|winning|nominated|ranked|promoted|elected|shortlisted)\b(\s+(?:from|for|as|to|by|out of))?/gi;
 const LABEL = /^[^:.]{3,60}:\s+/;
 const PURPOSE = /(?:,| and|)\s+(?:(?:directly|thereby|effectively|ultimately)\s+)?(?:to (?:inform|support|drive|ground|enable|ensure|guide|aid|enhance|boost|facilitate)|supporting|driving|enabling|informing|ensuring|helping|facilitating|enhancing|boosting|contributing|demonstrating|reflecting|aligning|strengthening|optimi[sz]ing|streamlining|fuelling)\s+[^,.;]*(?:\.|$)/i;
 const content = t => new Set(words(t).filter(w => !STOP.has(w)).map(stem));
@@ -95,13 +99,13 @@ export const atsScore = (...a) => review(...a).score;
 /** What to ask the AI to work in: the skills and words this advert uses. Hard skills missing from the CV are left out, because the AI must not add them. */
 export function termsFor(blocks, job, advert, missingOnly = false) {
   const t = plain(blocks), have = new Set(findSkills(t)), mine = new Set(words(t).map(stem)), S = asked(job, advert).filter(s => (missingOnly ? SOFT.has(s) && !have.has(s) : SOFT.has(s) || have.has(s))).map(s => (phraseFor(s, roleText(advert)) || s).toLowerCase());
-  return [...new Set([...S, ...wordsOf(job, advert).filter(x => (mine.has(x.s) ? !missingOnly : EVERYDAY.has(x.s))).map(x => x.w)])].filter(x => { const h = findSkills(x); return !h.length || h.some(s => have.has(s) || SOFT.has(s)); }).slice(0, 28);
+  return [...new Set([...S, ...wordsOf(job, advert).filter(x => (mine.has(x.s) ? !missingOnly : EVERYDAY.has(x.s))).map(x => x.w)])].filter(x => !/^(?:check|test|explain|demonstrat|show|sign|handl|arrang|ensur|maintain|provid|contribut|assist|help|run|set|year|week|time|value|firm|compan|business)/i.test(x) && x !== 'member').filter(x => { const h = findSkills(x); return !h.length || h.some(s => have.has(s) || SOFT.has(s)); }).slice(0, 28);
 }
 
 // ---------- fixes the visitor asks for. Each one uses a fact they have just given us. ----------
 const newId = () => `N${Date.now().toString(36).slice(-6)}`;
 /** The jobs, societies and courses a new point can sit under. */
-export const places = blocks => blocks.flatMap((b, i) => (!b.bullet && !b.head && b.kind !== 'head' && b.kind !== 'skills' && blocks[i + 1]?.bullet ? [{ id: b.id, name: textOf(b).split(/\s{2,}| (?=20\d\d\b)| (?=(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* \d{4})/)[0].slice(0, 70) }] : []));
+export const places = blocks => blocks.flatMap((b, i) => (!b.bullet && b.kind !== 'head' && b.kind !== 'skills' && blocks[i + 1]?.bullet ? [{ id: b.id, name: textOf(b).split(/\s{2,}| (?=20\d\d\b)| (?=(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* \d{4})/)[0].slice(0, 70) }] : []));
 export function addSkill(blocks, name) {
   if (findSkills(plain(blocks.filter(b => b.kind === 'skills'))).some(s => findSkills(name).includes(s))) return blocks; const L = blocks.filter(b => b.kind === 'skills' && !b.head), rate = b => { const t = textOf(b); return (/^[^:]*(?:technical|skill|software|tool|it\b)/i.test(t) ? 5 : 0) + findSkills(t).length + (/,/.test(t) ? 1 : 0) - (/^[^:]*(?:interest|language|hobb|award)/i.test(t) ? 9 : 0); }, at = [...L].sort((a, b) => rate(b) - rate(a))[0];
   if (at && rate(at) > 0) return blocks.map(b => { if (b !== at) return b; const l = b.runs.at(-1), dot = /\.\s*$/.test(l.t), sep = / \| /.test(textOf(b)) ? ' | ' : ', '; return { ...b, changed: true, runs: [...b.runs.slice(0, -1), { ...l, t: `${l.t.replace(/[.\s]+$/, '')}${sep}${name}${dot ? '.' : ''}` }] }; });
@@ -171,17 +175,44 @@ export const noteLines = said => { const out = []; let c = ''; for (const w of S
 export const noteAsk = (company, say = '', harder = false, long = 99) => `Everything is in the context lines that start MY NOTES. They may include the brief I was set or doubts. Pick out what I did, how, who for and the result, choosing what ${String(company).slice(0, 40)} would care about most${say ? `, showing ${say.toLowerCase().slice(0, 24)}` : ''}. Sum it up as ONE CV bullet of ${long < 25 ? `up to ${long + 6}` : harder ? '18 to 28' : '20 to 35'} words${long < 25 ? ', adding no details' : ''}. Keep names, numbers and results as I put them. Never copy the brief or mention doubts.`;
 const digits = (t, have) => t.replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/gi, m => (have.has(String(DIGIT[m.toLowerCase()])) ? DIGIT[m.toLowerCase()] : m));
 /** Checks a summary against what they typed. Leaving things out is the point, but nothing may be added. */
-export function sumUp(raw, said, cv = '', theirs = new Set()) {
-  const no = why => ({ text: '', why }), src = `${said}`, have = new Set([...nums(src), ...(src.toLowerCase().match(/\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/g) || []).map(w => String(DIGIT[w]))]), all = digits(tidyLine(raw || ''), have).replace(/^(?:the candidate|i)\s+/i, ''), lead = all.match(/^[A-Z][^:.]{2,38}:\s+/)?.[0] || ''; let n = cap(all.slice(lead.length)).replace(/\.$/, '');
+export function sumUp(raw, said, cv = '', theirs = new Set(), opt = {}) {
+  const no = why => ({ text: '', why }), src = `${said}`, figures = new Set(nums(src)), have = new Set([...nums(src), ...(src.toLowerCase().match(/\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/g) || []).map(w => String(DIGIT[w]))]), all = digits(tidyLine(raw || ''), figures).replace(/^(?:the candidate|i)\s+/i, ''), lead = all.match(/^[A-Z][^:.]{2,38}:\s+/)?.[0] || ''; let n = cap(all.slice(lead.length)).replace(/\.$/, '');
   if (n.length < 25) return no('empty'); const low = src.toLowerCase(), stems = new Set(words(src).map(stem)), known = w => stems.has(stem(w)) || low.includes(w);
   const first = n.split(/\s/)[0]; if (new RegExp(LEVEL.source, 'i').test(first) && !low.includes(first.toLowerCase().slice(0, 4))) n = n.replace(/^\S+/, 'Worked on');
-  if (nums(n).some(x => !have.has(x))) return no('new number'); const sk = new Set(findSkills(src)); if (findSkills(n).some(s => !sk.has(s) && !SOFT.has(s) && !/^(?:Data analysis|Stakeholder management)$/.test(s))) return no('new skill');
+  if (nums(n).some(x => !have.has(x))) return no('new number'); if (opt.keep && nums(opt.keep).some(x => !nums(n).includes(x))) return no('lost a number'); const sk = new Set(findSkills(src)); if (findSkills(n).some(s => !sk.has(s) && !SOFT.has(s) && !/^(?:Data analysis|Stakeholder management)$/.test(s))) return no('new skill');
   if (CLICHE.test(n) && !CLICHE.test(src)) return no('stock phrase'); if ((n.match(LEVEL) || []).some(x => !low.includes(x.toLowerCase().slice(0, 4))) || (n.match(RAISED) || []).some(x => !low.includes(x.toLowerCase()))) return no('bigger claim');
   if ([...n.matchAll(/(?<=[a-z,;)] )([A-Z][\w&'’-]{2,})/g)].some(m => !low.includes(m[1].toLowerCase().replace(/['’]s$/, '')))) return no('new name');
   const c = [...new Set(words(n.replace(/-/g, ' ')).filter(w => !STOP.has(w) && w.length > 3))], new_ = c.filter(w => !known(w)); if (new_.some(w => theirs.has(stem(w)) && !EVERYDAY.has(stem(w)))) return no('borrowed claim'); if (new_.filter(w => !EVERYDAY.has(stem(w)) && !PLAINWORD.has(stem(w))).length > Math.max(3, c.length * .4)) return no('not what they said');
   const W = t => t.toLowerCase().match(/[a-z0-9£%]+/g) || [], size = W(src).length; if (size < 25 ? new_.length > 2 || W(n).length > size + 9 : new_.filter(w => !DIGIT[w]).length > c.length * .85) return no('padded');
-  const big = W(src).join(' '), mine = W(n); if (W(src).length > 40) for (let i = 0; i + 13 <= mine.length; i++) if (big.includes(mine.slice(i, i + 13).join(' '))) return no('copied');
-  if (mine.length > 48 || n.length > 330) return no('too long'); return { text: `${lead}${n}`, why: '' };
+  const big = W(src).join(' '), mine = W(n); if (!opt.keep && W(src).length > 40) for (let i = 0; i + 13 <= mine.length; i++) if (big.includes(mine.slice(i, i + 13).join(' '))) return no('copied');
+  if (mine.length > (opt.keep ? 60 : 48) || n.length > (opt.keep ? 420 : 330)) return no('too long'); return { text: `${lead}${n}`, why: '' };
 }
 /** The best we can do alone with a short answer. A long one is never pasted in as it stands: '' means wait for the writer. */
 export function tidyNote(said) { const t = tidyLine(String(said).replace(/\s+/g, ' ')).replace(/^(?:so|well|basically|um|ok|yeah)[, ]+/i, '').replace(/^(?:i|we)(?:['’]ve| have)?\s+(?:also )?/i, '').replace(/[.\s]+$/, ''); return t.split(' ').length > 32 || t.length > 230 || /[.!?]\s+\S+.*[.!?]\s/.test(t) ? '' : cap(t); }
+
+// ---------- understanding what they asked for ----------
+const ASKS = /^(?:please |can you |could you |just |maybe |ok(?:ay)? |so |i(?:['’]d| would)? (?:want|like|need)(?: you)? (?:to )?|you should )*(?:just )?(add|put|include|list|stick|chuck|pop|say|mention|write|make|change|edit|reword|rewrite|rephrase|shorten|lengthen|swap|replace|fix|tweak|improve|update|remove|delete|drop|take|get rid|move|turn|work|use|highlight|expand|combine|merge)\b/i;
+/** Reads a request in plain English. Returns { do: 'skill' | 'edit' | 'remove' | 'none' | 'point' | 'ask' }. 'ask' means it is an instruction we need the AI to work out. */
+export function intentOf(said, gap = '') {
+  const t = String(said).replace(/\s+/g, ' ').trim(), low = t.toLowerCase(), n = t.split(' ').length, command = ASKS.test(t);
+  if (/^(?:no|nah|nope|none|nothing|skip(?: (?:it|this))?|ignore(?: (?:it|this))?|leave (?:it|this)\b.*|don['’]?t (?:add|bother|want|include)\b.*|not (?:this|needed|relevant)\b.*)[.! ]*$/i.test(t) || /^(?:no|nah|nope),? (?:leave|skip|don)/i.test(t)) return { do: 'none' };
+  const cutting = /\b(?:remove|delete|take out|get rid of|drop)\b/i.exec(low); if (command && cutting) return { do: 'remove', what: low.slice(cutting.index + cutting[0].length).replace(/^\s*(?:the|my)\s+/, '').replace(/\s*(?:from|off|out of|in) (?:the |my )?(?:cv|skills?(?: section| list| bit| part)?).*$/, '').replace(/[.!]+$/, '').trim() };
+  // "add it to my skills", "just put problem solving in the skills section"
+  const list = /\b(?:to|in|into|on|under|as|with)\b[^.]{0,18}\bskills?\b/i.test(low) && n < 26, bare = /^(?:please |just |yes,? |yeah,? |ok,? )*(?:add|put|include|list|yes|yeah|do) ?(?:it|this|that)?(?: in| on| please)*[.! ]*$/i.test(t) || (gap && command && n < 8 && low.includes(gap.toLowerCase()) && !/\b(?:when|where|because|at|by)\b/.test(low));
+  if ((command || /^(?:yes|yeah|it|this|that|under|in|to|my)\b/i.test(t)) && (list || (bare && gap))) {
+    const m = t.match(/\b(?:add|put|include|list|stick|chuck|pop|say|mention|write)\s+(?:in\s+)?(.{2,60}?)\s+(?:to|in|into|on|under|as|with)\b[^.]{0,18}\bskills?\b/i)?.[1]?.replace(/^(?:that\s+)?(?:i\s+(?:know|can use|have|use)\s+)?(?:the\s+)?/i, '').replace(/["“”']/g, '').trim(), it = !m || /^(?:it|this|that|these|them|one|a bit|something)$/i.test(m), names = it ? [] : [...new Set(m.split(/\s*(?:,|&|\band\b)\s*/).map(x => findSkills(x).length === 1 && x.split(' ').length > 3 ? findSkills(x)[0] : x).filter(x => x && x.split(' ').length < 5))];
+    if (names.length) return { do: 'skill', names: names.map(x => (x === x.toLowerCase() ? cap(x) : x)) }; if (gap) return { do: 'skill', names: [gap] };
+  }
+  if (command && /\b(?:reword|rewrite|rephrase|change|edit|shorten|lengthen|shorter|longer|swap|replace|fix|tweak|improve|update|expand|make|work|use|highlight)\b|\b(?:to|in|into|under)\s+(?:the|my)\b[^.]{0,50}\b(?:one|bit|point|bullet|line|part|section|job|role|internship|experience)\b/i.test(low)) return { do: 'edit' };
+  return { do: command ? 'ask' : 'point' };
+}
+/** The bullet they mean by "the Google hackathon one": the one that shares most words with what they typed, counting the job it sits under. */
+export function targetOf(blocks, said) {
+  const want = new Set(words(said).filter(w => !STOP.has(w) && !/^(?:make|change|mention|bullet|point|line|section|shorter|longer|rewrite|reword|problem|solving|just|please|part|bit|one)$/.test(w)).map(stem)); let place = '', best = null, top = 0;
+  for (const b of blocks) { if (b.head) place = ''; else if (!b.bullet && b.kind !== 'head') place = textOf(b); else if (b.bullet) { const t = textOf(b), lab = t.match(LABEL)?.[0] || '', hit = (x, v) => [...new Set(words(x).map(stem))].filter(w => want.has(w)).length * v, s = hit(lab, 2.2) + hit(t.slice(lab.length), 1) + hit(place, 2); if (s > top) { top = s; best = b; } } }
+  return top >= 1.9 ? best : null;
+}
+/** Takes one item out of a comma list, such as a skills line. */
+export function dropItem(blocks, what) { const w = what.toLowerCase(); if (w.length < 1) return null; for (const b of blocks) { if (b.head || b.kind !== 'skills') continue; const t = textOf(b), lab = t.match(LABEL)?.[0] || '', dot = /\.$/.test(t) ? '.' : '', items = t.slice(lab.length).replace(/\.$/, '').split(/,\s+/); if (items.length < 2) continue; const left = items.filter(x => x.toLowerCase() !== w && x.toLowerCase().replace(/^advanced |^basic /, '') !== w); if (left.length < items.length) return { id: b.id, text: `${lab}${left.join(', ')}${dot}` }; } return null; }
+export const orderAsk = say => `MY NOTES${say ? ` are about "${String(say).slice(0, 40)}"` : ''}. Work out what I want. Return ONE line only, id NEW, whose text starts with exactly one of: "SKILL: " + the skill, if I just want it listed in my skills. "NONE", if I want nothing. "POINT: " + a CV bullet of up to 35 words, only if I describe something I did. Never write my instruction as a bullet.`;
+export const editAsk = (id, shorter) => `MY NOTES ask for a change to one line, ${id}. Do what they ask and return the whole changed line as ONE line, id NEW, text = the full new line. Keep its label, names and numbers, and everything I didn't ask to change.${shorter ? ' Make it clearly shorter.' : ''} Never write my instruction into the line, and add nothing I haven't said.`;

@@ -7,6 +7,9 @@
 <meta name="claude:search" content="Boutique Radar is a UK graduate job board for entry-level roles at small and lesser-known firms. Visitors filter live roles by city, sector, salary and closing date, get each one scored out of 10 against their CV and grades, and write a direct email to the person hiring. Deep green and lime on white, with a circular radar of company logos. It also tailors a CV to each role and exports it to Word. Also known as a graduate scheme tracker or job finder.">
 <meta name="description" content="UK graduate and entry-level roles at boutique firms, with your CV tailored to each one and a direct email to the firm written for you. Free.">
 <meta name="theme-color" content="#0c3b31">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%230c3b31'/%3E%3Cg fill='none' stroke='%235fb896' stroke-width='1.800'%3E%3Ccircle cx='24' cy='24' r='16.500'/%3E%3Ccircle cx='24' cy='24' r='8.500'/%3E%3C/g%3E%3Cg%3E%3Cpath d='M24 24 24 3.500A20.500 20.500 0 0 1 41.750 13.750Z' fill='%23c4f04d'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='2.600' fill='%23fff'/%3E%3Ccircle cx='13.500' cy='31.500' r='3.600' fill='%23c4f04d'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -16,7 +19,7 @@
 <header class="top">
   <a class="logo" href="#top" aria-label="Boutique Radar, home"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#0c3b31"/><g fill="none" stroke="#5fb896" stroke-width="1.800"><circle cx="24" cy="24" r="16.500"/><circle cx="24" cy="24" r="8.500"/></g><g class="beam"><path d="M24 24 24 3.500A20.500 20.500 0 0 1 41.750 13.750Z" fill="#c4f04d"/></g><circle cx="24" cy="24" r="2.600" fill="#fff"/><circle cx="13.500" cy="31.500" r="3.600" fill="#c4f04d"/></svg>Boutique Radar</a>
   <p class="about">Graduate roles at boutique firms, with your CV tailored and a direct email written for each one.</p>
-  <nav aria-label="Main"><a href="#roles">Roles</a><a href="#match">My CV</a><a href="#email">Email a firm</a><a href="#how">FAQs</a><button id="saved-btn" type="button">Saved<b id="saved-n">0</b></button><button id="track-btn" type="button">Appli<span class="lng">cations</span><span class="sht">ed</span><b id="track-n">0</b></button></nav>
+  <nav aria-label="Main"><a href="#roles">Roles</a><a href="#match">My CV</a><a href="#email">Email a firm</a><a href="#how">FAQs</a><button id="saved-btn" type="button">Saved<b id="saved-n">0</b></button><button id="track-btn" type="button">Appli<span class="lng">cations</span><span class="sht">ed</span><b id="track-n">0</b></button><button id="me-btn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2.200"/><path d="M4.500 20.500c.8-4 3.700-6 7.500-6s6.700 2 7.500 6" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg><span id="me-t">Log in</span></button></nav>
 </header>
 
 <main id="top">
@@ -42,16 +45,17 @@
 
 <section class="roles" id="roles" aria-labelledby="roles-h">
   <div class="roles-head"><h2 id="roles-h">Open roles</h2><p id="count" role="status"></p><p class="small" id="fresh"></p></div>
-  <details class="cvbar" id="match"><summary><span><b id="cvbar-t">Add your CV to have it tailored to each role and boost your chances!</b><small id="cvbar-s">You also get a match score out of 10. It takes a minute, and your name and contact details stay in your browser.</small></span><i class="btn sun" id="cvbar-b">Add my CV</i></summary>
+  <details class="cvbar" id="match"><summary><span><b id="cvbar-t">Add your CV to have it tailored to each role and boost your chances!</b><small id="cvbar-s">You also get a match score out of 10. It takes a minute, and your name and contact details are never sent to the AI.</small></span><i class="btn sun" id="cvbar-b">Add my CV</i></summary>
   <div class="match-in">
     <div class="intro">
       <p>Add your master CV once. We tailor a copy to any role you pick, and score every role out of 10 so you know which are worth it.</p>
-      <p class="private">Your file and grades stay in this browser, and you can wipe them at any time. When you press “Tailor CV”, only the wording below your contact details goes to our AI writer. Your name, email and phone number are never sent.</p>
+      <p class="private">Your file and grades stay in this browser<span class="acc-only" hidden> (and in your account, if you make one)</span>, and you can wipe them at any time. When you press “Tailor CV”, only the wording below your contact details goes to our AI writer. Your name, email and phone number are never sent.</p>
       <div class="eg" id="eg"><div class="dial" style="--p:7.8;--c:var(--lime)">7.8<small>of 10</small></div><b>Junior Research Analyst</b><em>Example score, not a real role</em><p><span class="y">Your CV shows Excel, Research, Economics</span><span class="y">You meet the 2:1 they ask for</span><span class="n">Not on your CV yet: SQL, Tableau</span></p></div>
       <div id="cv-result" hidden></div>
     </div>
     <form id="profile" autocomplete="on" novalidate>
       <label class="drop" id="drop" for="cv-file"><input type="file" id="cv-file" accept=".pdf,.docx,.txt,application/pdf,text/plain"><strong id="drop-title">Choose your CV</strong><span id="drop-sub">or drop it here. PDF, Word or text, up to 10 MB.</span></label>
+      <button class="btn plain" type="button" id="cv-view" hidden>View my CV</button>
       <p class="msg" id="cv-msg" role="status"></p>
       <details id="paste"><summary>Paste the text instead</summary><textarea id="cv-text" rows="6" aria-label="CV text" placeholder="Paste your CV here"></textarea></details>
       <fieldset>
@@ -117,7 +121,7 @@
 </main>
 
 <footer><div><strong>Boutique Radar</strong><p>Free for students and graduates. Not affiliated with any employer listed. Logos belong to their owners and are shown to identify each firm. Some employers were found through <a href="https://github.com/storesignalhq/ats-job-boards" target="_blank" rel="noopener">StoreSignal’s ATS job boards directory</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</p></div>
-<div><strong>Your privacy</strong><p>No account, no tracking and no cookies. Your CV, tailored copies, grades, saved roles, applications and drafts are kept only in this browser. Clearing your browser data clears them too. When you tailor a CV, its wording is sent to our AI writer without your name or contact details, and isn’t stored by us or used to train AI.</p></div>
+<div><strong>Your privacy</strong><p id="privacy">No tracking and no advertising. Nobody else who opens this site can see your details. Without an account, your CV, tailored copies, grades, saved roles, applications and drafts are kept only in this browser. Clearing your browser data clears them too. <span class="acc-only" hidden>If you make an account, your email address and a private copy of those same details are stored with Google Firebase, so they’re there when you log in on another device. We only use them to run your account, no other user can see them, and you can delete it all at any time under Account.<span id="priv-c"></span> </span>When you tailor a CV, its wording is sent to our AI writer without your name or contact details, and isn’t stored by us or used to train AI.</p></div>
 <div><strong>Go to</strong><p><a href="#roles">Open roles</a><br><a href="#match">My CV</a><br><a href="#email">Email a firm</a><br><a href="#how">How it works / FAQs</a></p></div></footer>
 
 <dialog id="tailor" aria-labelledby="tailor-h">
@@ -141,6 +145,34 @@
   </div>
   <div id="confirm" hidden><span><b id="confirm-t"></b><small id="confirm-s"></small></span><button class="btn plain" type="button" id="confirm-no">No, undo</button><button class="btn sun" type="button" id="confirm-yes">Yes, keep it</button></div>
 </dialog>
+<dialog id="join" aria-labelledby="join-h">
+  <button class="x" aria-label="Close" type="button" id="join-x">×</button>
+  <div class="join-w"><div class="join-a"><h2 id="join-h"></h2><p id="join-p"></p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Keep track of every role</b><span>Your saved jobs and applications, all in one place.</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Have your CV preloaded</b><span>Log in on any device and it’s ready to go.</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>A unique CV and email for every firm</b><span>Every tailored version is kept, ready for when you hit send.</span></div></li></ul></div>
+  <form class="join-b" id="join-f">
+    <label for="j-email">Email</label><input id="j-email" type="email" name="email" autocomplete="username" inputmode="email" required maxlength="120" placeholder="you@example.com">
+    <label for="j-pass">Password</label><div class="pw"><input id="j-pass" type="password" name="password" autocomplete="new-password" required maxlength="100"><button type="button" id="j-see" aria-label="Show password">Show</button></div>
+    <small id="j-hint">At least 8 characters. Don’t reuse one from another site.</small>
+    <label class="tick"><input type="checkbox" id="j-stay" checked><span>Keep me logged in</span></label><small class="stay-n">Untick this on a shared computer.</small>
+    <p class="msg" id="j-msg" role="status"></p>
+    <button class="btn sun" type="submit" id="j-go">Create my free account</button>
+    <button class="lk" type="button" id="j-lost" hidden>Forgotten your password?</button><button class="lk" type="button" id="j-sw"></button>
+    <small id="j-terms">By creating an account you agree to us storing your CV and roles so they’re here when you come back. You can delete everything at any time. <a href="#privacy" onclick="this.closest('dialog').close()">Your privacy</a></small>
+    <button class="later" type="button" id="j-later">Maybe later :(</button>
+  </form></div>
+</dialog>
+
+<dialog id="acct" aria-labelledby="acct-h">
+  <div class="dhead"><div><h2 id="acct-h">Your account</h2><p id="acct-e"></p></div><button class="x" aria-label="Close" type="button" id="acct-x">×</button></div>
+  <div class="acct-in"><p id="acct-s" role="status">Everything is saved</p><p>Your CV, tailored copies, saved roles and applications are here whenever you log in.</p><p class="msg" id="acct-m" role="status"></p>
+    <button class="btn sun" type="button" id="acct-out">Log out</button><button class="btn plain" type="button" id="acct-pw">Change my password</button><button class="lk" type="button" id="acct-rm">Delete my account</button>
+    <form id="acct-del" hidden><p>This deletes your account and everything in it, for good. Enter your password to confirm.</p><input id="acct-p" type="password" autocomplete="current-password" required aria-label="Your password"><button class="btn plain" type="submit" id="acct-yes">Delete everything</button></form></div>
+</dialog>
+
+<dialog id="see" aria-labelledby="see-h">
+  <div class="dhead"><div><h2 id="see-h">Your uploaded CV</h2><p id="see-name"></p></div><button class="x" aria-label="Close" type="button" id="see-x">×</button></div>
+  <div id="see-in"><a class="btn plain" id="see-open" target="_blank" rel="noopener" hidden>Open the file</a><div id="see-page"></div></div>
+</dialog>
+
 <dialog id="mail" aria-labelledby="mail-h">
   <form id="mail-form" method="dialog" novalidate>
     <header><div><h2 id="mail-h">Email the decision maker</h2><p id="mail-sub"></p></div><button class="x" value="close" aria-label="Close" type="button" id="mail-x">×</button></header>

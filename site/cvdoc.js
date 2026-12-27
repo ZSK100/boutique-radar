@@ -39,15 +39,18 @@ export function fromText(text) {
 
 // The second line of a bullet rarely starts exactly under the first. It counts as the same bullet if it is indented and not a new bold label.
 const hang = (prev, indent, runs) => prev.b.bullet && Math.abs(indent - prev.b.indent) < 20 && !runs[0].b && (indent > 5 || /^[a-z(&]/.test(runs[0].t));
-/** Mends a CV that was read before the rule above existed. */
+const DATED = /^\(?(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|spring|summer|autumn|winter)[a-z]*\.? ?)?(?:19|20)\d\d(?:\s*(?:[-–—]|to)\s*(?:present|now|current|ongoing|(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? ?)?(?:19|20)?\d\d))?\)?$/i;
+/** Mends a CV that was read before the rules above and below existed. */
 export function mend(doc) {
-  if (!doc || doc.v === 2) return doc; if (doc.kind === 'pdf') { const out = []; for (const b of doc.blocks) { const p = out.at(-1); if (p?.bullet && !b.bullet && !b.head && !b.right && b.sec === p.sec && b.indent > 5 && !b.runs[0]?.b) p.runs = merge([...p.runs, { ...b.runs[0], t: ` ${b.runs[0].t}` }, ...b.runs.slice(1)]); else out.push(b); } doc.blocks = out; }
-  doc.v = 2; return doc;
+  if (!doc || doc.v >= 3) return doc; if (doc.kind === 'pdf' && doc.v !== 2) { const out = []; for (const b of doc.blocks) { const p = out.at(-1); if (p?.bullet && !b.bullet && !b.head && !b.right && b.sec === p.sec && b.indent > 5 && !b.runs[0]?.b) p.runs = merge([...p.runs, { ...b.runs[0], t: ` ${b.runs[0].t}` }, ...b.runs.slice(1)]); else out.push(b); } doc.blocks = out; }
+  // Dates that were read as part of the line go back to the right. Only a fresh upload can give the exact spacing back.
+  if (doc.kind === 'pdf') { doc.old = true; for (const b of doc.blocks) { if (b.right || b.bullet || b.head) continue; const t = textOf(b), m = t.match(/^(.{6,}?)\s+(\S+ (?:19|20)\d\d\s*[-–—]\s*(?:present|\S+ (?:19|20)\d\d))$/i); if (!m || !DATED.test(m[2])) continue; const l = b.runs.at(-1), cut = t.length - m[2].length; let n = 0; const main = [], rt = []; for (const r of b.runs) { const a = Math.max(0, Math.min(r.t.length, cut - n)); if (a) main.push({ ...r, t: r.t.slice(0, a) }); if (a < r.t.length) rt.push({ ...r, t: r.t.slice(a) }); n += r.t.length; } b.runs = merge(main); b.right = merge(rt.length ? rt : [l]); } }
+  doc.v = 3; return doc;
 }
 
 // ---------- PDF ----------
 export async function fromPdf(data, pdf) {
-  const doc = await pdf.getDocument({ data, isEvalSupported: false }).promise, all = [], fonts = {}; let W = 595, H = 842, columns = false; const pages = Math.min(doc.numPages, 6);
+  const doc = await pdf.getDocument({ data, isEvalSupported: false }).promise, all = [], fonts = {}; let W = 595, H = 842, columns = false, low = 0; all.pitch = []; const pages = Math.min(doc.numPages, 6);
   for (let n = 1; n <= pages; n++) {
     const page = await doc.getPage(n), vp = page.getViewport({ scale: 2 }), cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height; W = vp.width / 2; H = vp.height / 2;
     const ctx = cv.getContext('2d', { willReadFrequently: true }); await page.render({ canvasContext: ctx, viewport: vp }).promise; const px = ctx.getImageData(0, 0, cv.width, cv.height), at = (x, y) => { const k = (Math.round(y) * cv.width + Math.round(x)) * 4; return [px.data[k], px.data[k + 1], px.data[k + 2]]; };
@@ -67,28 +70,31 @@ export async function fromPdf(data, pdf) {
       const L = lineUp(g), left = Math.min(...g.map(i => i.x)), right = Math.max(...g.map(i => i.x + i.w));
       let prev = null;
       for (const l of L) {
-        let S = segs(l), bullet = false; const firstText = S[0].items.map(i => i.t).join('');
+        let S = segs(l), bullet = false, gx = null; const g0 = S[0].x; const firstText = S[0].items.map(i => i.t).join('');
         if (GLYPH.test(firstText.trim()) || (S[0].items[0].f.sym && firstText.trim().length === 1) || (/^[o–-]$/.test(firstText.trim()) && S.length > 1)) { bullet = true; if (S[0].items.length > 1) S[0] = { ...S[0], items: S[0].items.slice(1), x: S[0].items[1].x }; else S = S.slice(1); }
         else if (BULLET.test(firstText) || GLYPH.test(S[0].items[0].t.trim())) { bullet = true; if (GLYPH.test(S[0].items[0].t.trim())) { S[0].items = S[0].items.slice(1); S[0].x = S[0].items[0]?.x ?? S[0].x; } else S[0].items[0] = { ...S[0].items[0], t: S[0].items[0].t.replace(BULLET, '') }; }
-        S = S.filter(q => q.items.length); if (!S.length) continue;
+        if (bullet) gx = g0 - left; S = S.filter(q => q.items.length); if (!S.length) continue;
         const colour = it => { const y1 = Math.max(0, (it.y - it.s * .75) * 2), y2 = it.y * 2, x2 = Math.min(cv.width - 1, (it.x + it.w) * 2); let best = [255, 255, 255]; for (let y = y1; y < y2; y += 1) for (let x = it.x * 2; x < x2; x += 1) { const c = at(x, y); if (far(c) > far(best)) best = c; } return far(best) < 60 ? '#111111' : hex(best.every(v => v < 45) ? [17, 17, 17] : best); };
         const runs = q => { const c = {}; return merge(q.items.map(it => ({ t: it.t, b: it.f.b, i: it.f.i, c: c[it.f.name + it.s] ??= colour(it), s: Math.round(l.s * 2) / 2 }))); };
-        const size = Math.round(l.s * 2) / 2, x = S[0].x, end = S.at(-1).end; let rt = null, main = S;
-        if (S.length > 1 && right - S.at(-1).end < 14) { rt = runs(S.at(-1)); main = S.slice(0, -1); }
+        const size = Math.round(l.s * 2) / 2, x = S[0].x, end = S.at(-1).end; let rt = null, rx = null, main = S;
+        // Dates often sit in their own column a little short of the edge. They keep the exact place they had.
+        if (S.length > 1 && !bullet) { const z = S.at(-1), flush = right - z.end < 3; if (right - z.end < 14 || (DATED.test(z.items.map(i => i.t).join('').trim()) && z.x - left > (right - left) * .4)) { rt = runs(z); main = S.slice(0, -1); if (!flush) rx = z.x - left; } }
         const mainRuns = merge(main.flatMap((q, i) => (i ? [{ ...runs(q)[0], t: '   ' }, ...runs(q)] : runs(q)))); if (!mainRuns.length) continue;
         const mid = (x + end) / 2, align = !rt && !bullet && !(prev && hang(prev, x - left, mainRuns)) && Math.abs(mid - (left + right) / 2) < 7 && x - left > 18 ? 'center' : 'left';
                 const gap = prev ? l.y - prev.y : 0, same = prev && !bullet && !prev.b.right && !rt && gap < size * 1.55 && Math.abs(size - prev.b.size) < .6 && (Math.abs(x - prev.x) < 4 || hang(prev, x - left, mainRuns)) && align === 'left' && prev.b.align === 'left' && (prev.end > right - (right - left) * .2 || (/^[a-z(&]/.test(mainRuns[0].t) && hang(prev, x - left, mainRuns))) && prev.b.runs.at(-1).b === mainRuns[0].b && !prev.b.rule;
-        if (same) { const p = prev.b, a = textOf(p); p.runs = merge([...p.runs, { ...mainRuns[0], t: `${/[-/]$/.test(a) ? '' : ' '}${mainRuns[0].t}` }, ...mainRuns.slice(1)]); prev = { ...prev, y: l.y, end }; continue; }
+        if (same) { all.pitch.push(gap / size); const p = prev.b, a = textOf(p); p.runs = merge([...p.runs, { ...mainRuns[0], t: `${/[-/]$/.test(a) ? '' : ' '}${mainRuns[0].t}` }, ...mainRuns.slice(1)]); prev = { ...prev, y: l.y, end }; low = Math.max(low, l.y); continue; }
         // A line drawn under a heading.
         let rule = null; for (let y = Math.round((l.y + 1.5) * 2); y < Math.min(cv.height - 1, (l.y + size * .95) * 2) && !rule; y++) { let run = 0, col = null; for (let q = Math.round(left * 2); q < right * 2; q += 3) { const c = at(q, y); if (far(c) > 90) { run++; col = c; } } if (run * 3 > (right - left) * 2 * .8) rule = hex(col); }
-        const b = { runs: mainRuns, right: rt, bullet, indent: Math.max(0, Math.round(x - left)), size, align, before: prev ? Math.max(0, Math.min(18, gap - size * 1.22)) : 0, rule }; all.push(b); prev = { b, y: l.y, x, end };
+        const b = { runs: mainRuns, right: rt, bullet, indent: Math.max(0, Math.round(x - left)), size, align, before: 0, gap: prev ? gap : 0, was: prev?.b, rule, ...(rx !== null && { rx }), ...(gx !== null && { gx }) }; low = Math.max(low, l.y); all.push(b); prev = { b, y: l.y, x, end };
       }
       all.margin = { l: Math.min(all.margin?.l ?? 999, left), r: Math.min(all.margin?.r ?? 999, W - right), t: n === 1 ? Math.min(all.margin?.t ?? 999, ...g.map(i => i.y - i.s)) : all.margin?.t };
     }
   }
+  // How far apart their lines really are, so the copy takes up the same room as the original.
+  const P = all.pitch.sort((a, b) => a - b), lh = P.length > 2 ? Math.max(.98, Math.min(1.7, P[P.length >> 1])) : 1.17; for (const b of all) { const w = b.was; if (w) b.before = Math.max(0, Math.min(70, b.gap - w.size * lh + .95 * (w.size - b.size) - (w.rule ? 2.5 : 0))); delete b.was; delete b.gap; }
   await doc.destroy(); const top = Object.values(fonts).filter(f => !f.sym).sort((a, b) => b.n - a.n)[0], name = top?.name || '', clampM = v => Math.max(28, Math.min(80, v ?? 50));
   const font = name.replace(/PSMT|MT$|PS$/g, '').split(/[-,]/)[0].replace(/([a-z])([A-Z])/g, '$1 $2').trim() || 'Calibri';
-  return { v: 2, kind: 'pdf', pages, columns, w: Math.round(W), h: Math.round(H), m: { l: clampM(all.margin?.l), r: clampM(all.margin?.r), t: clampM(all.margin?.t), b: 40 }, font: /^(?:g_|f\d|cid)/i.test(font) ? 'Calibri' : font, serif: SERIF.test(name), blocks: mark([...all]) };
+  return { v: 3, kind: 'pdf', lh, pages, columns, w: Math.round(W), h: Math.round(H), m: { l: clampM(all.margin?.l), r: Math.max(18, clampM(all.margin?.r) - 2.5), t: Math.max(18, Math.min(90, all.margin?.t ?? 50)), b: Math.max(14, Math.min(40, H - low - 6)) }, font: /^(?:g_|f\d|cid)/i.test(font) ? 'Calibri' : font, serif: SERIF.test(name), blocks: mark([...all]) };
 }
 
 // ---------- Word ----------
@@ -124,5 +130,7 @@ export async function fromDocx(buf) {
 
 // ---------- the original Word file, kept in this browser so it can be edited in place ----------
 const db = () => new Promise((ok, no) => { const r = indexedDB.open('boutique-radar', 1); r.onupgradeneeded = () => r.result.createObjectStore('files'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
-export async function keepFile(buf) { try { const d = await db(); await new Promise((ok, no) => { const t = d.transaction('files', 'readwrite'); if (buf) t.objectStore('files').put(buf, 'cv'); else t.objectStore('files').delete('cv'); t.oncomplete = ok; t.onerror = no; }); d.close(); } catch { /* private window: the Word file is rebuilt instead */ } }
-export async function keptFile() { try { const d = await db(), x = await new Promise((ok, no) => { const r = d.transaction('files').objectStore('files').get('cv'); r.onsuccess = () => ok(r.result); r.onerror = no; }); d.close(); return x || null; } catch { return null; } }
+// On a shared computer the file is only held in memory, so it is gone when the tab is.
+let held, holding = false; export const holdFile = on => { holding = on; held = undefined; };
+export async function keepFile(buf) { if (holding) { held = buf || null; return; } try { const d = await db(); await new Promise((ok, no) => { const t = d.transaction('files', 'readwrite'); if (buf) t.objectStore('files').put(buf, 'cv'); else t.objectStore('files').delete('cv'); t.oncomplete = ok; t.onerror = no; }); d.close(); } catch { /* private window: the Word file is rebuilt instead */ } }
+export async function keptFile() { if (holding) return held || null; try { const d = await db(), x = await new Promise((ok, no) => { const r = d.transaction('files').objectStore('files').get('cv'); r.onsuccess = () => ok(r.result); r.onerror = no; }); d.close(); return x || null; } catch { return null; } }

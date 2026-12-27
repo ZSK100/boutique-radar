@@ -3,11 +3,12 @@ import { writeEmail, writeFollowUp, writeNote, missing, mailLinks, NEEDED } from
 import { keyPoints } from './points.js';
 import { niceSelects } from './select.js';
 import { readCv } from './cv.js';
-import { tailor, linesFor, review, termsFor, places, addSkill, addPoint, addFact, reword, roleText, settle, theirsOnly, seenIn, noteLines, noteAsk, sumUp, tidyNote, tidyLine, bestPlaces, setLine } from './tailoring.js';
+import { tailor, linesFor, review, termsFor, places, addSkill, addPoint, addFact, reword, roleText, settle, theirsOnly, seenIn, noteLines, noteAsk, sumUp, tidyNote, intentOf, targetOf, dropItem, orderAsk, editAsk, tidyLine, bestPlaces, setLine } from './tailoring.js';
 import { findSkills } from './vocab.js';
-import { fromText, mend, keptFile, keepFile, textOf, plain } from './cvdoc.js';
+import { fromText, mend, keptFile, keepFile, holdFile, textOf, plain } from './cvdoc.js';
 import { drawPage, toPdf, toWord, layout, fit } from './cvout.js';
 import { askWriter, hasWriter } from './ai.js';
+import { hasAccounts, contact, user, shelf, signUp, signIn, resetPassword, forgetMe, removeAccount, pull, push as sendCopy, join, explain, storedFile } from './account.js';
 import { STAGES, OUTCOMES, stageName, statusName, upgradeTrack, dateLabel, comingUp, when, calendar, skillGaps, LEARNABLE, tip } from './tracker.js';
 
 const $ = id => document.getElementById(id);
@@ -20,9 +21,11 @@ const gbp = n => `£${Number(n).toLocaleString('en-GB', { maximumFractionDigits:
 
 // ---------- what this browser remembers ----------
 const KEY = 'boutique-radar:v1';
-const store = { profile: {}, saved: {}, applied: {}, mail: {}, view: {}, cvs: {}, track: {}, emailed: {}, seen: null, doc: null, mine: {} };
-try { Object.assign(store, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { /* storage blocked: everything still works for this visit */ }
-const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { /* as above */ } };
+const blank = () => ({ profile: {}, saved: {}, applied: {}, mail: {}, view: {}, cvs: {}, track: {}, emailed: {}, seen: null, doc: null, mine: {}, cvAt: 0, fileId: '', owner: '' }), store = blank();
+try { Object.assign(store, JSON.parse(shelf().getItem(KEY) || '{}')); } catch { /* storage blocked: everything still works for this visit */ }
+if (user() && !user().stays) holdFile(true);
+const jot = () => { try { shelf().setItem(KEY, JSON.stringify(store)); } catch { /* as above */ } };
+const keep = () => { jot(); if (user()) saveSoon(); };
 let toastTimer; const toast = t => { $('toast').textContent = t; $('toast').classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('on'), 2600); };
 
 let jobs = [], byId = new Map(), scores = new Map(), page = 1, view = 'all', meta = {}, newIds = new Set();
@@ -48,7 +51,7 @@ function findGaps(m) {
 }
 function showResult(m) {
   $('cvbar-t').textContent = m.ready ? 'Your CV is ready to tailor' : 'Add your CV to have it tailored to each role and boost your chances!'; $('cvbar-s').textContent = m.ready ? `${store.profile.file || 'Pasted text'}. Press “Tailor CV” on any role.` : 'You also get a match score out of 10. It takes a minute, and your name and contact details stay in your browser.'; $('cvbar-b').textContent = m.ready ? 'Change' : 'Add my CV';
-  gaps = m.ready ? findGaps(m) : []; if (gaps.length) $('cvbar-s').textContent += ` Often asked for, but missing: ${gaps.slice(0, 3).map(g => g.skill).join(', ')}.`;
+  gaps = m.ready ? findGaps(m) : []; if (m.ready && store.doc?.kind === 'pdf' && !(store.doc.v >= 3 && !store.doc.old)) { $('cvbar-t').textContent = 'Upload your CV once more'; $('cvbar-s').textContent = 'We now copy your exact spacing, dates and page size. It takes a few seconds, and your grades are still saved.'; } else if (gaps.length) $('cvbar-s').textContent += ` Often asked for, but missing: ${gaps.slice(0, 3).map(g => g.skill).join(', ')}.`;
   const box = $('cv-result'); box.hidden = !m.ready; $('eg').hidden = m.ready; if (!m.ready) return;
   const all = jobs.filter(j => j.type !== 'Spring week').map(j => scores.get(j.id).score), strong = all.filter(s => s >= 7).length, best = Math.max(0, ...all);
   box.innerHTML = `<strong>${strong ? `${strong} strong ${strong === 1 ? 'match' : 'matches'} at 7 or above` : `Your best match today is ${best} out of 10`}</strong><span>${m.skills.size ? 'Found on your CV:' : 'We could not pick out any skills. Name your tools and tasks plainly on your CV.'}</span><div class="chips">${[...m.skills].slice(0, 18).map(s => `<span>${esc(s)}</span>`).join('')}</div>${gaps.length ? `<div class="gaps"><b>What to work on next</b><p>These come up most in your ${gapFrom}, and we can’t see them on your CV.</p><ul>${gaps.map(g => `<li><button type="button" data-gap="${esc(g.skill)}">${esc(g.skill)}</button><span>Asked for by ${g.count} of ${g.of}. ${esc(tip(g.skill))}</span></li>`).join('')}</ul></div>` : ''}<div><a class="btn sun" href="#roles" id="see-best">See my best matches</a></div>`;
@@ -249,20 +252,31 @@ const openCv = () => { $('cv-go').textContent = waiting ? `Tailor my CV for ${wa
 
 // ---------- CV and grades ----------
 const P = ['course', 'degree', 'alevels', 'gcseMaths', 'gcseEnglish'];
-function fillProfile() { P.forEach(k => { $(`p-${k}`).value = store.profile[k] || ''; }); $('p-visa').checked = !!store.profile.visa; $('cv-text').value = store.profile.cv || ''; if (store.profile.cv) { $('drop-title').textContent = store.profile.file || 'Your CV is loaded'; $('drop-sub').textContent = 'Choose another file to replace it.'; } else { $('drop-title').textContent = 'Choose your CV'; $('drop-sub').textContent = 'or drop it here. PDF, Word or text, up to 10 MB.'; } }
+function fillProfile() { P.forEach(k => { $(`p-${k}`).value = store.profile[k] || ''; }); $('p-visa').checked = !!store.profile.visa; $('cv-text').value = store.profile.cv || ''; if (store.profile.cv) { $('drop-title').textContent = store.profile.file || 'Your CV is loaded'; $('drop-sub').textContent = 'Choose another file to replace it.'; $('cv-view').hidden = false; } else { $('cv-view').hidden = true; $('drop-title').textContent = 'Choose your CV'; $('drop-sub').textContent = 'or drop it here. PDF, Word or text, up to 10 MB.'; } }
 const say = (t, c = '') => { $('cv-msg').textContent = t; $('cv-msg').className = `msg ${c}`; };
 async function takeFile(f) {
   if (!f) return; say(`Reading ${f.name}`);
-  try { const got = await readCv(f); store.profile.cv = got.text; store.doc = got.doc; store.profile.file = f.name; store.cvs = {}; keep(); fillProfile(); rescore(); $('sort').value = 'match'; again(); say(waiting ? `CV read. Add grades if you like, then press the button below.` : 'CV read. Every role now has a score.', 'ok'); } catch (e) { say(e.message || 'That file could not be read. Paste the text instead.', 'bad'); }
+  try { const got = await readCv(f); store.profile.cv = got.text; store.doc = got.doc; store.profile.file = f.name; store.cvs = {}; store.cvAt = Date.now(); store.fileId = Math.random().toString(36).slice(2, 12); keep(); fillProfile(); rescore(); $('sort').value = 'match'; again(); say(waiting ? `CV read. Add grades if you like, then press the button below.` : 'CV read. Every role now has a score.', 'ok'); } catch (e) { say(e.message || 'That file could not be read. Paste the text instead.', 'bad'); }
 }
+/** Shows the CV they gave us: the real file for a PDF, or our copy of it for anything else. */
+$('cv-view').addEventListener('click', async () => {
+  const d = store.doc ? master() : store.profile.cv ? fromText(store.profile.cv) : null, box = $('see-page'); if (!d) return; $('see-name').textContent = store.profile.file || 'Pasted text'; $('see-open').hidden = true; box.replaceChildren(); if (!$('see').open) $('see').showModal(); $('see').scrollTop = 0; const buf = d.kind === 'pdf' ? await keptFile() : null;
+  if (buf) try {
+    const url = URL.createObjectURL(new Blob([buf], { type: 'application/pdf' })); $('see-open').href = url; $('see-open').hidden = false; $('see').addEventListener('close', () => setTimeout(() => URL.revokeObjectURL(url), 60000), { once: true });
+    const pdf = await import('./vendor/pdf.js'); pdf.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdf.worker.js', import.meta.url).href; const f = await pdf.getDocument({ data: new Uint8Array(buf.slice(0)), isEvalSupported: false }).promise;
+    for (let n = 1; n <= Math.min(f.numPages, 6); n++) { const p = await f.getPage(n), v = p.getViewport({ scale: 1600 / p.getViewport({ scale: 1 }).width }), c = document.createElement('canvas'); c.width = v.width; c.height = v.height; c.className = 'sheet'; c.setAttribute('role', 'img'); c.setAttribute('aria-label', `Your CV, page ${n}`); await p.render({ canvasContext: c.getContext('2d'), viewport: v }).promise; box.append(c); } return;
+  } catch (e) { console.warn('view', e?.message); box.replaceChildren(); }
+  let L = null; try { L = await layout(d, d.blocks); } catch { /* shown without page breaks */ } drawPage(box, d, d.blocks.map(b => ({ ...b, changed: false })), L, true);
+});
+$('see-x').addEventListener('click', () => $('see').close()); $('see').addEventListener('click', e => { if (e.target === $('see')) $('see').close(); });
 $('cv-file').addEventListener('change', e => { takeFile(e.target.files[0]); e.target.value = ''; });
 for (const t of ['dragenter', 'dragover']) $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.add('over'); });
 for (const t of ['dragleave', 'drop']) $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.remove('over'); });
 $('drop').addEventListener('drop', e => takeFile(e.dataTransfer.files[0]));
-$('profile').addEventListener('input', e => { const k = e.target.id.replace('p-', ''); if (P.includes(k)) store.profile[k] = e.target.value; else if (k === 'visa') store.profile.visa = e.target.checked; else if (e.target.id === 'cv-text') { store.profile.cv = e.target.value; store.profile.file = ''; store.cvs = {}; store.doc = null; } keep(); });
+$('profile').addEventListener('input', e => { const k = e.target.id.replace('p-', ''); if (P.includes(k)) store.profile[k] = e.target.value; else if (k === 'visa') store.profile.visa = e.target.checked; else if (e.target.id === 'cv-text') { store.profile.cv = e.target.value; store.profile.file = ''; store.cvs = {}; store.doc = null; store.cvAt = Date.now(); store.fileId = ''; } keep(); });
 $('profile').addEventListener('change', () => { if (me().ready) { rescore(); render(); } });
 $('profile').addEventListener('submit', e => { e.preventDefault(); rescore(); if (!me().ready) { say('Add your CV first: choose a file or paste the text.', 'bad'); return; } say(''); $('sort').value = 'match'; again(); $('match').open = false; $('roles').scrollIntoView(); if (waiting) { const j = waiting; waiting = null; openTailor(j); } });
-$('forget').addEventListener('click', () => { store.profile = {}; store.mail = {}; store.mine = {}; store.doc = null; keepFile(null); gaps = []; store.cvs = {}; waiting = null; keep(); fillProfile(); rescore(); if ($('sort').value === 'match') $('sort').value = 'closing'; again(); say('Your CV, grades and email details have been wiped from this browser.', 'ok'); });
+$('forget').addEventListener('click', () => { store.profile = {}; store.mail = {}; store.mine = {}; store.doc = null; store.cvAt = Date.now(); store.fileId = ''; keepFile(null); gaps = []; store.cvs = {}; waiting = null; keep(); fillProfile(); rescore(); if ($('sort').value === 'match') $('sort').value = 'closing'; again(); say(`Your CV, grades and email details have been wiped${user() ? ' from this browser and your account' : ' from this browser'}.`, 'ok'); });
 
 // ---------- CV tailoring ----------
 let waiting = null, tJob = null, run = 0, texts = new Map(), firms = null;
@@ -272,7 +286,7 @@ const master = () => mend(store.doc) || (store.profile.cv ? fromText(store.profi
 function openTailor(j) {
   if (!me().ready) { waiting = j; openCv(); say(`Add your CV and we’ll tailor it for ${j.company}.`); return; }
   if (!store.doc && store.profile.file) { waiting = j; openCv(); say('Please choose your CV file once more. We can now keep its own design, so we need to read it again.'); return; }
-  tJob = j; $('tailor-sub').textContent = `${j.title} at ${j.company}`; if (!$('tailor').open) $('tailor').showModal(); $('tailor').scrollTop = 0; const kept = store.cvs[j.id]; prop = null; $('confirm').hidden = true; if (kept?.v === 5) showTailored(kept); else makeTailored(j);
+  tJob = j; $('tailor-sub').textContent = `${j.title} at ${j.company}`; if (!$('tailor').open) $('tailor').showModal(); $('tailor').scrollTop = 0; const kept = store.cvs[j.id]; prop = null; $('confirm').hidden = true; if (kept?.v === 6) showTailored(kept); else makeTailored(j);
 }
 const myName = () => detailsFrom(store.profile.cv).name;
 /** A second, smaller pass at the words the first one missed. The first answer stands if this fails. */
@@ -306,7 +320,7 @@ async function makeTailored(j) {
     ans = await step(async () => (ans ? push(ans, j, doc, advert, firm) : null), a => (a ? '' : ['Skipped', 'skip'])); if (gone()) return S.stop();
   } else await step(async () => {});
   let t = await step(async () => tailor(doc, j, advert, ans)); if (gone()) return S.stop();
-  t = await step(async () => { try { const f = await fit(doc, t.blocks); return { ...t, blocks: f.blocks }; } catch (e) { console.warn('layout', e?.message); return t; } }); Object.assign(t, { why, on: today(), v: 5, score: review(t.blocks, j, advert, t.values).score, was: review(doc.blocks, j, advert, t.values).score }); await pause(650); S.stop(); if (gone()) return;
+  t = await step(async () => { try { const f = await fit(doc, t.blocks); return { ...t, blocks: f.blocks }; } catch (e) { console.warn('layout', e?.message); return t; } }); Object.assign(t, { why, on: today(), v: 6, score: review(t.blocks, j, advert, t.values).score, was: review(doc.blocks, j, advert, t.values).score }); await pause(650); S.stop(); if (gone()) return;
   store.cvs[j.id] = t; const old = Object.entries(store.cvs).sort((a, b) => String(b[1].on).localeCompare(String(a[1].on))); for (const [k] of old.slice(8)) if (k !== j.id) delete store.cvs[k]; keep(); showTailored(t);
 }
 function showTailored(t) {
@@ -325,9 +339,10 @@ let drawn = 0;
 async function paper(blocks, locked = false) {
   const me3 = ++drawn, doc = master(); let L = null; try { L = await layout(doc, blocks); } catch (e) { console.warn('layout', e?.message); } if (me3 !== drawn) return L; drawPage($('page'), doc, blocks, L, locked); pageNote(L); return L;
 }
-function pageNote(L) { const up = master().pages, n = L?.goal; $('page-n').hidden = !L; if (!L) return; $('page-n').className = `small${L.over ? ' hot' : ''}`; $('page-n').textContent = L.over ? `This now runs past ${n} ${n === 1 ? 'page' : 'pages'}. Shorten or delete a line and it’ll fit again.` : `${n} ${n === 1 ? 'page' : 'pages'}${up ? `, the same as the CV you uploaded` : ''}.`; }
+function pageNote(L) { const up = master().pages, n = L?.goal; $('page-n').hidden = !L; if (!L) return; $('page-n').className = `small${L.over ? ' hot' : ''}`; $('page-n').textContent = master().old ? 'Upload your CV once more to get your exact spacing and layout back. We’ve got better at reading them.' : L.over ? `This now runs past ${n} ${n === 1 ? 'page' : 'pages'}. Shorten or delete a line and it’ll fit again.` : `${n} ${n === 1 ? 'page' : 'pages'}${up ? `, the same as the CV you uploaded` : ''}.`; }
 
 // ---------- why the score is not 100, and a button to fix each reason ----------
+const maskName = s => (myName() ? s.replaceAll(myName(), 'I') : s);
 /** Turns whatever the visitor typed, however long or messy, into one CV point. A long answer is never pasted in as it is. */
 async function writeUp(said, base, blocks, theirs, say = '') {
   const own = tidyNote(said); if (!hasWriter()) return own ? { text: own } : { why: 'That’s too long for one CV point. Cut it to a sentence or two: what you did and what came of it.' };
@@ -337,18 +352,19 @@ async function writeUp(said, base, blocks, theirs, say = '') {
 }
 let fixing = 0, prop = null; const typed = new Map(), noteKey = i => `${tJob?.id}|${i}`; const short = s => (s.length > 90 ? `${s.slice(0, 88).replace(/\s\S*$/, '')}…` : s);
 async function drawFixes(t) {
-  const j = tJob, me2 = ++fixing, advert = await advertOf(j); if (me2 !== fixing || j !== tJob || prop) return; const { gaps } = review(t.blocks, j, advert, t.values), q = x => `“${esc(x)}”`, c = esc(j.company), go = (k, w = 'Write it for me') => `<button class="btn sun" type="button" data-fix="${k}">${w}</button>`, look = hasWriter(), ask = (what, eg, k = '') => `<label>${what}<small>Write as much as you like. We’ll pick out what ${c} looks for and turn it into one strong CV point.</small><textarea rows="4" maxlength="6000" data-say="${esc(k)}"${eg ? ` placeholder="${eg}"` : ''}>${esc(typed.get(noteKey(k)) || '')}</textarea></label>`;
+  const j = tJob, me2 = ++fixing, advert = await advertOf(j); if (me2 !== fixing || j !== tJob || prop) return; const { gaps } = review(t.blocks, j, advert, t.values), q = x => `“${esc(x)}”`, c = esc(j.company), go = (k, w = 'Write it for me', list = false) => `<button class="btn sun" type="button" data-fix="${k}">${w}</button>${list ? `<button class="btn plain" type="button" data-fix="${k}" data-list="1">Just list it in my skills</button>` : ''}`, look = hasWriter(), ask = (what, eg, k = '') => `<label>${what}<small>Write as much as you like. We’ll pick out what ${c} looks for and turn it into one strong CV point.</small><textarea rows="4" maxlength="6000" data-say="${esc(k)}"${eg ? ` placeholder="${eg}"` : ''}>${esc(typed.get(noteKey(k)) || '')}</textarea></label>`;
   const line = id => textOf(t.blocks.find(b => b.id === id));
   const show = (g, i) => { let h, b; const did = t.tried?.[g.kind + (g.skill || '')];
-    if (g.kind === 'skill' && !g.soft) { h = `${esc(g.say)} isn’t on your CV`; b = `<p>${g.theirs && g.theirs.toLowerCase() !== g.say.toLowerCase() ? `${c} asks for ${q(g.theirs)}.` : `${c} asks for this.`} If you’ve used it, add it. If not, leave it, because they may ask about it at interview.</p>${ask('Tell us about a time you used it (optional, but stronger)', 'e.g. tested survey results for my dissertation', `skill${g.skill}`)}${go(i, 'Yes, add it for me')}`; }
-    else if (g.kind === 'skill') { h = `Nothing shows ${g.say.toLowerCase()}`; b = `<p>${c} asks for this. ${did ? 'We couldn’t find it in your existing points, so tell us one time you did it.' : look ? 'Tell us one time you did it, or leave this empty and we’ll look for it in your existing points.' : 'Tell us one time you did it and we’ll add the point.'}</p>${ask('Tell us about a time you did this', 'e.g. presented our findings to a panel of four', `skill${g.skill}`)}${go(i)}`; }
+    if (g.kind === 'skill' && !g.soft) { h = `${esc(g.say)} isn’t on your CV`; b = `<p>${g.theirs && g.theirs.toLowerCase() !== g.say.toLowerCase() ? `${c} asks for ${q(g.theirs)}.` : `${c} asks for this.`} If you’ve used it, add it. If not, leave it, because they may ask about it at interview.</p>${ask('Tell us about a time you used it (optional, but stronger)', 'e.g. tested survey results for my dissertation', `skill${g.skill}`)}${go(i, 'Write it for me', true)}`; }
+    else if (g.kind === 'skill') { h = `Nothing shows ${g.say.toLowerCase()}`; b = `<p>${c} asks for this. ${did ? 'We couldn’t find it in your existing points, so tell us one time you did it.' : look ? 'Tell us one time you did it, or leave this empty and we’ll look for it in your existing points.' : 'Tell us one time you did it and we’ll add the point.'}</p>${ask('Tell us about a time you did this', 'e.g. presented our findings to a panel of four', `skill${g.skill}`)}${go(i, 'Write it for me', true)}`; }
     else if (g.kind === 'words') { h = `Use more of ${c}’s own words`; b = `<p>${did ? 'We’ve used every one that honestly fits your CV as it is. If you’ve done something that matches these, tell us and we’ll place it.' : 'Their advert repeats these and your CV doesn’t say them yet:'}</p><div class="chips">${g.words.slice(0, 10).map(w => `<span>${esc(w)}</span>`).join('')}</div>${!did && look ? go(i, 'Work them in for me') : `${ask('Tell us about something you’ve done that fits', 'e.g. tested pricing ideas for a student start-up', 'words')}${go(i)}`}`; }
     else if (g.kind === 'values') { h = `Show more of what ${c} values`; b = `<p>They care about ${(g.missing || g.values).map(q).join(', ')}. </p>${ask('Tell us about a time you showed this', '', 'values')}${go(i)}`; }
     else if (g.kind === 'numbers') { h = `Add numbers to ${g.ids.length === 1 ? 'a point' : `${g.ids.length} points`}`; b = `<p>Recruiters trust results they can measure. How many, how much or how often?</p>${g.ids.map(id => `<label>${esc(short(line(id)))}<input data-num="${esc(id)}" placeholder="e.g. for 40 clients"></label>`).join('')}${go(i, 'Add them for me')}`; }
     else if (g.kind === 'stock') { h = `Replace ${q(g.word)}`; b = '<p>It reads like AI wrote it. Click the line on your CV and use a plainer word.</p>'; } else { h = esc(g.title); b = `<p>${esc(g.tip)}</p>`; }
     return `<details class="fix" name="fix"><summary><span>${h}</span><i>+${Math.max(1, Math.round(g.pts))}</i></summary><div>${b}</div></details>`; };
   $('fixes').innerHTML = gaps.length ? `<h3>Why it isn’t 100 yet</h3><p>Open one and we’ll suggest the change. Nothing is added until you say yes.</p>${gaps.slice(0, 5).map(show).join('')}${gaps.length > 5 ? `<details class="fix-more"><summary>Show ${gaps.length - 5} smaller ${gaps.length === 6 ? 'one' : 'ones'}</summary>${gaps.slice(5).map((g, i) => show(g, i + 5)).join('')}</details>` : ''}` : '<h3>Nothing left to fix</h3><p>This CV covers everything our score checks for this role.</p>';
-  $('fixes').gaps = gaps;
+  $('fixes').insertAdjacentHTML('beforeend', `<details class="fix any" name="fix"><summary><span>Ask for any other change</span></summary><div><label>Tell us what you want, in your own words<small>For example: “add Python to my skills”, “make the Deloitte dashboard point shorter” or “I also ran a charity event for 60 people”.</small><textarea rows="3" maxlength="6000" data-say="any">${esc(typed.get(noteKey('any')) || '')}</textarea></label><button class="btn sun" type="button" data-fix="${gaps.length}">Do it for me</button></div></details>`);
+  $('fixes').gaps = [...gaps, { kind: 'any' }];
 }
 /** Applies suggested changes to a set of lines. `own` is the visitor's master CV, which only takes new facts, never one role's wording. */
 function apply(blocks, items, own = false) {
@@ -382,20 +398,36 @@ $('fixes').addEventListener('change', e => { const i = e.target.dataset.keep; if
 $('fixes').addEventListener('click', async e => {
   const see = e.target.closest('[data-show]'), move = e.target.closest('[data-spot]'); if (see) return spotlight(see.dataset.show); if (move && prop) { const x = prop.items[move.dataset.spot]; x.at = (x.at + 1) % x.spots.length; await showProposal(false); return spotlight(x.id); }
   const btn = e.target.closest('[data-fix]'); if (!btn || prop) return; const j = tJob, t = store.cvs[j.id], g = $('fixes').gaps[btn.dataset.fix], box = btn.closest('.fix'), advert = await advertOf(j), tag = g.kind + (g.skill || ''), base = { title: j.title, company: j.company, advert: roleText(advert).slice(0, 2500), values: '' }, items = [], hard = g.kind === 'skill' && !g.soft;
-  let said = box.querySelector('[data-say]')?.value.trim() || ''; const nums = [...box.querySelectorAll('[data-num]')].filter(x => x.value.trim()), needs = m => { toast(m); (box.querySelector('textarea,input') || btn).focus(); }, look = hasWriter() && !t.tried?.[tag];
+  let said = box.querySelector('[data-say]')?.value.trim() || ''; if (btn.dataset.list) said = `add ${g.say} to my skills`; const nums = [...box.querySelectorAll('[data-num]')].filter(x => x.value.trim()), needs = m => { toast(m); (box.querySelector('textarea,input') || btn).focus(); }, look = hasWriter() && !t.tried?.[tag];
   if (g.kind === 'numbers' && !nums.length) return needs('Type a number for at least one point'); if (box.querySelector('[data-say]') && !said && !hard && !(g.kind === 'skill' && look)) return needs('Tell us what you did first');
-  const label = btn.textContent; btn.disabled = true; btn.textContent = 'Finding the best place…'; const ask = x => (hasWriter() ? askWriter({ ...base, ...x }).catch(() => null) : Promise.resolve(null)), theirs = theirsOnly(plain(t.blocks), j, advert), lines = (b, labels) => linesFor({ blocks: b }, myName(), labels), terms = termsFor(t.blocks, j, advert, true), edits = r => { const old = new Map(t.blocks.map(b => [String(b.id), textOf(b)])); for (const b of r) if (old.get(String(b.id)) !== textOf(b)) items.push({ id: b.id, kind: 'edit', old: old.get(String(b.id)), text: textOf(b), on: true }); };
+  const label = btn.textContent, stop = m => { if (j !== tJob) return; btn.disabled = false; btn.textContent = label; toast(m); }; btn.disabled = true; btn.textContent = 'Working on it…'; const ask = x => (hasWriter() ? askWriter({ ...base, ...x }).catch(() => null) : Promise.resolve(null)), theirs = theirsOnly(plain(t.blocks), j, advert), lines = (b, labels) => linesFor({ blocks: b }, myName(), labels), terms = termsFor(t.blocks, j, advert, true), edits = r => { const old = new Map(t.blocks.map(b => [String(b.id), textOf(b)])); for (const b of r) if (old.get(String(b.id)) !== textOf(b)) items.push({ id: b.id, kind: 'edit', old: old.get(String(b.id)), text: textOf(b), on: true }); };
   if (g.kind === 'numbers') { let b = t.blocks; for (const x of nums) b = addFact(b, x.dataset.num, x.value.trim()); const ids = nums.map(x => x.dataset.num), a = await ask({ lines: lines(b).filter(l => ids.includes(String(l.id))), terms: [] }); edits(reword(b, a?.lines, '', theirs).blocks); for (const x of items) x.fact = nums.find(n => n.dataset.num === String(x.id))?.value.trim(); }
   else {
+    // First work out what they are asking for. "Add it to my skills" is an instruction, not something to write on the CV.
+    const gapName = g.kind === 'skill' ? g.say : ''; let want = said ? intentOf(said, gapName) : { do: '' }, point = null;
+    if (want.do === 'edit') {
+      const b = targetOf(t.blocks, said), old = b && textOf(b), shorter = /\b(?:short|trim|cut|concise|brief)/i.test(said); if (!b) return stop('Which line do you mean? Name the job, or use a few words from the line.'); if (!hasWriter()) return stop('Click that line on your CV to change it yourself.');
+      let text = '', busy = false; for (let i = 0; i < 2 && !text; i++) try { const a = await askWriter({ ...base, terms: [], lines: [{ id: b.id, text: maskName(old), edit: true }, ...noteLines(maskName(said))], fact: editAsk(b.id, shorter) }), n = a.lines.find(l => l.id === 'NEW') || a.lines.find(l => String(l.id) === String(b.id)), r = sumUp(String(n?.text || '').replace(/^(?:EDIT\s+)?\w*\d+\s*:\s*/, ''), `${old}\n${said}`, '', theirs, { keep: shorter ? ' ' : old }); if (r.text && (!shorter || r.text.length < old.length * .95)) text = r.text; else console.info('edit', r.why || 'not shorter'); } catch (e) { busy = e.message === 'busy'; break; }
+      const lab = old.match(/^[^:.]{3,60}:\s+/)?.[0] || ''; if (text && lab && !text.startsWith(lab.trim())) text = lab + text.replace(/^[A-Z][^:.]{2,60}:\s+/, ''); if (/\.$/.test(old) && text && !/[.!?]$/.test(text)) text += '.'; if (!text || text === old) return stop(busy ? 'Our writer is busy right now. Your request is still here, so try again in a few minutes.' : 'We couldn’t make that change safely. Click the line on your CV to change it yourself.'); items.push({ id: b.id, kind: 'edit', old, text, on: true, asked: true });
+    }
+    if (want.do === 'remove') { const d = dropItem(t.blocks, want.what); if (!d) return stop('Click that line on your CV and delete it. It saves as you go.'); items.push({ id: d.id, kind: 'edit', old: textOf(t.blocks.find(b => b.id === d.id)), text: d.text, on: true, asked: true }); }
+    if (want.do === 'ask') {
+      let r = ''; if (hasWriter()) try { const a = await askWriter({ ...base, terms: [], lines: [...lines(t.blocks, true).filter(l => l.place || l.edit).slice(0, 40), ...noteLines(maskName(said))], fact: orderAsk(gapName) }); r = String(a.lines.find(l => l.id === 'NEW')?.text || ''); point = { raw: r.replace(/^POINT:\s*/i, ''), under: a.lines.find(l => l.id === 'NEW')?.under }; } catch { /* treat it as something they did */ }
+      const s = r.match(/^SKILL:\s*(.{2,50})$/i)?.[1]?.replace(/[."“”]/g, '').trim(); if (/^NONE\b/i.test(r)) want = { do: 'none' }; else if (s && (s.toLowerCase() === gapName.toLowerCase() || said.toLowerCase().includes(s.toLowerCase()))) want = { do: 'skill', names: [s[0].toUpperCase() + s.slice(1)] }; else want = { do: 'point' };
+    }
+    if (want.do === 'none') { typed.delete(noteKey(box.querySelector('[data-say]')?.dataset.say)); toast('No problem, we’ve left it as it is.'); return drawFixes(t); }
+    if (want.do === 'skill') { const on = plain(t.blocks.filter(b => b.kind === 'skills' && !b.head)).toLowerCase(), add = want.names.filter(n => !on.includes(n.toLowerCase())); if (!add.length) return stop(`${want.names.join(' and ')} is already in your skills.`); add.forEach((name, i) => items.push({ id: `skill${i}`, kind: 'skill', name, on: true })); }
+    if (!said || want.do === 'point') {
     if (hard) { const brief = said && said.split(/\s+/).length < 9 && (said.split(/\s+/).length < 5 || /^(?:my|in|at|during|on|for|the|a|an)\b/i.test(said)); items.push({ id: 'skill', kind: 'skill', name: brief ? `${g.say} (${said.replace(/^(?:in |at |during |on |for )?(?:my |the |an? )?/i, '').replace(/[.,;]+/g, '')})` : g.say, on: true }); if (brief) said = ''; }
     if (said) {
-      btn.textContent = 'Writing it up…'; const wide = g.kind === 'words' || g.kind === 'values', more = wide && hasWriter() ? ask({ lines: lines(t.blocks), terms, again: true }) : null, got = await writeUp(said, { ...base, terms }, t.blocks, theirs, g.kind === 'skill' ? g.say : '');
-      if (!got.text) { if (j !== tJob) return; btn.disabled = false; btn.textContent = label; return toast(got.why); }
+      btn.textContent = 'Writing it up…'; const wide = g.kind === 'words' || g.kind === 'values', more = wide && hasWriter() ? ask({ lines: lines(t.blocks), terms, again: true }) : null, done = point && sumUp(point.raw, said, '', theirs), got = done?.text ? { text: done.text, under: point.under } : await writeUp(said, { ...base, terms }, t.blocks, theirs, gapName);
+      if (!got.text) return stop(got.why);
       const shows = g.kind !== 'skill' || hard || findSkills(got.text).includes(g.skill), text = shows ? got.text : `${g.say}: ${got.text.replace(/^[A-Z][^:.]{2,38}:\s+/, '')}`, spots = bestPlaces(t.blocks, said, got.under); if (spots.length) items.push({ id: `N${Date.now().toString(36).slice(-6)}`, kind: 'new', text, spots, at: 0, on: true }); const b = await more; if (b) edits(reword(t.blocks, b.lines, '', theirs).blocks);
     } else if (!hard) { const a = await ask({ lines: lines(t.blocks), terms: g.kind === 'skill' ? [(g.theirs || g.say).toLowerCase(), ...terms.slice(0, 8)] : terms, again: true }), r = reword(t.blocks, a?.lines, '', theirs).blocks; if (g.kind !== 'skill' || findSkills(plain(r)).includes(g.skill)) edits(r); (t.tried ??= {})[tag] = 1; keep(); }
+    }
   }
   if (j !== tJob || !$('tailor').open || prop) return; if (!items.length) { toast(g.kind === 'skill' ? 'We couldn’t find that in your points. Tell us one time you did it.' : 'Nothing else on your CV honestly fits. Tell us something you’ve done.'); return drawFixes(t); }
-  const own = box.querySelector('[data-say]'); prop = { items, key: own && noteKey(own.dataset.say) }; try { const lim = Math.max(6, (await layout(master(), t.blocks)).step); while (items.some(x => x.kind === 'edit' && x.on) && (await layout(master(), proposed())).step > lim) { const x = items.filter(x => x.kind === 'edit').sort((a, b) => (b.text.length - b.old.length) - (a.text.length - a.old.length))[0]; items.splice(items.indexOf(x), 1); } } catch { /* the page note says if it is too long */ }
+  const own = box.querySelector('[data-say]'); prop = { items, key: own && noteKey(own.dataset.say) }; try { const lim = Math.max(6, (await layout(master(), t.blocks)).step); while (items.some(x => x.kind === 'edit' && x.on && !x.asked) && (await layout(master(), proposed())).step > lim) { const x = items.filter(x => x.kind === 'edit' && !x.asked).sort((a, b) => (b.text.length - b.old.length) - (a.text.length - a.old.length))[0]; items.splice(items.indexOf(x), 1); } } catch { /* the page note says if it is too long */ }
   btn.textContent = label; showProposal();
 });
 let rescoring; $('page').addEventListener('input', e => {
@@ -505,7 +537,7 @@ async function start() {
     Object.values(store.track).forEach(upgradeTrack);
     // What is new since last time. A reload within four hours counts as the same visit, so the labels stay put.
     const now = Date.now(), S = store.seen; store.seen = !S ? { base: [], baseAt: '', at: now, first: true } : now - S.at > 4 * 36e5 ? { base: S.ids, baseAt: new Date(S.last).toISOString(), at: now } : S; Object.assign(store.seen, { ids: jobs.map(j => j.id), last: now });
-    if (!store.seen.first) { const old = new Set(store.seen.base); newIds = new Set(jobs.filter(j => !old.has(j.id)).map(j => j.id)); } keep();
+    if (!store.seen.first) { const old = new Set(store.seen.base); newIds = new Set(jobs.filter(j => !old.has(j.id)).map(j => j.id)); } jot();
   } catch { $('list').innerHTML = '<div class="empty"><strong>The roles did not load</strong><span>Check your connection and reload the page.</span></div>'; return; }
   options('f-place', 'Anywhere in the UK', tally(j => j.places).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))); options('f-sector', 'Every industry', tally(j => [j.sector]).sort((a, b) => a[0].localeCompare(b[0])));
   $('progs').innerHTML = [['', 'All roles', () => true], ...Object.entries(PROG).map(([k, [n, f]]) => [k, n, f])].map(([k, n, f]) => `<button type="button" data-prog="${k}">${n} <b>${jobs.filter(f).length}</b></button>`).join('');
@@ -513,4 +545,63 @@ async function start() {
   rescore(); $('sort').value = store.view.sort && (store.view.sort !== 'match' || me().ready) ? store.view.sort : me().ready ? 'match' : 'closing';
   hero(); render(); const h = location.hash.match(/^#role-([a-f0-9]{12})$/); if (h) goTo(h[1]);
 }
-start();
+
+// ---------- accounts: optional, and only offered once Firebase has been set up ----------
+let saveTimer, saving = null, lastSent = '', lastStatus = 'Everything is saved', want = false;
+const goods = () => { const { view: a, seen: b, owner: c, ...rest } = store; return rest; }, mark = t => { lastStatus = t; $('acct-s').textContent = t; };
+function saveSoon() { try { shelf().setItem(`${KEY}:late`, '1'); } catch { /* fine */ } clearTimeout(saveTimer); saveTimer = setTimeout(saveNow, 2500); }
+/** Puts data from the account on the page. */
+function adopt(next) { const v = store.view, S = [store.seen, next.seen].filter(Boolean).sort((a, b) => (b.last || 0) - (a.last || 0))[0]; for (const k of Object.keys(store)) delete store[k]; Object.assign(store, blank(), next, { view: v, seen: S || null, owner: user()?.uid || '' }); Object.values(store.track).forEach(upgradeTrack); jot(); fillProfile(); if (jobs.length) { rescore(); hero(); render(); } }
+/** Fetches the account's copy when another device has changed it. */
+async function fetchNow(mix) {
+  const p = await pull({ since: !mix }); if (p?.same) return; if (!p) return; const { out, newer } = mix ? join(goods(), p.state) : { out: p.state, newer: false };
+  if (!newer) await keepFile(p.file); adopt({ ...out, fileId: newer ? store.fileId : p.fileId });
+}
+async function saveNow() {
+  clearTimeout(saveTimer); if (!user()) return true; if (saving) { await saving; return saveNow(); }
+  const text = JSON.stringify(goods()); if (text === lastSent) { try { shelf().removeItem(`${KEY}:late`); } catch { /* fine */ } mark('Everything is saved'); return true; }
+  mark('Saving…'); saving = (async () => {
+    for (let i = 0; i < 4; i++) try { const body = goods(), now = JSON.stringify(body), file = store.fileId === storedFile() ? undefined : store.fileId ? await keptFile() : null; await sendCopy({ ...body, seen: store.seen }, file, store.fileId); lastSent = now; try { shelf().removeItem(`${KEY}:late`); } catch { /* fine */ } mark('Everything is saved'); return true; } catch (e) {
+      if (e.code === 'moved') { await fetchNow(true).catch(() => {}); continue; } if (e.code === 'ended') { ended(); return false; } console.warn('account', e.code); mark(e.code === 'offline' ? 'Not saved yet. We’ll try again when you’re back online.' : explain(e)); return false;
+    } mark('Not saved yet. We’ll try again soon.'); return false;
+  })(); try { return await saving; } finally { saving = null; }
+}
+function ended() { forgetMe(); showUser(); toast('Please log in again to keep your account up to date.'); }
+async function catchUp() { if (!user() || saving || document.querySelector('dialog[open]')) return; try { let late = ''; try { late = shelf().getItem(`${KEY}:late`); } catch { /* fine */ } if (late) { if (lastSent !== JSON.stringify(goods())) await saveNow(); } else { await fetchNow(false); lastSent = JSON.stringify(goods()); if (store.doc && !user().stays && !(await keptFile()) && store.fileId) { const p = await pull(); if (p?.file) await keepFile(p.file); } } mark(late ? lastStatus : 'Everything is saved'); } catch (e) { if (e.code === 'ended') ended(); } }
+function showUser() {
+  const u = user(); $('me-btn').hidden = !hasAccounts; $('me-t').textContent = u ? 'Account' : 'Log in'; $('me-btn').classList.toggle('in', !!u); $('acct-e').textContent = u?.email || ''; if (u) want = false;
+  for (const e of document.querySelectorAll('.acc-only')) e.hidden = !hasAccounts; $('priv-c').textContent = contact ? ` Questions about your data? Email ${contact}.` : '';
+}
+let newHere = true;
+function joinMode(isNew) { newHere = isNew; $('join-h').textContent = isNew ? 'Don’t lose the roles you’ve found' : 'Welcome back'; $('join-p').textContent = isNew ? 'Make a free account and pick up right where you left off.' : 'Log in and everything will be right where you left it.'; $('j-go').textContent = isNew ? 'Create my free account' : 'Log in'; $('j-sw').textContent = isNew ? 'Already have an account? Log in' : 'New here? Create a free account'; $('j-pass').autocomplete = isNew ? 'new-password' : 'current-password'; $('j-hint').hidden = !isNew; $('j-terms').hidden = !isNew; $('j-lost').hidden = isNew; joinSay(''); }
+function joinSay(t, ok) { $('j-msg').textContent = t; $('j-msg').className = `msg ${ok ? 'ok' : t ? 'bad' : ''}`; }
+function openJoin(isNew) { joinMode(isNew); $('j-pass').value = ''; $('j-pass').type = 'password'; $('j-see').textContent = 'Show'; $('join').showModal(); if (matchMedia('(min-width:700px)').matches) $('j-email').focus(); }
+$('me-btn').addEventListener('click', () => { if (user()) { $('acct-m').textContent = ''; $('acct-del').hidden = true; $('acct').showModal(); } else openJoin(false); });
+$('j-sw').addEventListener('click', () => joinMode(!newHere)); $('j-see').addEventListener('click', () => { const p = $('j-pass'), on = p.type === 'password'; p.type = on ? 'text' : 'password'; $('j-see').textContent = on ? 'Hide' : 'Show'; $('j-see').setAttribute('aria-label', on ? 'Hide password' : 'Show password'); });
+$('j-lost').addEventListener('click', async () => { const m = $('j-email').value.trim(); if (!m) { joinSay('Type your email above first, then press this again.'); $('j-email').focus(); return; } try { await resetPassword(m); joinSay('If that email has an account, a reset link is on its way. Check your junk folder too.', true); } catch (e) { joinSay(explain(e)); } });
+$('join-f').addEventListener('submit', async e => {
+  e.preventDefault(); const b = $('j-go'), t = b.textContent, stays = $('j-stay').checked, isNew = newHere; if (b.disabled) return; joinSay(''); b.disabled = true; b.textContent = isNew ? 'Creating your account…' : 'Logging you in…';
+  try {
+    const file = await keptFile(), was = store.owner; await (isNew ? signUp : signIn)($('j-email').value, $('j-pass').value, stays); const mineHere = !was || was === user().uid; $('j-pass').value = '';
+    // On a shared computer the visitor's things move out of permanent storage straight away.
+    if (!stays) { try { localStorage.removeItem(KEY); localStorage.removeItem(`${KEY}:late`); } catch { /* fine */ } await keepFile(null); holdFile(true); if (file && mineHere) await keepFile(file); }
+    try { if (!isNew) { const p = await pull(); if (p && mineHere) { const { out, newer } = join(goods(), p.state); if (!newer) await keepFile(p.file); adopt({ ...out, seen: p.state.seen, fileId: newer ? store.fileId : p.fileId }); } else if (p) { await keepFile(p.file); adopt({ ...p.state, fileId: p.fileId }); } else if (!mineHere) { await keepFile(null); adopt({}); } } else if (!mineHere) { await keepFile(null); adopt({}); } } catch (x) { forgetMe(); holdFile(false); throw x; }
+    store.owner = user().uid; lastSent = ''; jot(); showUser(); $('join').close(); toast(isNew ? 'You’re in! Everything you save now stays with you.' : 'Welcome back!'); saveNow();
+  } catch (x) { joinSay(explain(x)); if (x.code === 'EMAIL_EXISTS') { const m = $('j-msg').textContent; joinMode(false); joinSay(m); } } finally { b.disabled = false; if (b.textContent.endsWith('…')) b.textContent = newHere ? 'Create my free account' : 'Log in'; }
+});
+/** Leaves nothing of theirs in this browser, then reloads to a clean page. */
+async function leave(note) { clearTimeout(saveTimer); await keepFile(null); holdFile(false); try { await keepFile(null); for (const x of [localStorage, sessionStorage]) { x.removeItem(KEY); x.removeItem(`${KEY}:late`); } } catch { /* fine */ } forgetMe(); try { sessionStorage.setItem(`${KEY}:note`, note); } catch { /* fine */ } location.hash = ''; location.reload(); }
+let sureOut = false; $('acct-out').addEventListener('click', async () => { const b = $('acct-out'); b.disabled = true; const ok = await saveNow(); b.disabled = false; if (!ok && !sureOut && user()) { sureOut = true; $('acct-m').textContent = 'Your last changes haven’t been saved to your account yet. Press Log out again to lose them.'; return; } leave('You’re logged out'); });
+$('acct-pw').addEventListener('click', async () => { try { await resetPassword(user().email); $('acct-m').textContent = 'We’ve emailed you a link to set a new password. Check your junk folder too.'; } catch (e) { $('acct-m').textContent = explain(e); } });
+$('acct-rm').addEventListener('click', () => { $('acct-del').hidden = false; $('acct-p').value = ''; $('acct-p').focus(); });
+$('acct-del').addEventListener('submit', async e => { e.preventDefault(); const b = $('acct-yes'); b.disabled = true; try { clearTimeout(saveTimer); if (saving) await saving; await removeAccount($('acct-p').value); await leave('Your account and everything in it has been deleted'); } catch (x) { $('acct-m').textContent = explain(x); b.disabled = false; } });
+for (const [d, x] of [['join', 'join-x'], ['acct', 'acct-x']]) { $(x).addEventListener('click', () => $(d).close()); $(d).addEventListener('click', e => { if (e.target === $(d)) $(d).close(); }); } $('j-later').addEventListener('click', () => $('join').close());
+// The invitation comes after five presses of the main buttons, never on top of something they are in the middle of.
+const ASK = 'boutique-radar:ask', tally5 = () => { try { return JSON.parse(localStorage.getItem(ASK) || '{}'); } catch { return {}; } }, setTally = t => { try { localStorage.setItem(ASK, JSON.stringify(t)); } catch { /* fine */ } }; let waitFor = null, invited = false;
+document.addEventListener('click', e => { if (!hasAccounts || user() || !e.target.closest('[data-act=tailor],[data-act=full],[data-act=apply],[data-act=save],[data-act=mail],[data-act=done]')) return; const t = tally5(); t.n = (t.n || 0) + 1; setTally(t); if (t.n >= (t.next || 5) && (t.times || 0) < 3) { want = true; waitFor ||= setInterval(invite, 700); } }, true);
+function invite() { if (!want || user()) { clearInterval(waitFor); waitFor = null; return; } if (document.hidden || !document.hasFocus() || document.querySelector('dialog[open]') || $('nudge').classList.contains('on') || sentOff) return; clearInterval(waitFor); waitFor = null; want = false; invited = true; openJoin(true); }
+$('join').addEventListener('close', () => { if (!invited || user()) return; invited = false; const t = tally5(); setTally({ n: t.n || 0, next: (t.n || 0) + 15, times: (t.times || 0) + 1 }); });
+showUser(); joinMode(true); try { const n = sessionStorage.getItem(`${KEY}:note`); if (n) { sessionStorage.removeItem(`${KEY}:note`); setTimeout(() => toast(n), 400); } } catch { /* fine */ }
+addEventListener('storage', e => { if (e.key === 'boutique-radar:me' && user()?.stays && !e.newValue) location.reload(); }); addEventListener('online', () => user() && saveNow());
+document.addEventListener('visibilitychange', () => { if (!user()) return; if (document.hidden) saveNow(); else catchUp(); });
+start().then(catchUp);

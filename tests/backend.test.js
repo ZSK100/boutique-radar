@@ -192,7 +192,7 @@ test('titles, firm names and industries read the way a person would write them',
 
 test('shop-floor, trade, senior and overseas jobs stay out, whatever the title says', async () => {
   const { gradFit, ukPlaces, looksAmerican } = await import('../backend/classify.js'), T = 'Recent graduates welcome. Full training given.';
-  for (const t of ['Trainee Dental Nurse', 'Trainee Intercity Bus and Coach Driver', 'Trainee Warehouse Operative', 'Trainee Lettings Negotiator', 'Field Service Technician', 'Enterprise Account Executive', 'Staff Pricing Analyst', 'Ex-IB MBA Intern', 'Early Careers Waitlist 2027']) assert.equal(gradFit({ title: t, text: T }).ok, false, t);
+  for (const t of ['Trainee Dental Nurse', 'Trainee Intercity Bus and Coach Driver', 'Trainee Warehouse Operative', 'Trainee Commercial Tyre Fitter', 'Trainee Lettings Negotiator', 'Field Service Technician', 'Enterprise Account Executive', 'Staff Pricing Analyst', 'Ex-IB MBA Intern', 'Early Careers Waitlist 2027']) assert.equal(gradFit({ title: t, text: T }).ok, false, t);
   for (const t of ['Graduate Analyst', 'Trainee Solicitor', 'Junior Technician', 'Laboratory Analyst', 'Graduate Buyer', 'Sales Development Representative', 'Trainee Property Manager']) assert.equal(gradFit({ title: t, text: T }).ok, true, t);
   assert.equal(gradFit({ title: 'Scientist', text: `${T}\n• A PhD in a quantitative discipline` }).ok, false); assert.equal(gradFit({ title: 'Financial Analyst', text: 'You are a recent graduate for the New Entrant visa route.' }).ok, false);
   assert.deepEqual(ukPlaces(['Surrey, BC'], ''), []); assert.equal(looksAmerican(['Kent'], 'Offices in Bend, OR, Kent, WA and Medford, OR'), true); assert.equal(looksAmerican(['Kent'], 'Based in Kent, England'), false);

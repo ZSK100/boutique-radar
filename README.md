@@ -103,3 +103,13 @@ For very small firms that name nobody, the search can read the directors from Co
 Nothing is guessed, and LinkedIn is linked to, never read, because it doesn't allow that.
 
 If somebody asks to be taken off, create `data/hide.txt` and put their name, their email address or the firm's name on its own line.
+
+## Accounts (optional)
+
+People can make an account so their CV, saved roles and applications follow them. It uses Google Firebase's free plan.
+
+1. In Firebase, create a project, switch on **Authentication > Email/Password** and create a **Firestore** database in London (`europe-west2`).
+2. Paste `worker/accounts-rules.txt` into **Firestore > Rules** and publish it. This is what keeps each person's data private.
+3. Add a web app, then paste the block it shows into a new file called `data/accounts.txt`. Add a line such as `contact: you@example.com` to show a contact address in the privacy note.
+
+The two values in that file are public by design. Without the file, the site works as before and never mentions accounts.
