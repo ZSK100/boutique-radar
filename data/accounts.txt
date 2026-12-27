@@ -1,0 +1,9 @@
+const firebaseConfig = {
+  apiKey: "AIzaSyCZvxHiOIa6QZNP9odnjISdab7qzvoPKy0",
+  authDomain: "boutique-radar.firebaseapp.com",
+  projectId: "boutique-radar",
+  storageBucket: "boutique-radar.firebasestorage.app",
+  messagingSenderId: "49633679906",
+  appId: "1:49633679906:web:98b43c91f9ef01dfe5887b",
+  measurementId: "G-K1EKBEE909"
+};
